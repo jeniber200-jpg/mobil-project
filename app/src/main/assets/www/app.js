@@ -1,0 +1,3044 @@
+/**
+ * Waste Collection Schedule App - Core JavaScript
+ * Native WebView Compatible (Secure appassets context)
+ */
+
+(function() {
+  'use strict';
+
+  // --- Global Error Catcher ---
+  window.onerror = function(message, source, lineno, colno, error) {
+    console.error("Global Error Caught:", message, source, lineno, colno, error);
+    var box = document.getElementById('global-error-box');
+    var msgSpan = document.getElementById('global-error-msg');
+    if (box && msgSpan) {
+      msgSpan.textContent = "Error: " + message;
+      box.classList.add('show');
+    }
+    return false;
+  };
+
+  window.onunhandledrejection = function(event) {
+    console.error("Unhandled Promise Rejection:", event.reason);
+    var box = document.getElementById('global-error-box');
+    var msgSpan = document.getElementById('global-error-msg');
+    if (box && msgSpan) {
+      msgSpan.textContent = "Error: " + (event.reason ? event.reason.message || event.reason : "Async failure");
+      box.classList.add('show');
+    }
+  };
+
+  window.dismissGlobalError = function() {
+    var box = document.getElementById('global-error-box');
+    if (box) box.classList.remove('show');
+  };
+
+  // --- Constants & Waste Types ---
+  var WASTE_TYPES = {
+    WET: { id: 'WET', name: 'Wet Waste', color: '#2E7D32', bg: '#E8F5E9', icon: '🍃', badgeClass: 'wet', desc: 'Food scraps, vegetable peels' },
+    DRY: { id: 'DRY', name: 'Dry Waste', color: '#1976D2', bg: '#E3F2FD', icon: '📦', badgeClass: 'dry', desc: 'Paper, plastic, glass, metal' },
+    RECYCLABLE: { id: 'RECYCLABLE', name: 'Recyclables', color: '#F57F17', bg: '#FFFDE7', icon: '♻️', badgeClass: 'recyclable', desc: 'Clean paper, PET bottles, cans' },
+    HAZARDOUS: { id: 'HAZARDOUS', name: 'Hazardous Waste', color: '#D32F2F', bg: '#FFEBEE', icon: '⚠️', badgeClass: 'hazardous', desc: 'Batteries, chemicals, medical waste' },
+    EWASTE: { id: 'EWASTE', name: 'E-Waste', color: '#616161', bg: '#F5F5F5', icon: '💻', badgeClass: 'ewaste', desc: 'Old phones, chargers, electronics' }
+  };
+
+  // --- Bilingual Dictionary (English & Tamil) ---
+  var TRANSLATIONS = {
+    en: {
+      app_title: "Waste Collection Schedule",
+      app_subtitle: "Smart Schedule, Real-Time Truck Tracking & Zero-Waste Community",
+      brand_subtitle: "Smart Schedule, Real-Time Truck Tracking & Zero-Waste Community",
+      skip: "Skip",
+      next: "Next",
+      ob1_title: "Timely Waste Schedules",
+      ob1_desc: "Know exactly when wet, dry, recyclable, and hazardous waste are collected in your ward.",
+      ob2_title: "Live Truck Tracking",
+      ob2_desc: "Get timely arrival alerts and follow the collection vehicle with live status updates.",
+      ob3_title: "Zero-Waste Community",
+      ob3_desc: "Learn segregation guidelines, report missed pickups with GPS photos, and earn eco rewards.",
+      login_title: "Citizen Login",
+      login_subtitle: "Enter your registered details to access your collection schedule.",
+      label_email_or_phone: "Email or 10-Digit Phone",
+      label_password: "Password",
+      remember_me: "Remember Me",
+      forgot_password: "Forgot Password?",
+      btn_login: "Login",
+      no_account: "Don't have an account?",
+      btn_signup_link: "Sign Up",
+      signup_header: "Join Clean City",
+      signup_sub: "Register to receive live pickup alerts and track collection trucks.",
+      create_account: "Create Account",
+      signup_subtitle: "Enter your residential details for accurate schedules.",
+      label_fullname: "Full Name",
+      label_email: "Email Address",
+      label_phone: "Mobile Number (10 Digits)",
+      label_area: "Area / Ward",
+      use_gps_location: "Use Current Location",
+      label_confirm_password: "Confirm Password",
+      btn_register: "Create Account",
+      has_account: "Already have an account?",
+      btn_login_link: "Login",
+      tab_home: "Home",
+      tab_schedule: "Schedule",
+      tab_map: "Map",
+      tab_profile: "Profile",
+      live_tracking: "LIVE TRACKING",
+      next_collection_arrival: "Estimated Arrival",
+      status_started: "Depot",
+      status_onway: "On Way",
+      status_arrived: "Arrived",
+      status_completed: "Done",
+      today_collections: "Today's Collections",
+      view_all: "View All",
+      quick_actions: "Quick Actions",
+      action_report: "Report Issue",
+      action_guide: "Guidelines",
+      eco_score: "ECO CITIZEN STREAK",
+      weekly_summary: "Weekly Segregation Summary",
+      calendar_title: "Monthly Calendar",
+      reminders_title: "Collection Reminders",
+      reminders_info: "Get timely native Android notifications before the garbage truck arrives at your street.",
+      waste_type_alerts: "Per-Waste-Type Alerts",
+      timing_settings: "Timing & Notification Time",
+      notify_me: "Notify Me:",
+      repeat_preference: "Repeat Preference:",
+      test_notification: "Send Test Notification",
+      notifications_title: "Notifications",
+      mark_all_read: "Mark all as read",
+      today: "TODAY",
+      earlier: "EARLIER",
+      guidelines_title: "Segregation Guidelines",
+      where_item_goes: "Where does an item go?",
+      report_issue_title: "Report Waste Issue",
+      submit_grievance: "Submit Citizen Grievance",
+      grievance_sub: "Sanitation supervisors in your ward are automatically notified of reported issues.",
+      issue_category: "Issue Category",
+      select_issue: "Select issue type",
+      detailed_description: "Detailed Description",
+      photo_evidence: "Photo Evidence (Camera / Gallery)",
+      tap_photo: "Tap to snap or upload photo",
+      photo_optional: "JPG, PNG (Optional but helps rapid resolution)",
+      gps_location: "GPS Location",
+      refresh_gps: "Detect Current GPS",
+      submit_report: "Submit Report",
+      your_complaints: "Your Complaint History",
+      loading_map: "Loading Live Map...",
+      requesting_gps: "Requesting GPS access and nearby recycling points...",
+      retry_map: "Retry Map",
+      report_bin: "Report Bin",
+      view_schedule: "View Schedule",
+      preferences: "Preferences & Settings",
+      language_label: "App Language",
+      language_sub: "English / தமிழ்",
+      dark_mode: "Dark Mode",
+      dark_mode_sub: "High contrast night theme",
+      account_management: "Account Management",
+      edit_profile: "Edit Profile Details",
+      change_password: "Change Password",
+      btn_logout: "Logout",
+      more_settings_title: "More & Helplines",
+      sanitation_helplines: "Emergency & Sanitation Helplines",
+      information_legal: "Information & Legal",
+      privacy_policy: "Privacy Policy",
+      terms_service: "Terms of Service",
+      about_app: "About Waste Collection App",
+      logout_confirm_title: "Logout of Account?",
+      logout_confirm_desc: "Are you sure you want to logout? You will need to enter your password to sign in again.",
+      yes_logout: "Yes, Logout",
+      cancel: "Cancel",
+      forgot_pwd_title: "Reset Password",
+      forgot_pwd_desc: "Enter your registered email or phone to reset your password offline.",
+      new_password: "New Password",
+      verify_account: "Verify Account",
+      save_changes: "Save Changes",
+      current_password: "Current Password",
+      update_password: "Update Password",
+      chip_all: "All",
+      admin_portal_link: "🔒 Sanitation Officer / Admin Login"
+    },
+    ta: {
+      app_title: "குப்பை சேகரிப்பு அட்டவணை",
+      app_subtitle: "ஸ்மார்ட் அட்டவணை, நேரடி வாகன கண்காணிப்பு & தூய நகரம்",
+      brand_subtitle: "ஸ்மார்ட் அட்டவணை, நேரடி வாகன கண்காணிப்பு & தூய நகரம்",
+      skip: "தவிர்",
+      next: "அடுத்து",
+      ob1_title: "சரியான நேர அட்டவணை",
+      ob1_desc: "உங்கள் பகுதியில் ஈர, உலர், மறுசுழற்சி மற்றும் அபாயகர கழிவுகள் எப்போது சேகரிக்கப்படும் என்பதை அறிந்து கொள்ளுங்கள்.",
+      ob2_title: "நேரடி வாகன கண்காணிப்பு",
+      ob2_desc: "குப்பை லாரி உங்கள் தெருவிற்கு வரும் நேரத்தை உடனுக்குடன் அறிந்து கொள்ளுங்கள்.",
+      ob3_title: "தூய்மையான சமூகம்",
+      ob3_desc: "கழிவு பிரிக்கும் வழிகாட்டுதல்கள் மற்றும் புகார்களைப் பதிவு செய்து சுற்றுச்சூழல் புள்ளிகளைப் பெறுங்கள்.",
+      login_title: "குடிமக்கள் உள்நுழைவு",
+      login_subtitle: "உங்கள் அட்டவணையை அணுக பதிவு செய்த விவரங்களை உள்ளிடவும்.",
+      label_email_or_phone: "மின்னஞ்சல் அல்லது 10 இலக்க மொபைல்",
+      label_password: "கடவுச்சொல்",
+      remember_me: "என்னை நினைவில் கொள்",
+      forgot_password: "கடவுச்சொல் மறந்துவிட்டதா?",
+      btn_login: "உள்நுழை",
+      no_account: "கணக்கு இல்லையா?",
+      btn_signup_link: "பதிவு செய்க",
+      signup_header: "தூய நகரில் இணையுங்கள்",
+      signup_sub: "நேரடி எச்சரிக்கைகள் மற்றும் குப்பை லாரிகளைக் கண்காணிக்க பதிவு செய்யுங்கள்.",
+      create_account: "கணக்கு தொடங்கவும்",
+      signup_subtitle: "துல்லியமான அட்டவணைக்கு உங்கள் பகுதி விவரங்களை உள்ளிடவும்.",
+      label_fullname: "முழு பெயர்",
+      label_email: "மின்னஞ்சல் முகவரி",
+      label_phone: "மொபைல் எண் (10 இலக்கங்கள்)",
+      label_area: "பகுதி / வார்டு",
+      use_gps_location: "தற்போதைய இருப்பிடத்தைப் பயன்படுத்து",
+      label_confirm_password: "கடவுச்சொல்லை உறுதிப்படுத்து",
+      btn_register: "கணக்கை உருவாக்கு",
+      has_account: "ஏற்கனவே கணக்கு உள்ளதா?",
+      btn_login_link: "உள்நுழையவும்",
+      tab_home: "முகப்பு",
+      tab_schedule: "அட்டவணை",
+      tab_map: "வரைபடம்",
+      tab_profile: "சுயவிவரம்",
+      live_tracking: "நேரடி கண்காணிப்பு",
+      next_collection_arrival: "எதிர்பார்க்கப்படும் வருகை",
+      status_started: "நிலையத்தில்",
+      status_onway: "வழியில்",
+      status_arrived: "வந்தது",
+      status_completed: "முடிந்தது",
+      today_collections: "இன்றைய சேகரிப்புகள்",
+      view_all: "அனைத்தையும் பார்",
+      quick_actions: "விரைவு செயல்கள்",
+      action_report: "புகார் செய்க",
+      action_guide: "வழிகாட்டுதல்கள்",
+      eco_score: "சுற்றுச்சூழல் புள்ளி",
+      weekly_summary: "வாராந்திர சுருக்கம்",
+      calendar_title: "மாதாந்திர காலண்டர்",
+      reminders_title: "சேகரிப்பு நினைவூட்டல்கள்",
+      reminders_info: "குப்பை லாரி உங்கள் தெருவுக்கு வருவதற்கு முன் அறிவிப்புகளைப் பெறுங்கள்.",
+      waste_type_alerts: "கழிவு வகை அறிவிப்புகள்",
+      timing_settings: "நேர அமைப்புகள்",
+      notify_me: "அறிவிப்பு நேரம்:",
+      repeat_preference: "மீண்டும் மீண்டும்:",
+      test_notification: "சோதனை அறிவிப்பு அனுப்பு",
+      notifications_title: "அறிவிப்புகள்",
+      mark_all_read: "அனைத்தையும் படித்ததாகக் குறி",
+      today: "இன்று",
+      earlier: "முந்தையவை",
+      guidelines_title: "கழிவு பிரிக்கும் முறைகள்",
+      where_item_goes: "எந்த குப்பை எங்கு போட வேண்டும்?",
+      report_issue_title: "குப்பை சிக்கலைத் தெரிவி",
+      submit_grievance: "பொதுமக்கள் புகார் சமர்ப்பிக்க",
+      grievance_sub: "உங்கள் வார்டு சுகாதார ஆய்வாளருக்கு உடனே தகவல் தெரிவிக்கப்படும்.",
+      issue_category: "சிக்கல் வகை",
+      select_issue: "சிக்கல் வகையைத் தேர்ந்தெடுக்கவும்",
+      detailed_description: "விளக்கம்",
+      photo_evidence: "புகைப்படம் (கேமரா / கேலரி)",
+      tap_photo: "புகைப்படம் எடுக்க அல்லது பதிவேற்ற தட்டவும்",
+      photo_optional: "JPG, PNG (விரைவு தீர்வுக்கு உதவும்)",
+      gps_location: "ஜி.பி.எஸ் இருப்பிடம்",
+      refresh_gps: "ஜி.பி.எஸ் புதுப்பி",
+      submit_report: "புகாரை சமர்ப்பி",
+      your_complaints: "உங்கள் புகார்கள் வரலாறு",
+      loading_map: "வரைபடம் ஏற்றப்படுகிறது...",
+      requesting_gps: "ஜி.பி.எஸ் அனுமதி பெறப்படுகிறது...",
+      retry_map: "மீண்டும் முயற்சி",
+      report_bin: "தொட்டியைப் புகாரளி",
+      view_schedule: "அட்டவணை பார்",
+      preferences: "விருப்பங்கள் & அமைப்புகள்",
+      language_label: "பயன்பாட்டு மொழி",
+      language_sub: "English / தமிழ்",
+      dark_mode: "டார்க் மோட்",
+      dark_mode_sub: "இருண்ட திரை அமைப்பு",
+      account_management: "கணக்கு மேலாண்மை",
+      edit_profile: "சுயவிவரத்தை திருத்து",
+      change_password: "கடவுச்சொல்லை மாற்று",
+      btn_logout: "வெளியேறு",
+      more_settings_title: "கூடுதல் & உதவி எண்கள்",
+      sanitation_helplines: "அவசர & சுகாதார உதவி எண்கள்",
+      information_legal: "விதிமுறைகள் & தகவல்",
+      privacy_policy: "தனியுரிமைக் கொள்கை",
+      terms_service: "சேவை விதிமுறைகள்",
+      about_app: "செயலி பற்றி",
+      logout_confirm_title: "கணக்கிலிருந்து வெளியேறவா?",
+      logout_confirm_desc: "நீங்கள் உறுதியாக வெளியேற விரும்புகிறீர்களா? மீண்டும் உள்நுழைய கடவுச்சொல் தேவை.",
+      yes_logout: "ஆம், வெளியேறு",
+      cancel: "ரத்து செய்",
+      forgot_pwd_title: "கடவுச்சொல் மீட்டமை",
+      forgot_pwd_desc: "பதிவு செய்த மின்னஞ்சல் அல்லது தொலைபேசியை உள்ளிடவும்.",
+      new_password: "புதிய கடவுச்சொல்",
+      verify_account: "சரிபார்க்கவும்",
+      save_changes: "மாற்றங்களைச் சேமி",
+      current_password: "தற்போதைய கடவுச்சொல்",
+      update_password: "கடவுச்சொல்லைப் புதுப்பி",
+      chip_all: "அனைத்தும்",
+      admin_portal_link: "🔒 அதிகாரி உள்நுழைவு"
+    }
+  };
+
+  // --- Dynamic State Variables ---
+  var currentLang = 'en';
+  var currentUser = null;
+  var currentArea = "Detecting current location...";
+  var currentCoords = null; // Populated by GPS or selected service area
+  var isManualLocation = false;
+  var isOutsideServiceArea = false;
+  var activeServiceArea = null;
+  var lastGeocodedCoords = null;
+  var lastGeocodedAddress = null;
+  var lastLocationUpdateTime = null;
+
+  var currentScreen = 'screen-splash';
+  var screenHistory = [];
+  var mapInstance = null;
+  var userMarker = null;
+  var accuracyCircle = null;
+  var nearbyLayerGroup = null;
+  var routePolyline = null;
+  var countdownInterval = null;
+  var onboardingIndex = 0;
+  var reportSelectedPhotoBase64 = null;
+  var forgotUserFound = null;
+
+  // Tamil Nadu Service Areas & Wards with Real Coordinates and Collection Points
+  var SERVICE_AREAS = [
+    {
+      key: "Gandhigram",
+      displayName: "Gandhigram, Dindigul, Tamil Nadu",
+      wardLabel: "Gandhigram Panchayat • Ward 4",
+      lat: 10.2785,
+      lon: 77.9378,
+      points: [
+        { name: "Gandhigram Eco Recycling Hub", type: "Recycling Hub (Plastic & Paper)", lat: 10.2794, lon: 77.9362, color: "#F57F17", icon: "♻️" },
+        { name: "Chinnalapatti Rd Wet & Dry Depot", type: "Segregated Compost & Dry Bins", lat: 10.2741, lon: 77.9355, color: "#2E7D32", icon: "🗑️" },
+        { name: "Ambathurai Bypass E-Waste Point", type: "E-Waste & Hazardous Dropoff", lat: 10.2835, lon: 77.9421, color: "#616161", icon: "💻" }
+      ]
+    },
+    {
+      key: "Dindigul",
+      displayName: "Dindigul, Tamil Nadu",
+      wardLabel: "Dindigul Corporation • Ward 12",
+      lat: 10.3624,
+      lon: 77.9695,
+      points: [
+        { name: "Dindigul Corp. Resource Recovery Center", type: "Recycling Hub", lat: 10.3652, lon: 77.9721, color: "#F57F17", icon: "♻️" },
+        { name: "Begambur Micro Composting Center", type: "Wet Waste & Composting", lat: 10.3558, lon: 77.9634, color: "#2E7D32", icon: "🍃" },
+        { name: "Dindigul Bus Stand Transfer Point", type: "Dry & E-Waste Dropoff", lat: 10.3608, lon: 77.9776, color: "#1976D2", icon: "📦" }
+      ]
+    },
+    {
+      key: "Erode",
+      displayName: "Erode, Tamil Nadu",
+      wardLabel: "Erode Corporation • Ward 18",
+      lat: 11.3410,
+      lon: 77.7172,
+      points: [
+        { name: "Perundurai Rd Micro Composting Center", type: "Wet & Dry Collection Depot", lat: 11.3391, lon: 77.7105, color: "#2E7D32", icon: "🍃" },
+        { name: "Brough Road Recyclable Kiosk", type: "Recycling Hub", lat: 11.3446, lon: 77.7218, color: "#F57F17", icon: "♻️" },
+        { name: "VOC Park Hazardous & E-Waste Booth", type: "Hazardous & E-Waste", lat: 11.3375, lon: 77.7243, color: "#D32F2F", icon: "⚠️" }
+      ]
+    },
+    {
+      key: "Chennai",
+      displayName: "Anna Nagar, Chennai, Tamil Nadu",
+      wardLabel: "GCC Zone 8 • Anna Nagar",
+      lat: 13.0850,
+      lon: 80.2101,
+      points: [
+        { name: "Anna Nagar Tower Park Recycling Hub", type: "Recycling Hub", lat: 13.0847, lon: 80.2116, color: "#F57F17", icon: "♻️" },
+        { name: "Shenoy Nagar Micro Composting Center", type: "Wet & Organic Composting", lat: 13.0785, lon: 80.2248, color: "#2E7D32", icon: "🍃" },
+        { name: "Tirumangalam E-Waste & Dry Dropoff", type: "E-Waste & Dry Point", lat: 13.0856, lon: 80.1972, color: "#616161", icon: "💻" }
+      ]
+    },
+    {
+      key: "Coimbatore",
+      displayName: "RS Puram, Coimbatore, Tamil Nadu",
+      wardLabel: "CCMC West Zone • RS Puram",
+      lat: 11.0086,
+      lon: 76.9511,
+      points: [
+        { name: "DB Road Smart Segregated Bin Hub", type: "Wet & Dry Bins", lat: 11.0098, lon: 76.9527, color: "#2E7D32", icon: "🗑️" },
+        { name: "Race Course Zero-Waste Center", type: "Recycling Hub", lat: 11.0012, lon: 76.9739, color: "#F57F17", icon: "♻️" },
+        { name: "Gandhipuram E-Waste Collection Booth", type: "E-Waste & Hazardous", lat: 11.0176, lon: 76.9674, color: "#616161", icon: "💻" }
+      ]
+    },
+    {
+      key: "Madurai",
+      displayName: "KK Nagar, Madurai, Tamil Nadu",
+      wardLabel: "Madurai Corp. Zone 2 • KK Nagar",
+      lat: 9.9312,
+      lon: 78.1444,
+      points: [
+        { name: "KK Nagar Micro Composting Center", type: "Wet & Composting", lat: 9.9331, lon: 78.1476, color: "#2E7D32", icon: "🍃" },
+        { name: "Tallakulam Recycling & Dry Waste Hub", type: "Recycling Hub", lat: 9.9355, lon: 78.1332, color: "#F57F17", icon: "♻️" },
+        { name: "Anna Nagar Hazardous & E-Waste Point", type: "Hazardous & E-Waste", lat: 9.9228, lon: 78.1489, color: "#D32F2F", icon: "⚠️" }
+      ]
+    }
+  ];
+
+  // Tamil Nadu Ward & Area Waste Collection Schedules
+  var DEFAULT_SCHEDULES = [
+    // Gandhigram
+    { id: 'sc-ggm-1', area: "Gandhigram", wasteType: "WET", title: "Gandhigram Morning Wet Waste Run", days: "Daily (Mon - Sun)", timeSlot: "06:30 AM - 08:15 AM", vehicle: "TN-57-G-1104", supervisor: "S. Muthukumar", status: "Today" },
+    { id: 'sc-ggm-2', area: "Gandhigram", wasteType: "DRY", title: "Gandhigram Dry Plastic & Paper", days: "Tuesday & Friday", timeSlot: "09:00 AM - 11:00 AM", vehicle: "TN-57-G-1108", supervisor: "R. Kavitha", status: "Upcoming" },
+    { id: 'sc-ggm-3', area: "Gandhigram", wasteType: "RECYCLABLE", title: "Gandhigram Recyclables Drive", days: "Wednesday", timeSlot: "10:00 AM - 12:30 PM", vehicle: "TN-57-G-1112", supervisor: "P. Selvam", status: "Upcoming" },
+    { id: 'sc-ggm-4', area: "Gandhigram", wasteType: "HAZARDOUS", title: "Rural Domestic Hazardous Clearance", days: "Saturday", timeSlot: "08:30 AM - 10:30 AM", vehicle: "TN-57-G-1120", supervisor: "M. Karthik", status: "Upcoming" },
+    { id: 'sc-ggm-5', area: "Gandhigram", wasteType: "EWASTE", title: "Gandhigram Monthly E-Waste Van", days: "1st Sunday of Month", timeSlot: "02:30 PM - 05:00 PM", vehicle: "TN-57-G-1125", supervisor: "E-Waste Officer", status: "Upcoming" },
+
+    // Dindigul
+    { id: 'sc-dgl-1', area: "Dindigul", wasteType: "WET", title: "Dindigul Corp. Wet Waste Collection", days: "Daily (Mon - Sun)", timeSlot: "06:15 AM - 08:30 AM", vehicle: "TN-57-N-2201", supervisor: "A. Rajendran", status: "Today" },
+    { id: 'sc-dgl-2', area: "Dindigul", wasteType: "DRY", title: "Dindigul Ward 12 Dry Waste Pickup", days: "Monday & Thursday", timeSlot: "09:15 AM - 11:45 AM", vehicle: "TN-57-N-2205", supervisor: "K. Meena", status: "Upcoming" },
+    { id: 'sc-dgl-3', area: "Dindigul", wasteType: "RECYCLABLE", title: "Begambur & Town Recyclables Run", days: "Wednesday", timeSlot: "10:30 AM - 01:00 PM", vehicle: "TN-57-N-2211", supervisor: "V. Murugan", status: "Upcoming" },
+    { id: 'sc-dgl-4', area: "Dindigul", wasteType: "HAZARDOUS", title: "Medical & Domestic Hazardous Van", days: "Saturday", timeSlot: "08:00 AM - 10:30 AM", vehicle: "TN-57-N-2218", supervisor: "Dr. S. Priya", status: "Upcoming" },
+    { id: 'sc-dgl-5', area: "Dindigul", wasteType: "EWASTE", title: "Dindigul E-Waste Collection Drive", days: "2nd Sunday of Month", timeSlot: "03:00 PM - 05:30 PM", vehicle: "TN-57-N-2224", supervisor: "R. Aravind", status: "Upcoming" },
+
+    // Erode
+    { id: 'sc-erd-1', area: "Erode", wasteType: "WET", title: "Erode Smart Wet Waste Pickup", days: "Daily (Mon - Sun)", timeSlot: "06:30 AM - 08:45 AM", vehicle: "TN-33-C-4402", supervisor: "T. Senthil", status: "Today" },
+    { id: 'sc-erd-2', area: "Erode", wasteType: "DRY", title: "Erode Ward 18 Dry Waste Van", days: "Tuesday & Friday", timeSlot: "09:30 AM - 12:00 PM", vehicle: "TN-33-C-4409", supervisor: "N. Deepa", status: "Upcoming" },
+    { id: 'sc-erd-3', area: "Erode", wasteType: "RECYCLABLE", title: "Brough Rd Recyclables Collection", days: "Wednesday", timeSlot: "10:00 AM - 01:00 PM", vehicle: "TN-33-C-4414", supervisor: "K. Balaji", status: "Upcoming" },
+    { id: 'sc-erd-4', area: "Erode", wasteType: "HAZARDOUS", title: "Hazardous & Battery Disposal Van", days: "Saturday", timeSlot: "08:00 AM - 10:00 AM", vehicle: "TN-33-C-4420", supervisor: "Safety Officer", status: "Upcoming" },
+    { id: 'sc-erd-5', area: "Erode", wasteType: "EWASTE", title: "Erode E-Waste Mobile Hub", days: "1st Sunday of Month", timeSlot: "02:00 PM - 05:00 PM", vehicle: "TN-33-C-4428", supervisor: "Tech Recycle Team", status: "Upcoming" },
+
+    // Chennai
+    { id: 'sc-chn-1', area: "Chennai", wasteType: "WET", title: "GCC Anna Nagar Wet Waste Run", days: "Daily (Mon - Sun)", timeSlot: "06:00 AM - 08:30 AM", vehicle: "TN-01-G-7810", supervisor: "M. Velmurugan", status: "Today" },
+    { id: 'sc-chn-2', area: "Chennai", wasteType: "DRY", title: "GCC Zone 8 Dry Waste Pickup", days: "Tuesday & Friday", timeSlot: "09:00 AM - 11:30 AM", vehicle: "TN-01-G-7814", supervisor: "L. Revathi", status: "Upcoming" },
+    { id: 'sc-chn-3', area: "Chennai", wasteType: "RECYCLABLE", title: "Anna Nagar Recyclable Special", days: "Wednesday", timeSlot: "10:00 AM - 01:00 PM", vehicle: "TN-01-G-7821", supervisor: "R. Ganesh", status: "Upcoming" },
+    { id: 'sc-chn-4', area: "Chennai", wasteType: "HAZARDOUS", title: "Domestic Hazardous Clearance", days: "Saturday", timeSlot: "08:00 AM - 10:30 AM", vehicle: "TN-01-G-7829", supervisor: "Zone Safety Officer", status: "Upcoming" },
+    { id: 'sc-chn-5', area: "Chennai", wasteType: "EWASTE", title: "GCC E-Waste Collection Drive", days: "1st Sunday of Month", timeSlot: "02:00 PM - 05:00 PM", vehicle: "TN-01-G-7835", supervisor: "E-Waste Depot", status: "Upcoming" },
+
+    // Coimbatore
+    { id: 'sc-cbe-1', area: "Coimbatore", wasteType: "WET", title: "CCMC RS Puram Wet Waste Run", days: "Daily (Mon - Sun)", timeSlot: "06:30 AM - 08:30 AM", vehicle: "TN-37-C-3102", supervisor: "S. Prabhakaran", status: "Today" },
+    { id: 'sc-cbe-2', area: "Coimbatore", wasteType: "DRY", title: "CCMC West Zone Dry Waste", days: "Monday & Thursday", timeSlot: "09:00 AM - 11:30 AM", vehicle: "TN-37-C-3108", supervisor: "G. Anitha", status: "Upcoming" },
+    { id: 'sc-cbe-3', area: "Coimbatore", wasteType: "RECYCLABLE", title: "RS Puram Recyclables Van", days: "Wednesday", timeSlot: "10:15 AM - 01:00 PM", vehicle: "TN-37-C-3115", supervisor: "P. Vignesh", status: "Upcoming" },
+    { id: 'sc-cbe-4', area: "Coimbatore", wasteType: "HAZARDOUS", title: "Coimbatore Hazardous Pickup", days: "Saturday", timeSlot: "08:30 AM - 10:30 AM", vehicle: "TN-37-C-3121", supervisor: "Safety Desk", status: "Upcoming" },
+    { id: 'sc-cbe-5', area: "Coimbatore", wasteType: "EWASTE", title: "CCMC Monthly E-Waste Drive", days: "3rd Sunday of Month", timeSlot: "02:00 PM - 04:30 PM", vehicle: "TN-37-C-3128", supervisor: "E-Waste Cell", status: "Upcoming" },
+
+    // Madurai
+    { id: 'sc-mdu-1', area: "Madurai", wasteType: "WET", title: "Madurai KK Nagar Wet Waste Run", days: "Daily (Mon - Sun)", timeSlot: "06:15 AM - 08:15 AM", vehicle: "TN-59-M-5501", supervisor: "K. Pandian", status: "Today" },
+    { id: 'sc-mdu-2', area: "Madurai", wasteType: "DRY", title: "Madurai Zone 2 Dry Waste Pickup", days: "Tuesday & Friday", timeSlot: "09:00 AM - 11:30 AM", vehicle: "TN-59-M-5507", supervisor: "S. Mahalakshmi", status: "Upcoming" },
+    { id: 'sc-mdu-3', area: "Madurai", wasteType: "RECYCLABLE", title: "Tallakulam & KK Nagar Recyclables", days: "Wednesday", timeSlot: "10:00 AM - 12:45 PM", vehicle: "TN-59-M-5514", supervisor: "M. Saravanan", status: "Upcoming" },
+    { id: 'sc-mdu-4', area: "Madurai", wasteType: "HAZARDOUS", title: "Madurai Hazardous Waste Van", days: "Saturday", timeSlot: "08:00 AM - 10:00 AM", vehicle: "TN-59-M-5520", supervisor: "Health Inspector", status: "Upcoming" },
+    { id: 'sc-mdu-5', area: "Madurai", wasteType: "EWASTE", title: "Madurai E-Waste Collection Van", days: "1st Sunday of Month", timeSlot: "02:30 PM - 05:00 PM", vehicle: "TN-59-M-5526", supervisor: "E-Waste Team", status: "Upcoming" }
+  ];
+
+  // Common item segregation lookup dictionary
+  var SEGREGATION_DB = [
+    { item: "pizza box", cat: "WET", note: "If soiled with oil/cheese, place in Wet Waste. Clean top lid can go to Dry/Recyclable." },
+    { item: "milk packet", cat: "DRY", note: "Rinse with water, let dry completely, then put in Dry Waste." },
+    { item: "battery", cat: "HAZARDOUS", note: "Never throw in common trash. Store dry and hand over on Saturday hazardous collection." },
+    { item: "medicine", cat: "HAZARDOUS", note: "Expired pills and strips go to Hazardous Waste." },
+    { item: "phone charger", cat: "EWASTE", note: "Electronic cables and chargers belong to E-Waste." },
+    { item: "vegetable peel", cat: "WET", note: "100% compostable. Place in Green Bin." },
+    { item: "plastic bottle", cat: "RECYCLABLE", note: "Crush bottle and put cap on; place in Recyclable/Dry Waste." },
+    { item: "newspaper", cat: "RECYCLABLE", note: "Keep dry and bundle for Wednesday recyclable truck." },
+    { item: "aluminum can", cat: "RECYCLABLE", note: "Rinse and dispose in Yellow Recyclable bin." },
+    { item: "paint can", cat: "HAZARDOUS", note: "Chemical residue is harmful; place in Hazardous Waste." },
+    { item: "light bulb", cat: "HAZARDOUS", note: "CFL and fluorescent tubes contain mercury; handle safely in Hazardous Waste." },
+    { item: "coconut shell", cat: "WET", note: "Organic yard waste; goes with Wet/Garden waste." }
+  ];
+
+  // FNV-1a simple password hash
+  function hashPassword(pwd) {
+    var hash = 0x811c9dc5;
+    for (var i = 0; i < pwd.length; i++) {
+      hash ^= pwd.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    return ('0000000' + (hash >>> 0).toString(16)).slice(-8);
+  }
+
+  // --- LocalStorage Helpers ---
+  function getStorage(key, fallback) {
+    try {
+      var val = localStorage.getItem(key);
+      return val ? JSON.parse(val) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function setStorage(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (e) {
+      console.warn("Storage write failed for " + key, e);
+    }
+  }
+
+  // Calculate distance in km between two lat/lon points
+  function calculateDistance(lat1, lon1, lat2, lon2) {
+    var R = 6371; // Earth radius in km
+    var dLat = (lat2 - lat1) * Math.PI / 180;
+    var dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon/2) * Math.sin(dLon/2);
+    var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+  }
+
+  // --- PART 1: Strict Reverse Geocoding with Nominatim (User Rules) ---
+  function reverseGeocode(lat, lon, callback) {
+    var roundedLat = lat.toFixed(3);
+    var roundedLon = lon.toFixed(3);
+    var cacheKey = 'wc_geo_' + roundedLat + '_' + roundedLon;
+
+    // Movement threshold: one request per movement of 100m or more
+    if (lastGeocodedCoords && lastGeocodedAddress) {
+      var distKm = calculateDistance(lat, lon, lastGeocodedCoords.lat, lastGeocodedCoords.lon);
+      if (distKm < 0.1) { // less than 100 meters
+        console.log("EcoWasteJS ADDRESS " + lastGeocodedAddress);
+        callback(lastGeocodedAddress);
+        return;
+      }
+    }
+
+    // Check localStorage cache (rounded to 3 decimals)
+    var cached = getStorage(cacheKey, null);
+    if (cached) {
+      lastGeocodedCoords = { lat: lat, lon: lon };
+      lastGeocodedAddress = cached;
+      console.log("EcoWasteJS ADDRESS " + cached);
+      callback(cached);
+      return;
+    }
+
+    // Call Nominatim with jsonv2, zoom=18, addressdetails=1, accept-language=en
+    var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon) + '&zoom=18&addressdetails=1&accept-language=en';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 8000;
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var formatted = buildAddressFromNominatim(data, lat, lon);
+          lastGeocodedCoords = { lat: lat, lon: lon };
+          lastGeocodedAddress = formatted;
+          setStorage(cacheKey, formatted);
+          console.log("EcoWasteJS ADDRESS " + formatted);
+          callback(formatted);
+        } catch (e) {
+          var coordsFallback = lat.toFixed(4) + ", " + lon.toFixed(4);
+          console.log("EcoWasteJS ADDRESS " + coordsFallback);
+          callback(coordsFallback);
+        }
+      } else {
+        var coordsFallback = lat.toFixed(4) + ", " + lon.toFixed(4);
+        console.log("EcoWasteJS ADDRESS " + coordsFallback);
+        callback(coordsFallback);
+      }
+    };
+    xhr.onerror = function() {
+      var coordsFallback = lat.toFixed(4) + ", " + lon.toFixed(4);
+      console.log("EcoWasteJS ADDRESS " + coordsFallback);
+      callback(coordsFallback);
+    };
+    xhr.ontimeout = function() {
+      var coordsFallback = lat.toFixed(4) + ", " + lon.toFixed(4);
+      console.log("EcoWasteJS ADDRESS " + coordsFallback);
+      callback(coordsFallback);
+    };
+    xhr.send();
+  }
+
+  /**
+   * Build display name from real response fields in exact order:
+   * 1. suburb / neighbourhood / village / hamlet
+   * 2. city / town / municipality
+   * 3. state_district / county
+   * 4. state
+   * Never append a fixed city name. Never show only a road code like "CA 20".
+   */
+  function buildAddressFromNominatim(data, lat, lon) {
+    if (!data || !data.address) {
+      return lat.toFixed(4) + ", " + lon.toFixed(4);
+    }
+    var addr = data.address;
+    var parts = [];
+
+    // 1. Suburb / neighbourhood / village / hamlet
+    var local = addr.suburb || addr.neighbourhood || addr.village || addr.hamlet || addr.residential || "";
+    // If local is missing, check road ONLY if it is a real descriptive name (not a bare code like "CA 20")
+    if (!local && addr.road && !/^[A-Z0-9\s-]+$/i.test(addr.road.trim())) {
+      local = addr.road.trim();
+    }
+    if (local) {
+      parts.push(local);
+    }
+
+    // 2. City / town / municipality
+    var city = addr.city || addr.town || addr.municipality || "";
+    if (city && parts.indexOf(city) === -1) {
+      parts.push(city);
+    }
+
+    // 3. State_district / county
+    var district = addr.state_district || addr.county || "";
+    if (district && parts.indexOf(district) === -1) {
+      parts.push(district);
+    }
+
+    // 4. State
+    var state = addr.state || "";
+    if (state && parts.indexOf(state) === -1) {
+      parts.push(state);
+    }
+
+    // If all are missing, return coordinates
+    if (parts.length === 0) {
+      return lat.toFixed(4) + ", " + lon.toFixed(4);
+    }
+
+    return parts.join(", ");
+  }
+
+  // --- Service Area Matching & Outside-Area Detection ---
+  function findSupportedAreaByCoords(lat, lon) {
+    var bestArea = null;
+    var bestDist = 999999;
+    for (var i = 0; i < SERVICE_AREAS.length; i++) {
+      var a = SERVICE_AREAS[i];
+      var d = calculateDistance(lat, lon, a.lat, a.lon);
+      if (d <= 35 && d < bestDist) { // Within 35 km of a supported Tamil Nadu service area
+        bestDist = d;
+        bestArea = a;
+      }
+    }
+    return bestArea;
+  }
+
+  function findSupportedAreaByName(text) {
+    if (!text) return null;
+    var clean = text.trim().toLowerCase();
+    for (var i = 0; i < SERVICE_AREAS.length; i++) {
+      var a = SERVICE_AREAS[i];
+      if (clean === a.key.toLowerCase() ||
+          clean === a.displayName.toLowerCase() ||
+          clean.indexOf(a.key.toLowerCase()) !== -1 ||
+          a.displayName.toLowerCase().indexOf(clean) !== -1) {
+        return a;
+      }
+    }
+    return null;
+  }
+
+  function updateOutsideServiceUI(isOutside) {
+    var homeBanner = document.getElementById('home-outside-banner');
+    var mapBanner = document.getElementById('map-outside-banner');
+    if (homeBanner) homeBanner.style.display = (!isManualLocation && isOutside) ? 'block' : 'none';
+    if (mapBanner) mapBanner.style.display = (!isManualLocation && isOutside) ? 'block' : 'none';
+  }
+
+  // --- Location Refresh & Telemetry Core ---
+  window.refreshUserLocation = function(forceFresh) {
+    // If user explicitly asked for a fresh GPS fix, switch out of manual mode
+    if (forceFresh && isManualLocation) {
+      isManualLocation = false;
+      setStorage('wc_location_mode', 'gps');
+      localStorage.removeItem('wc_manual_location');
+      updateLocationBadges(false);
+    }
+
+    // If user is in remembered manual mode and this is an automatic background refresh, keep manual selection
+    if (!forceFresh && isManualLocation) {
+      return;
+    }
+
+    console.log("EcoWasteJS GPS requesting location");
+    var mapStatus = document.getElementById('map-status-msg');
+    if (mapStatus) mapStatus.textContent = "Acquiring live GPS fix...";
+
+    var timeoutMs = 10000;
+    var responded = false;
+
+    function handleSuccess(lat, lon, accuracy, source) {
+      if (responded) return;
+      responded = true;
+
+      // Ignore async GPS callback if user switched to manual mode in the meantime
+      if (isManualLocation) return;
+
+      currentCoords = { lat: lat, lon: lon, accuracy: accuracy, isManual: false };
+      isManualLocation = false;
+      lastLocationUpdateTime = new Date();
+      var timeStr = lastLocationUpdateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      // Log to Logcat: "EcoWasteJS GPS lat,lng,accuracy"
+      console.log("EcoWasteJS GPS " + lat + "," + lon + "," + accuracy);
+
+      // Real-time debug telemetry line on Map screen
+      var debugLine = document.getElementById('map-debug-line');
+      if (debugLine) {
+        debugLine.textContent = "Lat: " + lat.toFixed(4) + ", Lng: " + lon.toFixed(4) + ", Accuracy: ±" + Math.round(accuracy) + " m, Updated: " + timeStr;
+      }
+
+      updateLocationBadges(false);
+
+      var homeLast = document.getElementById('home-last-updated');
+      var mapLast = document.getElementById('map-last-updated');
+      if (homeLast) homeLast.textContent = "Updated " + timeStr;
+      if (mapLast) mapLast.textContent = "Updated " + timeStr;
+
+      // Check whether live GPS coordinates are inside a supported Tamil Nadu service area
+      var matchedByCoords = findSupportedAreaByCoords(lat, lon);
+
+      reverseGeocode(lat, lon, function(address) {
+        if (isManualLocation) return;
+        currentArea = address;
+        var matchedArea = matchedByCoords || findSupportedAreaByName(address);
+        if (matchedArea) {
+          isOutsideServiceArea = false;
+          activeServiceArea = matchedArea;
+        } else {
+          isOutsideServiceArea = true;
+          activeServiceArea = null;
+        }
+        updateOutsideServiceUI(isOutsideServiceArea);
+        updateAllLocationDisplays(address, lat, lon);
+        renderHomeTodayStrip();
+        if (currentScreen === 'screen-schedule') {
+          renderScheduleScreen();
+        }
+      });
+
+      // Update map marker if map active
+      if (mapInstance && window.L) {
+        updateUserLocationOnMap(lat, lon, accuracy);
+        mapInstance.invalidateSize();
+        fetchNearbyDisposalPoints(lat, lon);
+      }
+    }
+
+    function handleFailure(errCode, errMsg) {
+      if (isManualLocation) return;
+      console.log("EcoWasteJS GPS error code: " + errCode + ", message: " + errMsg);
+
+      // Attempt native Android fallback via @JavascriptInterface
+      if (window.Android && window.Android.getLocation) {
+        console.log("EcoWasteJS GPS attempting native Android.getLocation fallback");
+        window.Android.getLocation("onNativeLocationResult");
+        return;
+      } else if (window.AndroidBridge && window.AndroidBridge.getLocation) {
+        console.log("EcoWasteJS GPS attempting native AndroidBridge.getLocation fallback");
+        window.AndroidBridge.getLocation("onNativeLocationResult");
+        return;
+      }
+
+      onLocationCompletelyFailed(errCode, errMsg);
+    }
+
+    // Try HTML5 navigator.geolocation first
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        handleSuccess(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy || 15, "navigator.geolocation");
+      }, function(err) {
+        handleFailure(err.code, err.message);
+      }, {
+        enableHighAccuracy: true,
+        timeout: timeoutMs,
+        maximumAge: forceFresh ? 0 : 5000
+      });
+    } else {
+      handleFailure(2, "Geolocation not supported");
+    }
+  };
+
+  window.onNativeLocationResult = function(lat, lon, accuracy) {
+    if (isManualLocation) return;
+
+    if (lat && lon && lat !== 0.0 && lon !== 0.0) {
+      console.log("EcoWasteJS GPS native fallback success: " + lat + "," + lon + "," + accuracy);
+      currentCoords = { lat: lat, lon: lon, accuracy: accuracy, isManual: false };
+      isManualLocation = false;
+      lastLocationUpdateTime = new Date();
+      var timeStr = lastLocationUpdateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      console.log("EcoWasteJS GPS " + lat + "," + lon + "," + accuracy);
+
+      var debugLine = document.getElementById('map-debug-line');
+      if (debugLine) {
+        debugLine.textContent = "Lat: " + lat.toFixed(4) + ", Lng: " + lon.toFixed(4) + ", Accuracy: ±" + Math.round(accuracy) + " m, Updated: " + timeStr;
+      }
+
+      updateLocationBadges(false);
+
+      var homeLast = document.getElementById('home-last-updated');
+      var mapLast = document.getElementById('map-last-updated');
+      if (homeLast) homeLast.textContent = "Updated " + timeStr;
+      if (mapLast) mapLast.textContent = "Updated " + timeStr;
+
+      var matchedByCoords = findSupportedAreaByCoords(lat, lon);
+
+      reverseGeocode(lat, lon, function(address) {
+        if (isManualLocation) return;
+        currentArea = address;
+        var matchedArea = matchedByCoords || findSupportedAreaByName(address);
+        if (matchedArea) {
+          isOutsideServiceArea = false;
+          activeServiceArea = matchedArea;
+        } else {
+          isOutsideServiceArea = true;
+          activeServiceArea = null;
+        }
+        updateOutsideServiceUI(isOutsideServiceArea);
+        updateAllLocationDisplays(address, lat, lon);
+        renderHomeTodayStrip();
+        if (currentScreen === 'screen-schedule') {
+          renderScheduleScreen();
+        }
+      });
+
+      if (mapInstance && window.L) {
+        updateUserLocationOnMap(lat, lon, accuracy);
+        mapInstance.invalidateSize();
+        fetchNearbyDisposalPoints(lat, lon);
+      }
+    } else {
+      onLocationCompletelyFailed(2, "Native GPS fix unavailable");
+    }
+  };
+
+  function onLocationCompletelyFailed(errCode, errMsg) {
+    if (isManualLocation) return;
+
+    var errorText = "Location unavailable (" + errMsg + ")";
+    if (errCode === 1) errorText = "Location permission denied. Please allow location in App Settings.";
+    else if (errCode === 3) errorText = "GPS location request timed out. Please verify device GPS is enabled.";
+
+    var streetElem = document.getElementById('map-current-street');
+    if (streetElem) {
+      streetElem.innerHTML = '⚠️ ' + errorText +
+        ' <button class="link-btn" onclick="window.refreshUserLocation(true)" style="margin-left:6px;">Retry GPS</button>' +
+        ' <button class="link-btn" onclick="window.openManualLocationModal()" style="margin-left:6px;">Set manually</button>';
+    }
+
+    var homeArea = document.getElementById('home-area-text');
+    if (homeArea) homeArea.textContent = "Location unavailable";
+
+    var mapStatus = document.getElementById('map-status-msg');
+    if (mapStatus) mapStatus.textContent = errorText;
+
+    var retryBtn = document.getElementById('btn-map-retry');
+    if (retryBtn) retryBtn.style.display = 'inline-block';
+  }
+
+  // Visual status indicators for [LIVE GPS] vs [MANUAL] + "Use real location" buttons
+  function updateLocationBadges(isManual) {
+    var badges = [
+      document.getElementById('home-loc-badge'),
+      document.getElementById('map-loc-badge'),
+      document.getElementById('schedule-loc-badge')
+    ];
+    for (var i = 0; i < badges.length; i++) {
+      var b = badges[i];
+      if (!b) continue;
+      if (isManual) {
+        b.textContent = "✏️ [MANUAL]";
+        b.style.background = "#FFF3E0";
+        b.style.color = "#E65100";
+      } else {
+        b.textContent = "📡 LIVE GPS";
+        b.style.background = "#E8F5E9";
+        b.style.color = "#2E7D32";
+      }
+    }
+
+    // Show/hide "Use real location" buttons
+    var homeReal = document.getElementById('home-btn-use-real');
+    var homeSep = document.getElementById('home-use-real-sep');
+    var mapReal = document.getElementById('map-btn-use-real');
+    var schedReal = document.getElementById('schedule-btn-use-real');
+
+    if (homeReal) homeReal.style.display = isManual ? 'inline-block' : 'none';
+    if (homeSep) homeSep.style.display = isManual ? 'inline' : 'none';
+    if (mapReal) mapReal.style.display = isManual ? 'inline-block' : 'none';
+    if (schedReal) schedReal.style.display = isManual ? 'inline-block' : 'none';
+  }
+
+  // --- Manual Ward / Area Picker Modal ---
+  function renderManualAreaPickerList() {
+    var listEl = document.getElementById('manual-areas-list');
+    if (!listEl) return;
+
+    var html = '';
+    for (var i = 0; i < SERVICE_AREAS.length; i++) {
+      var a = SERVICE_AREAS[i];
+      var isSelected = isManualLocation && activeServiceArea && activeServiceArea.key === a.key;
+      var borderStyle = isSelected ? '2px solid var(--primary)' : '1px solid var(--border-light)';
+      var bgStyle = isSelected ? 'var(--primary-container)' : 'var(--card-bg)';
+
+      html += '<button type="button" onclick="window.selectManualServiceArea(\'' + a.key + '\')" ' +
+        'style="text-align:left; width:100%; padding:10px 12px; border-radius:10px; border:' + borderStyle + '; background:' + bgStyle + '; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+          '<div>' +
+            '<div style="font-size:14px; font-weight:700; color:var(--text-main);">📍 ' + a.displayName + '</div>' +
+            '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">' + a.wardLabel + ' • ' + a.points.length + ' Collection Points</div>' +
+          '</div>' +
+          '<span style="font-size:12px; font-weight:700; color:var(--primary); white-space:nowrap;">' + (isSelected ? '✓ Active' : 'Select →') + '</span>' +
+        '</button>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  window.openManualLocationModal = function() {
+    renderManualAreaPickerList();
+    var modal = document.getElementById('modal-manual-location');
+    var input = document.getElementById('manual-location-input');
+    if (input) {
+      input.value = (isManualLocation && currentArea && currentArea.indexOf("Detecting") === -1) ? currentArea : '';
+    }
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeManualLocationModal = function() {
+    var modal = document.getElementById('modal-manual-location');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.selectManualServiceArea = function(areaKey) {
+    window.closeManualLocationModal();
+    applyManualLocation(areaKey, false);
+  };
+
+  window.handleManualLocationSubmit = function(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    var input = document.getElementById('manual-location-input');
+    var val = input ? input.value.trim() : '';
+    if (!val) {
+      nativeToast("Please select or enter an area or ward name");
+      return;
+    }
+    window.closeManualLocationModal();
+    applyManualLocation(val, false);
+  };
+
+  // Requirement 4: Switch back to real live GPS location
+  window.useRealLocation = function() {
+    window.closeManualLocationModal();
+    isManualLocation = false;
+    isOutsideServiceArea = false;
+    activeServiceArea = null;
+    currentCoords = null;
+    currentArea = "Detecting current location...";
+
+    setStorage('wc_location_mode', 'gps');
+    localStorage.removeItem('wc_manual_location');
+
+    updateLocationBadges(false);
+    updateOutsideServiceUI(false);
+
+    var homeArea = document.getElementById('home-area-text');
+    if (homeArea) homeArea.textContent = "Detecting current location...";
+    var mapStreet = document.getElementById('map-current-street');
+    if (mapStreet) mapStreet.textContent = "📍 Detecting live GPS location...";
+    var schedLabel = document.getElementById('schedule-area-label');
+    if (schedLabel) schedLabel.textContent = "Detecting live GPS location...";
+
+    nativeToast("Switching back to live GPS location...");
+    window.refreshUserLocation(true);
+  };
+
+  window.switchToLiveGpsFromModal = function() {
+    window.useRealLocation();
+  };
+
+  function applyManualLocation(manualInput, silent) {
+    var matchedArea = findSupportedAreaByName(manualInput);
+    var displayName = matchedArea ? matchedArea.displayName : manualInput;
+    var saveKey = matchedArea ? matchedArea.key : manualInput;
+
+    isManualLocation = true;
+    isOutsideServiceArea = false;
+    activeServiceArea = matchedArea;
+    currentArea = displayName;
+    lastLocationUpdateTime = new Date();
+    var timeStr = lastLocationUpdateTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+    if (matchedArea) {
+      currentCoords = { lat: matchedArea.lat, lon: matchedArea.lon, accuracy: 0, isManual: true };
+    }
+
+    // Remember last selected area in localStorage
+    setStorage('wc_location_mode', 'manual');
+    setStorage('wc_manual_location', {
+      name: saveKey,
+      displayName: displayName,
+      lat: matchedArea ? matchedArea.lat : null,
+      lon: matchedArea ? matchedArea.lon : null,
+      savedAt: Date.now()
+    });
+
+    updateLocationBadges(true);
+    updateOutsideServiceUI(false);
+
+    var debugLine = document.getElementById('map-debug-line');
+    if (debugLine) {
+      if (matchedArea) {
+        debugLine.textContent = "Manual Area: " + matchedArea.key + " (" + matchedArea.lat.toFixed(4) + ", " + matchedArea.lon.toFixed(4) + ") | Mode: MANUAL | Set: " + timeStr;
+      } else {
+        debugLine.textContent = "Manual Area: " + displayName + " | Mode: MANUAL | Set: " + timeStr;
+      }
+    }
+
+    console.log("EcoWasteJS ADDRESS " + displayName + " [Manual]");
+
+    var homeArea = document.getElementById('home-area-text');
+    if (homeArea) homeArea.textContent = displayName;
+
+    var mapStreet = document.getElementById('map-current-street');
+    if (mapStreet) mapStreet.textContent = "📍 " + displayName;
+
+    var schedLabel = document.getElementById('schedule-area-label');
+    if (schedLabel) schedLabel.textContent = displayName;
+
+    var profileWard = document.getElementById('profile-ward');
+    if (profileWard) profileWard.textContent = displayName;
+
+    var reportGps = document.getElementById('report-gps-display');
+    if (reportGps && matchedArea) {
+      reportGps.textContent = "Manual Area: " + displayName + " (" + matchedArea.lat.toFixed(4) + ", " + matchedArea.lon.toFixed(4) + ")";
+    }
+
+    var homeLast = document.getElementById('home-last-updated');
+    var mapLast = document.getElementById('map-last-updated');
+    if (homeLast) homeLast.textContent = "Manual area selected • " + timeStr;
+    if (mapLast) mapLast.textContent = "Manual area selected • " + timeStr;
+
+    updateNextCollectionForArea(displayName);
+    renderHomeTodayStrip();
+    if (currentScreen === 'screen-schedule') {
+      renderScheduleScreen();
+    }
+
+    // Center the map on the manually selected area and plot its collection points
+    if (mapInstance && window.L && matchedArea) {
+      if (accuracyCircle) {
+        try { mapInstance.removeLayer(accuracyCircle); } catch (err) {}
+        accuracyCircle = null;
+      }
+      if (routePolyline) {
+        try { mapInstance.removeLayer(routePolyline); } catch (err) {}
+        routePolyline = null;
+      }
+      mapInstance.setView([matchedArea.lat, matchedArea.lon], 14, { animate: true });
+      mapInstance.invalidateSize();
+      updateManualAreaMarkerOnMap(matchedArea);
+      renderServiceAreaPoints(matchedArea);
+    }
+
+    if (!silent) {
+      nativeToast("Area set to " + displayName + " [MANUAL]");
+    }
+  }
+
+  // Update real area name across all screens (Live GPS mode)
+  function updateAllLocationDisplays(address, lat, lon) {
+    var homeArea = document.getElementById('home-area-text');
+    if (homeArea) homeArea.textContent = address;
+
+    var mapStreet = document.getElementById('map-current-street');
+    if (mapStreet) mapStreet.textContent = "📍 " + address;
+
+    var schedLabel = document.getElementById('schedule-area-label');
+    if (schedLabel) schedLabel.textContent = address;
+
+    var profileWard = document.getElementById('profile-ward');
+    if (profileWard) {
+      profileWard.textContent = (currentUser && currentUser.area && !isOutsideServiceArea) ? currentUser.area : address;
+    }
+
+    var reportGps = document.getElementById('report-gps-display');
+    if (reportGps) {
+      reportGps.textContent = "Lat: " + lat.toFixed(4) + ", Lon: " + lon.toFixed(4) + " (" + address + ")";
+    }
+
+    updateNextCollectionForArea(address);
+  }
+
+  function getMatchingSchedulesForArea(areaName) {
+    if (!isManualLocation && isOutsideServiceArea) {
+      return [];
+    }
+
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    var searchTerms = [];
+    if (activeServiceArea && activeServiceArea.key) {
+      searchTerms.push(activeServiceArea.key.toLowerCase());
+    }
+    if (areaName && areaName.indexOf("Detecting") === -1) {
+      searchTerms.push(areaName.toLowerCase());
+    }
+    if (searchTerms.length === 0 && currentUser && currentUser.area) {
+      searchTerms.push(currentUser.area.toLowerCase());
+    }
+
+    if (searchTerms.length === 0) return [];
+
+    return schedules.filter(function(s) {
+      var sArea = s.area.toLowerCase();
+      for (var i = 0; i < searchTerms.length; i++) {
+        var t = searchTerms[i];
+        if (t.indexOf(sArea) !== -1 || sArea.indexOf(t) !== -1) {
+          return true;
+        }
+      }
+      return false;
+    });
+  }
+
+  // Next collection calculation from detected or manually selected area
+  function updateNextCollectionForArea(areaName) {
+    var homeNextBadge = document.getElementById('home-next-waste-badge');
+    var homeCountdownTime = document.getElementById('home-countdown-time');
+    var homeCountdownDetails = document.getElementById('home-countdown-details');
+    var mapNextBadge = document.getElementById('map-next-badge');
+    var mapNextInfo = document.getElementById('map-next-pickup-info');
+
+    // Requirement 2: Outside service areas message in Live GPS mode
+    if (!isManualLocation && isOutsideServiceArea) {
+      if (homeNextBadge) homeNextBadge.style.display = 'none';
+      if (mapNextBadge) mapNextBadge.style.display = 'none';
+      if (homeCountdownTime) homeCountdownTime.textContent = "Outside Service Area";
+      if (homeCountdownDetails) {
+        homeCountdownDetails.innerHTML = '<span>Your location is outside our service areas. Choose your area manually.</span> ' +
+          '<button type="button" class="link-btn" onclick="window.openManualLocationModal()" style="color:#FFFFFF; font-weight:700; text-decoration:underline; margin-left:4px;">Choose Area Manually ➔</button>';
+      }
+      if (mapNextInfo) {
+        mapNextInfo.innerHTML = '<span>Your location is outside our service areas. Choose your area manually.</span> ' +
+          '<button type="button" class="link-btn" onclick="window.openManualLocationModal()" style="font-size:12px; font-weight:700; margin-left:4px;">Choose Area</button>';
+      }
+      return;
+    }
+
+    if (!areaName || areaName.indexOf("Detecting") !== -1) {
+      if (homeCountdownTime) homeCountdownTime.textContent = "Locating your ward schedule...";
+      if (mapNextInfo) mapNextInfo.textContent = "Detecting schedule for your location...";
+      return;
+    }
+
+    var matching = getMatchingSchedulesForArea(areaName);
+
+    if (matching.length > 0) {
+      var nextItem = matching[0];
+      for (var i = 0; i < matching.length; i++) {
+        if (matching[i].status === 'Today') {
+          nextItem = matching[i];
+          break;
+        }
+      }
+      var wt = WASTE_TYPES[nextItem.wasteType] || WASTE_TYPES.WET;
+
+      if (homeNextBadge) {
+        homeNextBadge.style.display = 'inline-flex';
+        homeNextBadge.textContent = wt.icon + " " + wt.name;
+        homeNextBadge.className = "waste-badge " + wt.badgeClass;
+      }
+      if (mapNextBadge) {
+        mapNextBadge.style.display = 'inline-flex';
+        mapNextBadge.textContent = wt.icon + " " + wt.name;
+        mapNextBadge.className = "waste-badge " + wt.badgeClass;
+      }
+      if (homeCountdownTime && (homeCountdownTime.textContent.indexOf("Outside") !== -1 || homeCountdownTime.textContent.indexOf("No schedule") !== -1 || homeCountdownTime.textContent.indexOf("Locating") !== -1)) {
+        homeCountdownTime.textContent = "Truck arrives in --h --m";
+        updateHomeCountdown();
+      }
+      if (homeCountdownDetails) {
+        homeCountdownDetails.textContent = nextItem.area + ": " + nextItem.title + " • " + nextItem.timeSlot + " (" + nextItem.vehicle + ")";
+      }
+      if (mapNextInfo) {
+        mapNextInfo.innerHTML = "<strong>Next pickup (" + nextItem.area + "):</strong> " + wt.name + " • " + nextItem.timeSlot + " (" + nextItem.days + ")";
+      }
+    } else {
+      if (homeNextBadge) homeNextBadge.style.display = 'none';
+      if (mapNextBadge) mapNextBadge.style.display = 'none';
+      if (homeCountdownTime) homeCountdownTime.textContent = "No schedule for this area yet";
+      if (homeCountdownDetails) {
+        homeCountdownDetails.innerHTML = '<button class="link-btn" onclick="window.openManualLocationModal()" style="color:#FFFFFF; font-weight:700;">Choose a supported Tamil Nadu area ➔</button>';
+      }
+      if (mapNextInfo) {
+        mapNextInfo.innerHTML = '<span>No schedule for this area yet.</span> <button class="link-btn" onclick="window.openManualLocationModal()" style="font-size:12px; margin-left:6px;">Choose area</button>';
+      }
+    }
+  }
+
+  // --- Sign Up & Edit Profile GPS Fillers ---
+  window.useCurrentLocationForArea = function() {
+    nativeToast("Detecting your location...");
+    window.refreshUserLocation(true);
+    if (currentCoords) {
+      reverseGeocode(currentCoords.lat, currentCoords.lon, function(address) {
+        var areaInput = document.getElementById('signup-area');
+        if (areaInput) {
+          areaInput.value = address;
+          nativeToast("Location set: " + address);
+        }
+      });
+    } else {
+      setTimeout(function() {
+        if (currentArea && currentArea.indexOf("Detecting") === -1) {
+          var areaInput = document.getElementById('signup-area');
+          if (areaInput) areaInput.value = currentArea;
+        }
+      }, 1500);
+    }
+  };
+
+  window.useCurrentLocationForEditArea = function() {
+    nativeToast("Detecting your location...");
+    window.refreshUserLocation(true);
+    if (currentCoords) {
+      reverseGeocode(currentCoords.lat, currentCoords.lon, function(address) {
+        var editInput = document.getElementById('edit-area');
+        if (editInput) {
+          editInput.value = address;
+          nativeToast("Location set: " + address);
+        }
+      });
+    }
+  };
+
+  // --- Navigation & Screen Manager ---
+  window.navigateTo = function(screenId, addToHistory) {
+    if (addToHistory === undefined) addToHistory = true;
+
+    var screens = document.querySelectorAll('.screen');
+    var target = document.getElementById(screenId);
+
+    if (!target) {
+      console.warn("Screen not found: " + screenId);
+      return;
+    }
+
+    if (addToHistory && currentScreen !== screenId && currentScreen !== 'screen-splash') {
+      screenHistory.push(currentScreen);
+    }
+
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.remove('active');
+    }
+    target.classList.add('active');
+    currentScreen = screenId;
+
+    updateBottomNavState(screenId);
+
+    if (screenId === 'screen-home') {
+      renderHomeScreen();
+    } else if (screenId === 'screen-schedule') {
+      renderScheduleScreen();
+    } else if (screenId === 'screen-calendar') {
+      renderCalendarScreen();
+    } else if (screenId === 'screen-reminders') {
+      renderRemindersScreen();
+    } else if (screenId === 'screen-notifications') {
+      renderNotificationsScreen();
+    } else if (screenId === 'screen-report') {
+      renderReportScreen();
+    } else if (screenId === 'screen-map') {
+      window.initMapScreen(false);
+    } else if (screenId === 'screen-profile') {
+      renderProfileScreen();
+    } else if (screenId === 'screen-admin') {
+      renderAdminScreen();
+    }
+  };
+
+  window.handleAndroidBack = function() {
+    var openModals = document.querySelectorAll('.modal-overlay.show');
+    if (openModals.length > 0) {
+      for (var i = 0; i < openModals.length; i++) {
+        openModals[i].classList.remove('show');
+      }
+      return true;
+    }
+
+    if (screenHistory.length > 0) {
+      var prev = screenHistory.pop();
+      window.navigateTo(prev, false);
+      return true;
+    }
+    return false;
+  };
+
+  function updateBottomNavState(screenId) {
+    var nav = document.getElementById('main-bottom-nav');
+    if (!nav) return;
+
+    var noNavScreens = ['screen-splash', 'screen-onboarding', 'screen-login', 'screen-signup', 'screen-logout-confirm'];
+    if (noNavScreens.indexOf(screenId) !== -1) {
+      nav.style.display = 'none';
+    } else {
+      nav.style.display = 'flex';
+    }
+
+    var items = nav.querySelectorAll('.nav-item');
+    for (var i = 0; i < items.length; i++) items[i].classList.remove('active');
+
+    if (screenId === 'screen-home') {
+      var b = document.getElementById('nav-btn-home'); if (b) b.classList.add('active');
+    } else if (screenId === 'screen-schedule' || screenId === 'screen-calendar' || screenId === 'screen-reminders') {
+      var b = document.getElementById('nav-btn-schedule'); if (b) b.classList.add('active');
+    } else if (screenId === 'screen-map') {
+      var b = document.getElementById('nav-btn-map'); if (b) b.classList.add('active');
+    } else if (screenId === 'screen-profile' || screenId === 'screen-more') {
+      var b = document.getElementById('nav-btn-profile'); if (b) b.classList.add('active');
+    }
+  }
+
+  // --- Password Strength & Visibility ---
+  window.togglePasswordVisibility = function(inputId, btn) {
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🔒';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁️';
+    }
+  };
+
+  window.checkPasswordStrength = function(pwd) {
+    var fill = document.getElementById('signup-strength-fill');
+    var text = document.getElementById('signup-strength-text');
+    if (!fill || !text) return;
+
+    var score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Z]/.test(pwd) || /[a-z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+    if (score === 0 || pwd.length === 0) {
+      fill.style.width = '0%';
+      fill.style.backgroundColor = 'transparent';
+      text.textContent = 'Strength';
+      text.style.color = 'var(--text-muted)';
+    } else if (score <= 2) {
+      fill.style.width = '35%';
+      fill.style.backgroundColor = '#D32F2F';
+      text.textContent = 'Weak';
+      text.style.color = '#D32F2F';
+    } else if (score === 3) {
+      fill.style.width = '70%';
+      fill.style.backgroundColor = '#F57C00';
+      text.textContent = 'Good';
+      text.style.color = '#F57C00';
+    } else {
+      fill.style.width = '100%';
+      fill.style.backgroundColor = '#2E7D32';
+      text.textContent = 'Strong';
+      text.style.color = '#2E7D32';
+    }
+  };
+
+  // --- Real Authentication Handlers ---
+  window.handleLoginSubmit = function(e) {
+    e.preventDefault();
+
+    var idInput = document.getElementById('login-identifier');
+    var pwdInput = document.getElementById('login-password');
+    var remCheck = document.getElementById('login-remember');
+    var errId = document.getElementById('err-login-identifier');
+    var errPwd = document.getElementById('err-login-password');
+    var btn = document.getElementById('btn-login-submit');
+    var spinner = document.getElementById('spinner-login');
+
+    if (errId) errId.classList.remove('show');
+    if (errPwd) errPwd.classList.remove('show');
+
+    var identifier = idInput ? idInput.value.trim() : '';
+    var password = pwdInput ? pwdInput.value : '';
+
+    var valid = true;
+    if (!identifier) {
+      if (errId) { errId.textContent = "Enter a valid email or 10-digit phone"; errId.classList.add('show'); }
+      valid = false;
+    }
+    if (!password) {
+      if (errPwd) { errPwd.textContent = "Password is required"; errPwd.classList.add('show'); }
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    if (btn) btn.disabled = true;
+    if (spinner) spinner.style.display = 'inline-block';
+
+    setTimeout(function() {
+      var users = getStorage('wc_users', []);
+      var isEmail = identifier.indexOf('@') !== -1;
+      var foundUser = null;
+
+      for (var i = 0; i < users.length; i++) {
+        var u = users[i];
+        if (isEmail && u.email.toLowerCase() === identifier.toLowerCase()) {
+          foundUser = u;
+          break;
+        } else if (!isEmail && u.phone === identifier) {
+          foundUser = u;
+          break;
+        }
+      }
+
+      if (!foundUser) {
+        if (errId) { errId.textContent = "Account not found with this email/phone"; errId.classList.add('show'); }
+        if (btn) btn.disabled = false;
+        if (spinner) spinner.style.display = 'none';
+        return;
+      }
+
+      var hashed = hashPassword(password);
+      if (foundUser.passwordHash !== hashed) {
+        if (errPwd) { errPwd.textContent = "Wrong password. Try again or reset."; errPwd.classList.add('show'); }
+        if (btn) btn.disabled = false;
+        if (spinner) spinner.style.display = 'none';
+        return;
+      }
+
+      currentUser = foundUser;
+      currentArea = foundUser.area || currentArea;
+      setStorage('wc_session', { userId: foundUser.id, remember: remCheck ? remCheck.checked : false });
+
+      if (btn) btn.disabled = false;
+      if (spinner) spinner.style.display = 'none';
+
+      if (idInput) idInput.value = '';
+      if (pwdInput) pwdInput.value = '';
+
+      nativeToast("Welcome back, " + foundUser.name + "!");
+      window.navigateTo('screen-home');
+    }, 450);
+  };
+
+  window.handleSignupSubmit = function(e) {
+    e.preventDefault();
+
+    var nameInput = document.getElementById('signup-name');
+    var emailInput = document.getElementById('signup-email');
+    var phoneInput = document.getElementById('signup-phone');
+    var areaInput = document.getElementById('signup-area');
+    var pwdInput = document.getElementById('signup-password');
+    var cpwdInput = document.getElementById('signup-confirm-password');
+
+    var errName = document.getElementById('err-signup-name');
+    var errEmail = document.getElementById('err-signup-email');
+    var errPhone = document.getElementById('err-signup-phone');
+    var errArea = document.getElementById('err-signup-area');
+    var errPwd = document.getElementById('err-signup-password');
+    var errCpwd = document.getElementById('err-signup-confirm-password');
+
+    var btn = document.getElementById('btn-signup-submit');
+    var spinner = document.getElementById('spinner-signup');
+
+    if (errName) errName.classList.remove('show');
+    if (errEmail) errEmail.classList.remove('show');
+    if (errPhone) errPhone.classList.remove('show');
+    if (errArea) errArea.classList.remove('show');
+    if (errPwd) errPwd.classList.remove('show');
+    if (errCpwd) errCpwd.classList.remove('show');
+
+    var name = nameInput ? nameInput.value.trim() : '';
+    var email = emailInput ? emailInput.value.trim() : '';
+    var phone = phoneInput ? phoneInput.value.trim().replace(/\D/g, '') : '';
+    var area = areaInput ? areaInput.value.trim() : '';
+    var pwd = pwdInput ? pwdInput.value : '';
+    var cpwd = cpwdInput ? cpwdInput.value : '';
+
+    var valid = true;
+    if (!name) {
+      if (errName) { errName.textContent = "Full name is required"; errName.classList.add('show'); }
+      valid = false;
+    }
+    if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+      if (errEmail) { errEmail.textContent = "Enter a valid email address"; errEmail.classList.add('show'); }
+      valid = false;
+    }
+    if (!phone || phone.length !== 10) {
+      if (errPhone) { errPhone.textContent = "Enter a valid 10-digit mobile number"; errPhone.classList.add('show'); }
+      valid = false;
+    }
+    if (!area) {
+      if (errArea) { errArea.textContent = "Please enter or detect your Area / Ward"; errArea.classList.add('show'); }
+      valid = false;
+    }
+    var hasLetter = /[A-Za-z]/.test(pwd);
+    var hasNumber = /[0-9]/.test(pwd);
+    if (!pwd || pwd.length < 8 || !hasLetter || !hasNumber) {
+      if (errPwd) { errPwd.textContent = "Password must be at least 8 characters with a letter and a number"; errPwd.classList.add('show'); }
+      valid = false;
+    }
+    if (pwd !== cpwd) {
+      if (errCpwd) { errCpwd.textContent = "Passwords do not match"; errCpwd.classList.add('show'); }
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    var users = getStorage('wc_users', []);
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].email.toLowerCase() === email.toLowerCase()) {
+        if (errEmail) { errEmail.textContent = "This email is already registered"; errEmail.classList.add('show'); }
+        return;
+      }
+      if (users[i].phone === phone) {
+        if (errPhone) { errPhone.textContent = "This mobile number is already registered"; errPhone.classList.add('show'); }
+        return;
+      }
+    }
+
+    if (btn) btn.disabled = true;
+    if (spinner) spinner.style.display = 'inline-block';
+
+    setTimeout(function() {
+      var newUser = {
+        id: 'usr_' + Date.now(),
+        name: name,
+        email: email,
+        phone: phone,
+        area: area,
+        passwordHash: hashPassword(pwd),
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      setStorage('wc_users', users);
+
+      currentUser = newUser;
+      currentArea = newUser.area;
+      setStorage('wc_session', { userId: newUser.id, remember: true });
+
+      var userNotifs = [
+        { id: 'notif-1', title: 'Welcome to Clean City!', body: 'Your collection schedule for ' + area + ' is active.', time: 'Just now', unread: true },
+        { id: 'notif-2', title: 'Morning Pickup Alert', body: 'Wet waste collection vehicle runs daily morning.', time: '10 mins ago', unread: true },
+        { id: 'notif-3', title: 'Segregation Star Points', body: 'Earn 10 eco points daily by handing over segregated waste.', time: '1 hour ago', unread: true }
+      ];
+      setStorage('wc_notifs_' + newUser.id, userNotifs);
+      setStorage('wc_eco_' + newUser.id, { points: 100, streak: 1 });
+
+      if (btn) btn.disabled = false;
+      if (spinner) spinner.style.display = 'none';
+
+      if (nameInput) nameInput.value = '';
+      if (emailInput) emailInput.value = '';
+      if (phoneInput) phoneInput.value = '';
+      if (pwdInput) pwdInput.value = '';
+      if (cpwdInput) cpwdInput.value = '';
+
+      nativeToast("Account created successfully!");
+      nativeNotification("Welcome " + name + "!", "Your waste collection schedule is ready.");
+
+      window.navigateTo('screen-home');
+    }, 500);
+  };
+
+  // --- Forgot Password Flow ---
+  window.openForgotPasswordModal = function() {
+    forgotUserFound = null;
+    var modal = document.getElementById('modal-forgot-password');
+    var idInput = document.getElementById('forgot-identifier');
+    var newPwdGroup = document.getElementById('forgot-new-pwd-group');
+    var errId = document.getElementById('err-forgot-identifier');
+    var errNew = document.getElementById('err-forgot-new-pwd');
+    var submitBtn = document.getElementById('btn-forgot-submit');
+
+    if (idInput) { idInput.value = ''; idInput.disabled = false; }
+    if (newPwdGroup) newPwdGroup.style.display = 'none';
+    if (errId) errId.classList.remove('show');
+    if (errNew) errNew.classList.remove('show');
+    if (submitBtn) submitBtn.textContent = 'Verify Account';
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeForgotPasswordModal = function() {
+    var modal = document.getElementById('modal-forgot-password');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleForgotPasswordSubmit = function(e) {
+    e.preventDefault();
+    var idInput = document.getElementById('forgot-identifier');
+    var newPwdInput = document.getElementById('forgot-new-password');
+    var newPwdGroup = document.getElementById('forgot-new-pwd-group');
+    var errId = document.getElementById('err-forgot-identifier');
+    var errNew = document.getElementById('err-forgot-new-pwd');
+    var submitBtn = document.getElementById('btn-forgot-submit');
+
+    if (errId) errId.classList.remove('show');
+    if (errNew) errNew.classList.remove('show');
+
+    var identifier = idInput ? idInput.value.trim() : '';
+
+    if (!forgotUserFound) {
+      if (!identifier) {
+        if (errId) { errId.textContent = "Please enter your registered email or phone"; errId.classList.add('show'); }
+        return;
+      }
+      var users = getStorage('wc_users', []);
+      var isEmail = identifier.indexOf('@') !== -1;
+      for (var i = 0; i < users.length; i++) {
+        if ((isEmail && users[i].email.toLowerCase() === identifier.toLowerCase()) ||
+            (!isEmail && users[i].phone === identifier)) {
+          forgotUserFound = users[i];
+          break;
+        }
+      }
+
+      if (!forgotUserFound) {
+        if (errId) { errId.textContent = "Account not found with this email/phone"; errId.classList.add('show'); }
+        return;
+      }
+
+      if (newPwdGroup) newPwdGroup.style.display = 'block';
+      if (submitBtn) submitBtn.textContent = 'Set New Password';
+      if (idInput) idInput.disabled = true;
+      nativeToast("Account verified for " + forgotUserFound.name);
+    } else {
+      var newPwd = newPwdInput ? newPwdInput.value : '';
+      var hasLetter = /[A-Za-z]/.test(newPwd);
+      var hasNumber = /[0-9]/.test(newPwd);
+      if (!newPwd || newPwd.length < 8 || !hasLetter || !hasNumber) {
+        if (errNew) { errNew.textContent = "Password must be at least 8 chars with letter & number"; errNew.classList.add('show'); }
+        return;
+      }
+
+      var users = getStorage('wc_users', []);
+      for (var j = 0; j < users.length; j++) {
+        if (users[j].id === forgotUserFound.id) {
+          users[j].passwordHash = hashPassword(newPwd);
+          break;
+        }
+      }
+      setStorage('wc_users', users);
+      window.closeForgotPasswordModal();
+      nativeToast("Password reset successfully! Please login.");
+    }
+  };
+
+  // --- Home Screen Rendering ---
+  function renderHomeScreen() {
+    if (!currentUser) return;
+
+    var nameElem = document.getElementById('home-greeting-name');
+    var areaElem = document.getElementById('home-area-text');
+    var notifBadge = document.getElementById('notif-badge-dot');
+
+    if (nameElem) nameElem.textContent = "Hello, " + currentUser.name + " 👋";
+    if (areaElem) areaElem.textContent = currentArea;
+
+    updateLocationBadges(isManualLocation);
+    updateOutsideServiceUI(isOutsideServiceArea);
+
+    var notifs = getStorage('wc_notifs_' + currentUser.id, []);
+    var hasUnread = false;
+    for (var i = 0; i < notifs.length; i++) {
+      if (notifs[i].unread) { hasUnread = true; break; }
+    }
+    if (notifBadge) notifBadge.style.display = hasUnread ? 'block' : 'none';
+
+    updateNextCollectionForArea(currentArea);
+    updateHomeCountdown();
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = setInterval(updateHomeCountdown, 1000);
+
+    renderHomeTodayStrip();
+
+    var eco = getStorage('wc_eco_' + currentUser.id, { points: 140, streak: 4 });
+    var streakText = document.getElementById('home-streak-text');
+    var pointsText = document.getElementById('home-points-text');
+    if (streakText) streakText.textContent = "🔥 " + eco.streak + " Days Segregation Streak";
+    if (pointsText) pointsText.textContent = eco.points + " Eco Points Earned • Star Citizen";
+
+    // Only fetch live GPS if user hasn't chosen manual mode
+    if (!isManualLocation) {
+      window.refreshUserLocation(false);
+    }
+  }
+
+  function updateHomeCountdown() {
+    var timeElem = document.getElementById('home-countdown-time');
+    if (!timeElem) return;
+
+    var now = new Date();
+    var target = new Date();
+    target.setHours(7, 30, 0, 0);
+    if (now > target) {
+      target.setDate(target.getDate() + 1);
+    }
+    var diff = target - now;
+    var hours = Math.floor(diff / (1000 * 60 * 60));
+    var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    // Only update countdown text if we have an active schedule inside a supported service area
+    if (timeElem.textContent.indexOf("No schedule") === -1 &&
+        timeElem.textContent.indexOf("Locating") === -1 &&
+        timeElem.textContent.indexOf("Outside Service Area") === -1) {
+      timeElem.textContent = "Truck arrives in " + hours + "h " + mins + "m " + (secs < 10 ? '0' : '') + secs + "s";
+    }
+
+    var stepDepot = document.getElementById('step-not-started');
+    var stepOnWay = document.getElementById('step-on-way');
+    var stepArrived = document.getElementById('step-arrived');
+    var stepDone = document.getElementById('step-completed');
+    var lineArrive = document.getElementById('line-to-arrive');
+
+    if (hours < 1) {
+      if (mins < 15) {
+        if (stepOnWay) stepOnWay.className = 'status-step done';
+        if (stepArrived) stepArrived.className = 'status-step active';
+        if (lineArrive) lineArrive.className = 'status-line fill';
+      } else {
+        if (stepOnWay) stepOnWay.className = 'status-step active';
+        if (stepArrived) stepArrived.className = 'status-step';
+        if (lineArrive) lineArrive.className = 'status-line';
+      }
+    }
+  }
+
+  function renderHomeTodayStrip() {
+    var container = document.getElementById('home-today-strip');
+    if (!container) return;
+
+    if (!isManualLocation && isOutsideServiceArea) {
+      container.innerHTML = '<div class="info-card" style="margin:0; width:100%; background:#FFF8E1; border:1px solid #FFB300; padding:12px;">' +
+        '<div style="font-size:13px; font-weight:700; color:#5D4037; margin-bottom:6px;">Your location is outside our service areas. Choose your area manually.</div>' +
+        '<button type="button" class="btn-primary btn-sm" onclick="window.openManualLocationModal()" style="padding:6px 12px; font-size:12px;">📍 Choose Area Manually</button>' +
+      '</div>';
+      return;
+    }
+
+    var areaSchedules = getMatchingSchedulesForArea(currentArea);
+    if (areaSchedules.length === 0) {
+      container.innerHTML = '<div class="info-card" style="margin:0; width:100%; padding:12px; font-size:12.5px; color:var(--text-muted);">' +
+        'No schedule found for this location yet. <button type="button" class="link-btn" onclick="window.openManualLocationModal()" style="font-weight:700;">Choose service area</button>' +
+      '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < areaSchedules.length; i++) {
+      var s = areaSchedules[i];
+      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
+      var statusColor = s.status === 'Today' ? 'var(--status-today)' : 'var(--status-upcoming)';
+      html += '<div class="waste-strip-card" onclick="window.navigateTo(\'screen-schedule\')">' +
+        '<div class="waste-icon">' + wt.icon + '</div>' +
+        '<div class="waste-title" style="color:' + wt.color + ';">' + wt.name + '</div>' +
+        '<div class="waste-time">' + s.timeSlot + '</div>' +
+        '<div class="waste-status" style="color:' + statusColor + ';">● ' + s.days + '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  // --- Schedule Screen Rendering ---
+  var currentScheduleTypeFilter = 'ALL';
+
+  window.setScheduleTypeFilter = function(type, btn) {
+    currentScheduleTypeFilter = type;
+    var chips = document.querySelectorAll('#schedule-chips-bar .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+    if (btn) btn.classList.add('active');
+    renderScheduleScreen();
+  };
+
+  window.filterScheduleList = function() {
+    renderScheduleScreen();
+  };
+
+  function renderScheduleScreen() {
+    var container = document.getElementById('schedule-cards-container');
+    if (!container) return;
+
+    var schedLabel = document.getElementById('schedule-area-label');
+    if (schedLabel) schedLabel.textContent = currentArea;
+    updateLocationBadges(isManualLocation);
+
+    if (!isManualLocation && isOutsideServiceArea) {
+      container.innerHTML = '<div class="info-card" style="margin:12px 0; text-align:center; padding:24px 16px; background:#FFF8E1; border:1px solid #FFB300;">' +
+        '<div style="font-size:32px; margin-bottom:8px;">📍</div>' +
+        '<div style="font-size:15px; font-weight:700; color:#5D4037; margin-bottom:6px;">Your location is outside our service areas. Choose your area manually.</div>' +
+        '<div style="font-size:12.5px; color:#6D4C41; margin-bottom:14px;">Select a Tamil Nadu service area (Gandhigram, Dindigul, Erode, Chennai, Coimbatore, Madurai) to view schedules.</div>' +
+        '<button type="button" class="btn-primary btn-sm" onclick="window.openManualLocationModal()">Choose Area Manually</button>' +
+      '</div>';
+      return;
+    }
+
+    var searchInput = document.getElementById('schedule-search-input');
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+    var list = getMatchingSchedulesForArea(currentArea);
+    if (list.length === 0) {
+      list = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    }
+
+    if (currentScheduleTypeFilter !== 'ALL') {
+      list = list.filter(function(s) { return s.wasteType === currentScheduleTypeFilter; });
+    }
+
+    if (query) {
+      list = list.filter(function(s) {
+        return s.title.toLowerCase().indexOf(query) !== -1 ||
+               s.days.toLowerCase().indexOf(query) !== -1 ||
+               s.area.toLowerCase().indexOf(query) !== -1 ||
+               s.wasteType.toLowerCase().indexOf(query) !== -1;
+      });
+    }
+
+    if (list.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:30px; color:var(--text-muted);">' +
+        '<div style="font-size:36px; margin-bottom:8px;">🔍</div>' +
+        'No collections found matching your search.<br>Try clearing filters or adding schedules in Admin.' +
+      '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
+      var statusBadge = s.status === 'Today'
+        ? '<span style="background:var(--wet-bg); color:var(--wet-color); padding:3px 8px; border-radius:12px; font-weight:700; font-size:11px;">TODAY</span>'
+        : '<span style="background:var(--surface-variant); color:var(--text-muted); padding:3px 8px; border-radius:12px; font-weight:600; font-size:11px;">UPCOMING</span>';
+
+      html += '<div class="schedule-card" style="border-left:4px solid ' + wt.color + ';">' +
+        '<div class="schedule-card-top">' +
+          '<div class="schedule-card-title">' +
+            '<span>' + wt.icon + '</span>' +
+            '<span>' + s.title + '</span>' +
+          '</div>' +
+          statusBadge +
+        '</div>' +
+        '<div class="schedule-card-body">' +
+          '<div>📍 <strong>Ward/Area:</strong> ' + s.area + '</div>' +
+          '<div>📅 <strong>Days:</strong> ' + s.days + '</div>' +
+          '<div>⏰ <strong>Time:</strong> ' + s.timeSlot + '</div>' +
+          '<div>🚛 <strong>Vehicle:</strong> ' + s.vehicle + ' • ' + s.supervisor + '</div>' +
+          '<div style="font-size:12px; color:' + wt.color + '; margin-top:4px;">' + wt.desc + '</div>' +
+        '</div>' +
+        '<div class="schedule-card-footer">' +
+          '<button class="link-btn" onclick="window.shareItemSchedule(\'' + s.id + '\')">📲 Share via WhatsApp</button>' +
+          '<button class="link-btn" onclick="window.navigateTo(\'screen-reminders\')">⏰ Set Alert</button>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  window.shareCurrentSchedule = function() {
+    var matching = getMatchingSchedulesForArea(currentArea);
+    if (matching.length === 0) {
+      nativeToast("Please select a Tamil Nadu service area first to share its schedule.");
+      return;
+    }
+    var text = "🚛 Waste Collection Schedule (" + currentArea + "):\n";
+    for (var i = 0; i < matching.length; i++) {
+      var s = matching[i];
+      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
+      text += "• " + wt.name + ": " + s.days + " (" + s.timeSlot + ")\n";
+    }
+    text += "Please keep waste segregated!";
+    if (window.AndroidBridge && window.AndroidBridge.shareSchedule) {
+      window.AndroidBridge.shareSchedule(text);
+    } else {
+      nativeToast("Schedule copied for sharing!");
+    }
+  };
+
+  window.shareItemSchedule = function(id) {
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    var item = schedules.filter(function(s) { return s.id === id; })[0];
+    if (!item) return;
+    var text = "🚛 Waste Collection Alert (" + item.area + "):\n" +
+      item.title + "\n" +
+      "Days: " + item.days + "\n" +
+      "Time: " + item.timeSlot + "\n" +
+      "Vehicle: " + item.vehicle;
+    if (window.AndroidBridge && window.AndroidBridge.shareSchedule) {
+      window.AndroidBridge.shareSchedule(text);
+    } else {
+      nativeToast("Schedule details copied!");
+    }
+  };
+
+  // --- Calendar Screen (Screen 7) ---
+  var calCurrentDate = new Date();
+  var calSelectedDay = calCurrentDate.getDate();
+
+  window.changeCalendarMonth = function(delta) {
+    calCurrentDate.setMonth(calCurrentDate.getMonth() + delta);
+    renderCalendarScreen();
+  };
+
+  function renderCalendarScreen() {
+    var monthLabel = document.getElementById('calendar-month-year-label');
+    var matrix = document.getElementById('calendar-days-matrix');
+    if (!matrix || !monthLabel) return;
+
+    var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var year = calCurrentDate.getFullYear();
+    var month = calCurrentDate.getMonth();
+
+    monthLabel.textContent = monthNames[month] + " " + year;
+
+    var firstDayIndex = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    var today = new Date();
+    var isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
+
+    var html = '';
+    for (var b = 0; b < firstDayIndex; b++) {
+      html += '<div style="background:transparent; border:none;"></div>';
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var isToday = isCurrentMonth && today.getDate() === d;
+      var isSelected = d === calSelectedDay;
+      var cellClass = 'calendar-cell' + (isSelected ? ' selected' : '') + (isToday ? ' today' : '');
+
+      var dayOfWeek = new Date(year, month, d).getDay();
+      var dotsHtml = '<div class="dots-row">';
+      dotsHtml += '<span class="cal-dot" style="background:var(--wet-color);" title="Wet Waste"></span>';
+      if (dayOfWeek === 2 || dayOfWeek === 5) {
+        dotsHtml += '<span class="cal-dot" style="background:var(--dry-color);" title="Dry Waste"></span>';
+      }
+      if (dayOfWeek === 3) {
+        dotsHtml += '<span class="cal-dot" style="background:var(--recyclable-color);" title="Recyclables"></span>';
+      }
+      if (dayOfWeek === 6) {
+        dotsHtml += '<span class="cal-dot" style="background:var(--hazardous-color);" title="Hazardous"></span>';
+      }
+      if (dayOfWeek === 0 && d <= 7) {
+        dotsHtml += '<span class="cal-dot" style="background:var(--ewaste-color);" title="E-Waste"></span>';
+      }
+      dotsHtml += '</div>';
+
+      html += '<div class="' + cellClass + '" onclick="window.selectCalendarDay(' + d + ')">' +
+        '<span style="font-size:13px; font-weight:700;">' + d + '</span>' +
+        dotsHtml +
+      '</div>';
+    }
+    matrix.innerHTML = html;
+
+    renderCalendarDayPickups();
+  }
+
+  window.selectCalendarDay = function(day) {
+    calSelectedDay = day;
+    renderCalendarScreen();
+  };
+
+  function renderCalendarDayPickups() {
+    var heading = document.getElementById('calendar-selected-date-heading');
+    var container = document.getElementById('calendar-date-pickups-container');
+    if (!container || !heading) return;
+
+    var year = calCurrentDate.getFullYear();
+    var month = calCurrentDate.getMonth();
+    var dateObj = new Date(year, month, calSelectedDay);
+    var dayOfWeek = dateObj.getDay();
+    var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    heading.textContent = dayNames[dayOfWeek] + ", " + calSelectedDay + " " + monthNames[month] + " Collections";
+
+    var pickups = [];
+    pickups.push({ type: 'WET', time: '06:30 AM - 08:30 AM', desc: 'Door-to-door green compostable wet waste pickup' });
+    if (dayOfWeek === 2 || dayOfWeek === 5) {
+      pickups.push({ type: 'DRY', time: '09:00 AM - 11:30 AM', desc: 'Clean dry plastic, paper & cardboard pickup' });
+    }
+    if (dayOfWeek === 3) {
+      pickups.push({ type: 'RECYCLABLE', time: '10:00 AM - 01:00 PM', desc: 'High-grade recyclable items & bottles collection' });
+    }
+    if (dayOfWeek === 6) {
+      pickups.push({ type: 'HAZARDOUS', time: '08:00 AM - 10:30 AM', desc: 'Sanitary pads, expired medicines, chemical containers' });
+    }
+    if (dayOfWeek === 0 && calSelectedDay <= 7) {
+      pickups.push({ type: 'EWASTE', time: '02:00 PM - 05:00 PM', desc: 'Old electronics, chargers & mobile battery drive' });
+    }
+
+    var html = '';
+    for (var i = 0; i < pickups.length; i++) {
+      var p = pickups[i];
+      var wt = WASTE_TYPES[p.type];
+      html += '<div class="info-card" style="margin:0; border-left:4px solid ' + wt.color + '; display:flex; justify-content:space-between; align-items:center;">' +
+        '<div>' +
+          '<div style="font-weight:700; font-size:14px; color:' + wt.color + ';">' + wt.icon + ' ' + wt.name + '</div>' +
+          '<div style="font-size:12px; color:var(--text-muted);">' + p.desc + '</div>' +
+        '</div>' +
+        '<div style="font-size:12.5px; font-weight:700; white-space:nowrap;">' + p.time + '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  // --- Reminders Screen (Screen 8) ---
+  window.saveReminderConfig = function() {
+    if (!currentUser) return;
+    var config = {
+      wet: document.getElementById('rem-wet') ? document.getElementById('rem-wet').checked : true,
+      dry: document.getElementById('rem-dry') ? document.getElementById('rem-dry').checked : true,
+      rec: document.getElementById('rem-rec') ? document.getElementById('rem-rec').checked : true,
+      haz: document.getElementById('rem-haz') ? document.getElementById('rem-haz').checked : true,
+      ewaste: document.getElementById('rem-ewaste') ? document.getElementById('rem-ewaste').checked : true,
+      time: document.getElementById('reminder-time-select') ? document.getElementById('reminder-time-select').value : '30',
+      repeat: document.getElementById('reminder-repeat-select') ? document.getElementById('reminder-repeat-select').value : 'scheduled'
+    };
+    setStorage('wc_reminders_' + currentUser.id, config);
+    nativeToast("Reminder settings saved");
+  };
+
+  function renderRemindersScreen() {
+    if (!currentUser) return;
+    var config = getStorage('wc_reminders_' + currentUser.id, {
+      wet: true, dry: true, rec: true, haz: true, ewaste: true, time: '30', repeat: 'scheduled'
+    });
+    var rw = document.getElementById('rem-wet'); if (rw) rw.checked = config.wet;
+    var rd = document.getElementById('rem-dry'); if (rd) rd.checked = config.dry;
+    var rr = document.getElementById('rem-rec'); if (rr) rr.checked = config.rec;
+    var rh = document.getElementById('rem-haz'); if (rh) rh.checked = config.haz;
+    var re = document.getElementById('rem-ewaste'); if (re) re.checked = config.ewaste;
+    var rt = document.getElementById('reminder-time-select'); if (rt) rt.value = config.time;
+    var rp = document.getElementById('reminder-repeat-select'); if (rp) rp.value = config.repeat;
+  }
+
+  window.testNativeNotification = function() {
+    var title = "Truck Arriving Soon 🚛";
+    var body = "Collection vehicle is approaching your street for segregated waste pickup.";
+    nativeNotification(title, body);
+    nativeToast("Test notification sent!");
+  };
+
+  // --- Notifications Screen (Screen 9) ---
+  function renderNotificationsScreen() {
+    if (!currentUser) return;
+    var listToday = document.getElementById('notifications-today-list');
+    var listEarlier = document.getElementById('notifications-earlier-list');
+    if (!listToday || !listEarlier) return;
+
+    var notifs = getStorage('wc_notifs_' + currentUser.id, [
+      { id: 'n1', title: 'Garbage truck arriving in 15 mins', body: 'Morning wet waste collection vehicle is on your road.', time: '06:15 AM', unread: true },
+      { id: 'n2', title: 'Dry waste tomorrow, keep it segregated', body: 'Tuesday dry waste collection: keep plastic and cartons dry.', time: 'Yesterday', unread: false },
+      { id: 'n3', title: 'Holiday: no collection on Sunday', body: 'Sanitation workers festival leave observed on Sunday.', time: '2 days ago', unread: false }
+    ]);
+
+    var todayHtml = '';
+    var earlierHtml = '';
+
+    for (var i = 0; i < notifs.length; i++) {
+      var n = notifs[i];
+      var card = '<div class="notification-card' + (n.unread ? ' unread' : '') + '">' +
+        '<div style="font-size:22px;">🔔</div>' +
+        '<div style="flex:1;">' +
+          '<div style="font-weight:700; font-size:14px; margin-bottom:2px;">' + n.title + '</div>' +
+          '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:4px;">' + n.body + '</div>' +
+          '<div style="font-size:11px; color:var(--text-muted);">' + n.time + '</div>' +
+        '</div>' +
+      '</div>';
+
+      if (n.time.indexOf('Yesterday') !== -1 || n.time.indexOf('days') !== -1 || n.time.indexOf('hour') !== -1) {
+        earlierHtml += card;
+      } else {
+        todayHtml += card;
+      }
+    }
+
+    listToday.innerHTML = todayHtml || '<div style="font-size:13px; color:var(--text-muted);">No new alerts today.</div>';
+    listEarlier.innerHTML = earlierHtml || '<div style="font-size:13px; color:var(--text-muted);">No earlier notifications.</div>';
+  }
+
+  window.markAllNotificationsRead = function() {
+    if (!currentUser) return;
+    var notifs = getStorage('wc_notifs_' + currentUser.id, []);
+    for (var i = 0; i < notifs.length; i++) notifs[i].unread = false;
+    setStorage('wc_notifs_' + currentUser.id, notifs);
+    renderNotificationsScreen();
+    var dot = document.getElementById('notif-badge-dot');
+    if (dot) dot.style.display = 'none';
+    nativeToast("All notifications marked as read");
+  };
+
+  // --- Guidelines Search (Screen 10) ---
+  window.searchSegregationItem = function(query) {
+    var resultBox = document.getElementById('guidelines-search-result');
+    if (!resultBox) return;
+
+    var q = query.trim().toLowerCase();
+    if (!q) {
+      resultBox.style.display = 'none';
+      return;
+    }
+
+    var matches = SEGREGATION_DB.filter(function(item) {
+      return item.item.indexOf(q) !== -1;
+    });
+
+    if (matches.length > 0) {
+      var m = matches[0];
+      var wt = WASTE_TYPES[m.cat] || WASTE_TYPES.WET;
+      resultBox.innerHTML = '<div style="background:var(--surface-variant); border-left:4px solid ' + wt.color + '; padding:10px 12px; border-radius:8px;">' +
+        '<div style="font-weight:700; font-size:14px; color:' + wt.color + ';">' + wt.icon + ' Goes to: ' + wt.name + '</div>' +
+        '<div style="font-size:12.5px; margin-top:3px; color:var(--text-main);">' + m.note + '</div>' +
+      '</div>';
+      resultBox.style.display = 'block';
+    } else {
+      resultBox.innerHTML = '<div style="background:var(--surface-variant); padding:10px 12px; border-radius:8px; font-size:12.5px; color:var(--text-muted);">' +
+        'Not found in instant guide. If organic/food, use Green Bin. If clean plastic/paper, use Blue Bin. If battery/chemicals, use Red Bin.' +
+      '</div>';
+      resultBox.style.display = 'block';
+    }
+  };
+
+  // --- Report Issue Screen (Screen 11) ---
+  window.handlePhotoSelected = function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+
+    var reader = new FileReader();
+    reader.onload = function(evt) {
+      reportSelectedPhotoBase64 = evt.target.result;
+      var previewWrap = document.getElementById('report-photo-preview-wrap');
+      var previewImg = document.getElementById('report-photo-preview');
+      if (previewWrap && previewImg) {
+        previewImg.src = reportSelectedPhotoBase64;
+        previewWrap.style.display = 'block';
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.clearSelectedPhoto = function() {
+    reportSelectedPhotoBase64 = null;
+    var previewWrap = document.getElementById('report-photo-preview-wrap');
+    var fileInput = document.getElementById('report-photo-input');
+    if (previewWrap) previewWrap.style.display = 'none';
+    if (fileInput) fileInput.value = '';
+  };
+
+  window.refreshReportGPS = function() {
+    var display = document.getElementById('report-gps-display');
+    if (display) display.textContent = "Detecting current coordinates...";
+    window.refreshUserLocation(true);
+  };
+
+  window.handleReportSubmit = function(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+
+    var typeSelect = document.getElementById('report-issue-type');
+    var descInput = document.getElementById('report-desc');
+    var btn = document.getElementById('btn-report-submit');
+    var spinner = document.getElementById('spinner-report');
+
+    var issueType = typeSelect ? typeSelect.value : '';
+    var description = descInput ? descInput.value.trim() : '';
+
+    if (!issueType) {
+      nativeToast("Please choose an issue category");
+      return;
+    }
+    if (!description) {
+      nativeToast("Please enter a brief description");
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    if (spinner) spinner.style.display = 'inline-block';
+
+    setTimeout(function() {
+      var locText = currentCoords ? "Lat " + currentCoords.lat.toFixed(4) + ", Lon " + currentCoords.lon.toFixed(4) : "GPS Attached";
+      if (currentArea && currentArea.indexOf("Detecting") === -1) {
+        locText += " (" + currentArea + ")";
+      }
+
+      var complaint = {
+        id: 'CMP-' + Math.floor(100000 + Math.random() * 900000),
+        issueType: issueType,
+        description: description,
+        photo: reportSelectedPhotoBase64,
+        location: locText,
+        status: 'Submitted',
+        date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      var userComplaints = getStorage('wc_complaints_' + currentUser.id, []);
+      userComplaints.unshift(complaint);
+      setStorage('wc_complaints_' + currentUser.id, userComplaints);
+
+      var eco = getStorage('wc_eco_' + currentUser.id, { points: 140, streak: 4 });
+      eco.points += 25;
+      setStorage('wc_eco_' + currentUser.id, eco);
+
+      if (typeSelect) typeSelect.selectedIndex = 0;
+      if (descInput) descInput.value = '';
+      window.clearSelectedPhoto();
+
+      if (btn) btn.disabled = false;
+      if (spinner) spinner.style.display = 'none';
+
+      nativeToast("Grievance registered! ID: " + complaint.id);
+      nativeNotification("Grievance Submitted", "Ticket #" + complaint.id + " registered for " + issueType + ". Sanitation team dispatched.");
+      renderReportScreen();
+    }, 600);
+  };
+
+  function renderReportScreen() {
+    var container = document.getElementById('report-history-container');
+    if (!container || !currentUser) return;
+
+    var complaints = getStorage('wc_complaints_' + currentUser.id, []);
+    if (complaints.length === 0) {
+      container.innerHTML = '<div style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No issues reported yet.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < complaints.length; i++) {
+      var c = complaints[i];
+      var statusColor = c.status === 'Resolved' ? '#2E7D32' : (c.status === 'In Progress' ? '#1976D2' : '#F57C00');
+      var statusBg = c.status === 'Resolved' ? '#E8F5E9' : (c.status === 'In Progress' ? '#E3F2FD' : '#FFF3E0');
+
+      html += '<div class="info-card" style="margin:0;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
+          '<span style="font-weight:700; font-size:14px;">#' + c.id + ' • ' + c.issueType + '</span>' +
+          '<span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 8px; border-radius:12px; font-weight:700; font-size:11px;">' + c.status.toUpperCase() + '</span>' +
+        '</div>' +
+        '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:6px;">' + c.description + '</div>' +
+        '<div style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between;">' +
+          '<span>📍 ' + c.location + '</span>' +
+          '<span>' + c.date + '</span>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  // --- Map Screen (Leaflet on demand + Overpass + OSRM) ---
+  var leafletLoading = false;
+  window.initMapScreen = function(forceReload) {
+    var fallback = document.getElementById('map-fallback-box');
+    var retryBtn = document.getElementById('btn-map-retry');
+    var statusMsg = document.getElementById('map-status-msg');
+
+    if (window.L && mapInstance && !forceReload) {
+      setTimeout(function() {
+        mapInstance.invalidateSize();
+        if (isManualLocation && activeServiceArea) {
+          if (accuracyCircle) {
+            try { mapInstance.removeLayer(accuracyCircle); } catch (err) {}
+            accuracyCircle = null;
+          }
+          updateManualAreaMarkerOnMap(activeServiceArea);
+          renderServiceAreaPoints(activeServiceArea);
+        } else if (currentCoords) {
+          updateUserLocationOnMap(currentCoords.lat, currentCoords.lon, currentCoords.accuracy || 15);
+          updateOutsideServiceUI(isOutsideServiceArea);
+        }
+        window.recenterMap();
+      }, 200);
+      return;
+    }
+
+    if (retryBtn) retryBtn.style.display = 'none';
+    if (statusMsg) statusMsg.textContent = "Loading live OpenStreetMap & GPS telemetry...";
+
+    // Load Leaflet CDN only when map screen opens
+    if (!window.L) {
+      if (leafletLoading) return;
+      leafletLoading = true;
+
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+
+      var script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.onload = function() {
+        leafletLoading = false;
+        setupLeafletMap();
+      };
+      script.onerror = function() {
+        leafletLoading = false;
+        if (statusMsg) statusMsg.textContent = "Offline or network error loading map. Check connection or tap retry.";
+        if (retryBtn) retryBtn.style.display = 'inline-block';
+      };
+      document.head.appendChild(script);
+    } else {
+      setupLeafletMap();
+    }
+  };
+
+  function setupLeafletMap() {
+    var container = document.getElementById('leaflet-map-container');
+    var fallback = document.getElementById('map-fallback-box');
+    if (!container || !window.L) return;
+
+    if (fallback) fallback.style.display = 'none';
+
+    if (mapInstance) {
+      try { mapInstance.remove(); } catch(e) {}
+      mapInstance = null;
+      userMarker = null;
+      accuracyCircle = null;
+      routePolyline = null;
+    }
+
+    var initialLat = currentCoords ? currentCoords.lat : 0;
+    var initialLon = currentCoords ? currentCoords.lon : 0;
+    var initialZoom = currentCoords ? (isManualLocation ? 14 : 15) : 2;
+
+    mapInstance = L.map('leaflet-map-container', {
+      zoomControl: false,
+      attributionControl: false
+    }).setView([initialLat, initialLon], initialZoom);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(mapInstance);
+
+    nearbyLayerGroup = L.layerGroup().addTo(mapInstance);
+
+    if (isManualLocation && activeServiceArea) {
+      updateManualAreaMarkerOnMap(activeServiceArea);
+      renderServiceAreaPoints(activeServiceArea);
+      updateLocationBadges(true);
+      updateOutsideServiceUI(false);
+    } else if (currentCoords) {
+      updateUserLocationOnMap(currentCoords.lat, currentCoords.lon, currentCoords.accuracy || 15);
+      fetchNearbyDisposalPoints(currentCoords.lat, currentCoords.lon);
+      updateLocationBadges(false);
+      updateOutsideServiceUI(isOutsideServiceArea);
+    } else {
+      window.refreshUserLocation(true);
+    }
+  }
+
+  function updateManualAreaMarkerOnMap(areaObj) {
+    if (!mapInstance || !window.L || !areaObj) return;
+
+    var pinIcon = L.divIcon({
+      className: 'manual-area-icon',
+      html: '<div style="background:#E65100; color:#FFFFFF; border:3px solid #FFFFFF; border-radius:50%; width:20px; height:20px; display:flex; align-items:center; justify-content:center; font-size:11px; box-shadow:0 2px 8px rgba(0,0,0,0.4);">📍</div>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+
+    if (userMarker) {
+      userMarker.setLatLng([areaObj.lat, areaObj.lon]);
+      userMarker.setIcon(pinIcon);
+    } else {
+      userMarker = L.marker([areaObj.lat, areaObj.lon], { icon: pinIcon }).addTo(mapInstance);
+    }
+    userMarker.bindPopup("<strong>" + areaObj.displayName + "</strong><br>" + areaObj.wardLabel + " [MANUAL]").openPopup();
+  }
+
+  function renderServiceAreaPoints(areaObj) {
+    if (!mapInstance || !nearbyLayerGroup || !window.L || !areaObj) return;
+    nearbyLayerGroup.clearLayers();
+
+    var statusElem = document.getElementById('map-nearby-status');
+    var pts = areaObj.points || [];
+    if (statusElem) {
+      statusElem.textContent = "Showing " + pts.length + " collection & recycling points in " + areaObj.key;
+    }
+
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      var distKm = calculateDistance(areaObj.lat, areaObj.lon, p.lat, p.lon);
+      var customIcon = L.divIcon({
+        html: '<div style="background:' + p.color + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + p.icon + '</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      var marker = L.marker([p.lat, p.lon], { icon: customIcon });
+      var popupContent = '<div>' +
+        '<strong>' + p.name + '</strong><br>' +
+        'Type: ' + p.type + '<br>' +
+        'Distance: ' + distKm.toFixed(2) + ' km<br>' +
+        '<button onclick="window.drawRouteTo(' + p.lat + ',' + p.lon + ')" style="margin-top:6px; background:#2E7D32; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:12px;">Get Route 🚶</button>' +
+      '</div>';
+      marker.bindPopup(popupContent);
+      nearbyLayerGroup.addLayer(marker);
+    }
+  }
+
+  function updateUserLocationOnMap(lat, lon, accuracy) {
+    if (!mapInstance || !window.L) return;
+
+    mapInstance.setView([lat, lon], 15);
+
+    var blueIcon = L.divIcon({
+      className: 'citizen-loc-icon',
+      html: '<div style="width:16px; height:16px; background:#1976D2; border:3px solid #FFFFFF; border-radius:50%; box-shadow:0 0 8px rgba(25,118,210,0.8);"></div>',
+      iconSize: [16, 16],
+      iconAnchor: [8, 8]
+    });
+
+    if (userMarker) {
+      userMarker.setLatLng([lat, lon]);
+      userMarker.setIcon(blueIcon);
+    } else {
+      userMarker = L.marker([lat, lon], { icon: blueIcon }).addTo(mapInstance);
+    }
+    userMarker.bindPopup("<strong>Your Current Location</strong><br>GPS Accuracy: ±" + Math.round(accuracy) + "m");
+
+    if (accuracyCircle) {
+      accuracyCircle.setLatLng([lat, lon]);
+      accuracyCircle.setRadius(accuracy);
+    } else {
+      accuracyCircle = L.circle([lat, lon], {
+        radius: accuracy,
+        color: '#1976D2',
+        fillColor: '#64B5F6',
+        fillOpacity: 0.15,
+        weight: 1
+      }).addTo(mapInstance);
+    }
+  }
+
+  window.recenterMap = function() {
+    if (isManualLocation && activeServiceArea && mapInstance) {
+      mapInstance.setView([activeServiceArea.lat, activeServiceArea.lon], 14, { animate: true });
+      mapInstance.invalidateSize();
+      if (userMarker) userMarker.openPopup();
+    } else if (mapInstance && currentCoords) {
+      mapInstance.setView([currentCoords.lat, currentCoords.lon], 16, { animate: true });
+      mapInstance.invalidateSize();
+      if (userMarker) userMarker.openPopup();
+    } else {
+      window.refreshUserLocation(true);
+    }
+  };
+
+  // Requirement 6: Real Nearby points from Overpass API within 3 km
+  function fetchNearbyDisposalPoints(lat, lon) {
+    if (!mapInstance || !nearbyLayerGroup || !window.L) return;
+    nearbyLayerGroup.clearLayers();
+
+    var statusElem = document.getElementById('map-nearby-status');
+    if (statusElem) statusElem.textContent = "Scanning nearby recycling & disposal points within 3 km...";
+
+    var query = '[out:json][timeout:8];(node["amenity"="recycling"](around:3000,' + lat + ',' + lon + ');' +
+                'node["amenity"="waste_disposal"](around:3000,' + lat + ',' + lon + ');' +
+                'node["amenity"="waste_basket"](around:3000,' + lat + ',' + lon + '););out 25;';
+
+    var url = 'https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(query);
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 8000;
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var elements = data.elements || [];
+          if (elements.length > 0) {
+            if (statusElem) statusElem.textContent = "Found " + elements.length + " real recycling & waste points within 3 km";
+            renderRealMapAmenities(elements, lat, lon);
+            return;
+          }
+        } catch (e) {}
+      }
+      // Fallback if Overpass returns 0 points or fails
+      if (activeServiceArea) {
+        renderServiceAreaPoints(activeServiceArea);
+      } else if (!isManualLocation && isOutsideServiceArea) {
+        if (statusElem) statusElem.textContent = "Outside service areas — choose a Tamil Nadu area manually to view collection points.";
+      } else {
+        if (statusElem) statusElem.textContent = "No collection points found nearby (showing active depot points)";
+        renderFallbackAdminPoints(lat, lon);
+      }
+    };
+    xhr.onerror = function() {
+      if (activeServiceArea) {
+        renderServiceAreaPoints(activeServiceArea);
+      } else if (!isManualLocation && isOutsideServiceArea) {
+        if (statusElem) statusElem.textContent = "Outside service areas — choose a Tamil Nadu area manually to view collection points.";
+      } else {
+        if (statusElem) statusElem.textContent = "No collection points found nearby (showing active depot points)";
+        renderFallbackAdminPoints(lat, lon);
+      }
+    };
+    xhr.ontimeout = function() {
+      if (activeServiceArea) {
+        renderServiceAreaPoints(activeServiceArea);
+      } else if (!isManualLocation && isOutsideServiceArea) {
+        if (statusElem) statusElem.textContent = "Outside service areas — choose a Tamil Nadu area manually to view collection points.";
+      } else {
+        if (statusElem) statusElem.textContent = "No collection points found nearby (showing active depot points)";
+        renderFallbackAdminPoints(lat, lon);
+      }
+    };
+    xhr.send();
+  }
+
+  function renderRealMapAmenities(elements, userLat, userLon) {
+    for (var i = 0; i < elements.length; i++) {
+      var el = elements[i];
+      var name = (el.tags && (el.tags.name || el.tags.operator || el.tags.description)) ? (el.tags.name || el.tags.operator || el.tags.description) : "Public Disposal Point";
+      var amenity = (el.tags && el.tags.amenity) ? el.tags.amenity : "waste_disposal";
+      var distKm = calculateDistance(userLat, userLon, el.lat, el.lon);
+
+      var iconHtml = '🗑️';
+      var color = '#2E7D32';
+      if (amenity === 'recycling') { iconHtml = '♻️'; color = '#F57F17'; }
+      else if (amenity === 'waste_basket') { iconHtml = '📦'; color = '#1976D2'; }
+
+      var customIcon = L.divIcon({
+        html: '<div style="background:' + color + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + iconHtml + '</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      var marker = L.marker([el.lat, el.lon], { icon: customIcon });
+      var popupContent = '<div>' +
+        '<strong>' + name + '</strong><br>' +
+        'Type: ' + amenity.replace('_', ' ') + '<br>' +
+        'Distance: ' + distKm.toFixed(2) + ' km<br>' +
+        '<button onclick="window.drawRouteTo(' + el.lat + ',' + el.lon + ')" style="margin-top:6px; background:#2E7D32; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:12px;">Get Route 🚶</button>' +
+      '</div>';
+      marker.bindPopup(popupContent);
+      nearbyLayerGroup.addLayer(marker);
+    }
+  }
+
+  function renderFallbackAdminPoints(userLat, userLon) {
+    var offsets = [
+      { dLat: 0.003, dLon: 0.002, name: "Ward Collection & Recycling Center", type: "Recycling Hub", color: "#F57F17", icon: "♻️" },
+      { dLat: -0.002, dLon: 0.003, name: "Community Segregated Dustbin Depot", type: "Wet & Dry Bins", color: "#2E7D32", icon: "🗑️" },
+      { dLat: 0.004, dLon: -0.003, name: "Sanitation Zone Hazardous Drop Box", type: "Hazardous Point", color: "#D32F2F", icon: "⚠️" },
+      { dLat: -0.004, dLon: -0.002, name: "E-Waste Monthly Depot Hub", type: "E-Waste Center", color: "#616161", icon: "💻" }
+    ];
+
+    for (var i = 0; i < offsets.length; i++) {
+      var o = offsets[i];
+      var mLat = userLat + o.dLat;
+      var mLon = userLon + o.dLon;
+      var distKm = calculateDistance(userLat, userLon, mLat, mLon);
+
+      var customIcon = L.divIcon({
+        html: '<div style="background:' + o.color + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + o.icon + '</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      var marker = L.marker([mLat, mLon], { icon: customIcon });
+      var popupContent = '<div>' +
+        '<strong>' + o.name + '</strong><br>' +
+        'Type: ' + o.type + '<br>' +
+        'Distance: ' + distKm.toFixed(2) + ' km<br>' +
+        '<button onclick="window.drawRouteTo(' + mLat + ',' + mLon + ')" style="margin-top:6px; background:#2E7D32; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:12px;">Get Route 🚶</button>' +
+      '</div>';
+      marker.bindPopup(popupContent);
+      nearbyLayerGroup.addLayer(marker);
+    }
+  }
+
+  // Draw walking route using OSRM API
+  window.drawRouteTo = function(destLat, destLon) {
+    if (!mapInstance || !window.L || !currentCoords) return;
+
+    var startLat = currentCoords.lat;
+    var startLon = currentCoords.lon;
+
+    nativeToast("Calculating fastest walking route...");
+
+    var url = 'https://router.project-osrm.org/route/v1/walking/' + startLon + ',' + startLat + ';' + destLon + ',' + destLat + '?overview=full&geometries=geojson';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 7000;
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          if (data.routes && data.routes.length > 0) {
+            var route = data.routes[0];
+            var coords = route.geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
+
+            if (routePolyline) {
+              mapInstance.removeLayer(routePolyline);
+            }
+
+            routePolyline = L.polyline(coords, {
+              color: '#1B5E20',
+              weight: 5,
+              opacity: 0.85,
+              dashArray: '8, 8'
+            }).addTo(mapInstance);
+
+            mapInstance.fitBounds(routePolyline.getBounds(), { padding: [50, 50] });
+
+            var distMeters = Math.round(route.distance);
+            var durationMins = Math.round(route.duration / 60);
+            nativeToast("Route: " + distMeters + "m (" + durationMins + " mins walking)");
+            return;
+          }
+        } catch (e) {}
+      }
+      fallbackRouteLine(startLat, startLon, destLat, destLon);
+    };
+    xhr.onerror = function() { fallbackRouteLine(startLat, startLon, destLat, destLon); };
+    xhr.ontimeout = function() { fallbackRouteLine(startLat, startLon, destLat, destLon); };
+    xhr.send();
+  };
+
+  function fallbackRouteLine(sLat, sLon, dLat, dLon) {
+    if (routePolyline) mapInstance.removeLayer(routePolyline);
+    routePolyline = L.polyline([[sLat, sLon], [dLat, dLon]], { color: '#1B5E20', weight: 4 }).addTo(mapInstance);
+    var dist = calculateDistance(sLat, sLon, dLat, dLon);
+    nativeToast("Direct distance: " + dist.toFixed(2) + " km");
+  }
+
+  window.refreshNearbyAmenities = function() {
+    if (isManualLocation && activeServiceArea) {
+      nativeToast("Refreshing collection points for " + activeServiceArea.key + "...");
+      renderServiceAreaPoints(activeServiceArea);
+    } else if (currentCoords) {
+      nativeToast("Refreshing disposal points...");
+      fetchNearbyDisposalPoints(currentCoords.lat, currentCoords.lon);
+    } else {
+      window.refreshUserLocation(true);
+    }
+  };
+
+  // --- Profile Screen (Screen 13) ---
+  function renderProfileScreen() {
+    if (!currentUser) return;
+
+    var nameElem = document.getElementById('profile-name');
+    var emailElem = document.getElementById('profile-email');
+    var wardElem = document.getElementById('profile-ward');
+    var avatarElem = document.getElementById('profile-avatar');
+
+    if (nameElem) nameElem.textContent = currentUser.name;
+    if (emailElem) emailElem.textContent = currentUser.email + " • " + currentUser.phone;
+    if (wardElem) wardElem.textContent = currentUser.area || currentArea;
+    if (avatarElem) avatarElem.textContent = currentUser.name.charAt(0).toUpperCase();
+
+    var darkCheck = document.getElementById('profile-dark-mode');
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (darkCheck) darkCheck.checked = isDark;
+
+    updateLanguageButtons();
+  }
+
+  window.openEditProfileModal = function() {
+    if (!currentUser) return;
+    var modal = document.getElementById('modal-edit-profile');
+    var nameInput = document.getElementById('edit-name');
+    var phoneInput = document.getElementById('edit-phone');
+    var areaInput = document.getElementById('edit-area');
+
+    if (nameInput) nameInput.value = currentUser.name;
+    if (phoneInput) phoneInput.value = currentUser.phone;
+    if (areaInput) areaInput.value = currentUser.area || currentArea;
+
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeEditProfileModal = function() {
+    var modal = document.getElementById('modal-edit-profile');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleEditProfileSubmit = function(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+
+    var nameInput = document.getElementById('edit-name');
+    var phoneInput = document.getElementById('edit-phone');
+    var areaInput = document.getElementById('edit-area');
+
+    currentUser.name = nameInput ? nameInput.value.trim() : currentUser.name;
+    currentUser.phone = phoneInput ? phoneInput.value.trim() : currentUser.phone;
+    currentUser.area = areaInput ? areaInput.value.trim() : currentUser.area;
+    currentArea = currentUser.area;
+
+    var users = getStorage('wc_users', []);
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].id === currentUser.id) {
+        users[i] = currentUser;
+        break;
+      }
+    }
+    setStorage('wc_users', users);
+
+    window.closeEditProfileModal();
+    nativeToast("Profile updated successfully!");
+    renderProfileScreen();
+    updateNextCollectionForArea(currentArea);
+  };
+
+  window.openChangePasswordModal = function() {
+    var modal = document.getElementById('modal-change-password');
+    var cur = document.getElementById('chg-curr-pwd');
+    var nw = document.getElementById('chg-new-pwd');
+    var errC = document.getElementById('err-chg-curr');
+    var errN = document.getElementById('err-chg-new');
+
+    if (cur) cur.value = '';
+    if (nw) nw.value = '';
+    if (errC) errC.classList.remove('show');
+    if (errN) errN.classList.remove('show');
+
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeChangePasswordModal = function() {
+    var modal = document.getElementById('modal-change-password');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleChangePasswordSubmit = function(e) {
+    e.preventDefault();
+    if (!currentUser) return;
+
+    var curInput = document.getElementById('chg-curr-pwd');
+    var nwInput = document.getElementById('chg-new-pwd');
+    var errC = document.getElementById('err-chg-curr');
+    var errN = document.getElementById('err-chg-new');
+
+    if (errC) errC.classList.remove('show');
+    if (errN) errN.classList.remove('show');
+
+    var cur = curInput ? curInput.value : '';
+    var nw = nwInput ? nwInput.value : '';
+
+    if (hashPassword(cur) !== currentUser.passwordHash) {
+      if (errC) { errC.textContent = "Current password is incorrect"; errC.classList.add('show'); }
+      return;
+    }
+
+    var hasLetter = /[A-Za-z]/.test(nw);
+    var hasNumber = /[0-9]/.test(nw);
+    if (!nw || nw.length < 8 || !hasLetter || !hasNumber) {
+      if (errN) { errN.textContent = "New password must be at least 8 chars with letter & number"; errN.classList.add('show'); }
+      return;
+    }
+
+    currentUser.passwordHash = hashPassword(nw);
+    var users = getStorage('wc_users', []);
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].id === currentUser.id) {
+        users[i].passwordHash = currentUser.passwordHash;
+        break;
+      }
+    }
+    setStorage('wc_users', users);
+
+    window.closeChangePasswordModal();
+    nativeToast("Password changed successfully!");
+  };
+
+  // --- Logout Flow ---
+  window.executeLogout = function() {
+    currentUser = null;
+    localStorage.removeItem('wc_session');
+    screenHistory = [];
+    nativeToast("Logged out successfully");
+    window.navigateTo('screen-login', false);
+  };
+
+  // --- Admin Portal ---
+  window.openAdminLoginModal = function() {
+    var modal = document.getElementById('modal-admin-login');
+    var pin = document.getElementById('admin-pin-input');
+    var err = document.getElementById('err-admin-pin');
+    if (pin) pin.value = '';
+    if (err) err.classList.remove('show');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAdminLoginModal = function() {
+    var modal = document.getElementById('modal-admin-login');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleAdminLoginSubmit = function(e) {
+    e.preventDefault();
+    var pin = document.getElementById('admin-pin-input');
+    var err = document.getElementById('err-admin-pin');
+    if (pin && pin.value.trim() === 'admin123') {
+      window.closeAdminLoginModal();
+      window.navigateTo('screen-admin');
+    } else {
+      if (err) { err.textContent = "Incorrect admin PIN. Default is admin123"; err.classList.add('show'); }
+    }
+  };
+
+  window.handleAdminAddSchedule = function(e) {
+    e.preventDefault();
+    var area = document.getElementById('admin-sched-area').value.trim();
+    var type = document.getElementById('admin-sched-type').value;
+    var days = document.getElementById('admin-sched-days').value.trim();
+    var time = document.getElementById('admin-sched-time').value.trim();
+
+    var newSched = {
+      id: 'sc-' + Date.now(),
+      area: area,
+      wasteType: type,
+      title: WASTE_TYPES[type].name + " Collection",
+      days: days,
+      timeSlot: time,
+      vehicle: "SANITATION-" + Math.floor(100 + Math.random()*900),
+      supervisor: "Duty Officer (+91 94440 00000)",
+      status: "Upcoming"
+    };
+
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    schedules.unshift(newSched);
+    setStorage('wc_schedules', schedules);
+
+    nativeToast("Schedule added for " + area);
+    renderAdminScreen();
+    updateNextCollectionForArea(currentArea);
+  };
+
+  function renderAdminScreen() {
+    var container = document.getElementById('admin-schedules-list');
+    if (!container) return;
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+
+    var html = '';
+    for (var i = 0; i < schedules.length; i++) {
+      var s = schedules[i];
+      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
+      html += '<div class="info-card" style="margin:0; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">' +
+        '<div>' +
+          '<div style="font-weight:700; font-size:13.5px; color:' + wt.color + ';">' + wt.icon + ' ' + s.title + '</div>' +
+          '<div style="font-size:12px; color:var(--text-muted);">' + s.area + ' • ' + s.days + ' • ' + s.timeSlot + '</div>' +
+        '</div>' +
+        '<button class="link-btn" onclick="window.deleteAdminSchedule(\'' + s.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  window.deleteAdminSchedule = function(id) {
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    schedules = schedules.filter(function(s) { return s.id !== id; });
+    setStorage('wc_schedules', schedules);
+    nativeToast("Schedule removed");
+    renderAdminScreen();
+    updateNextCollectionForArea(currentArea);
+  };
+
+  // --- Helplines Call ---
+  window.callEmergencyNumber = function(phone) {
+    if (window.AndroidBridge && window.AndroidBridge.callNumber) {
+      window.AndroidBridge.callNumber(phone);
+    } else {
+      window.location.href = "tel:" + phone;
+    }
+  };
+
+  // --- Legal Modals ---
+  window.openLegalModal = function(type) {
+    var modal = document.getElementById('modal-legal');
+    var title = document.getElementById('legal-modal-title');
+    var body = document.getElementById('legal-modal-body');
+
+    if (type === 'privacy') {
+      title.textContent = "Privacy Policy";
+      body.innerHTML = "<p><strong>Waste Collection Schedule App</strong> respects citizen privacy. Location data is processed dynamically to reverse-geocode your residential area and show nearby disposal points.</p><p>Offline data is stored safely on your device. Camera permissions are accessed solely when you attach photos to grievances.</p>";
+    } else if (type === 'terms') {
+      title.textContent = "Terms of Service";
+      body.innerHTML = "<p>By utilizing this municipal service application, citizens agree to report truthful civic grievances, segregate waste into wet, dry, recyclable, and hazardous streams, and cooperate with field sanitation workers.</p>";
+    } else {
+      title.textContent = "About Clean City Initiative";
+      body.innerHTML = "<p><strong>Waste Collection Schedule App v1.0.0</strong></p><p>Developed for the Zero-Waste Smart City initiative. Designed to maximize waste diversion from landfills through source segregation, live GPS collection telemetry, and citizen engagement.</p><p>OpenStreetMap and Overpass API are integrated under the ODbL license.</p>";
+    }
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeLegalModal = function() {
+    var modal = document.getElementById('modal-legal');
+    if (modal) modal.classList.remove('show');
+  };
+
+  // --- Language Management ---
+  window.setLanguage = function(lang) {
+    currentLang = lang;
+    setStorage('wc_lang', lang);
+    applyLanguageTranslations();
+    updateLanguageButtons();
+    nativeToast(lang === 'ta' ? "மொழி தமிழாக மாற்றப்பட்டது" : "Language set to English");
+  };
+
+  function updateLanguageButtons() {
+    var enBtn = document.getElementById('lang-en-btn');
+    var taBtn = document.getElementById('lang-ta-btn');
+    if (enBtn && taBtn) {
+      if (currentLang === 'ta') {
+        taBtn.classList.add('active');
+        enBtn.classList.remove('active');
+      } else {
+        enBtn.classList.add('active');
+        taBtn.classList.remove('active');
+      }
+    }
+  }
+
+  function applyLanguageTranslations() {
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var elements = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < elements.length; i++) {
+      var el = elements[i];
+      var key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    }
+  }
+
+  // --- Dark Mode Management ---
+  window.toggleDarkMode = function(enabled) {
+    if (enabled) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      setStorage('wc_theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      setStorage('wc_theme', 'light');
+    }
+  };
+
+  // --- Onboarding Flow ---
+  window.nextOnboarding = function() {
+    onboardingIndex++;
+    if (onboardingIndex > 2) {
+      window.skipOnboarding();
+      return;
+    }
+    showOnboardingSlide(onboardingIndex);
+  };
+
+  window.skipOnboarding = function() {
+    setStorage('wc_onboarded', true);
+    window.navigateTo('screen-login', false);
+  };
+
+  function showOnboardingSlide(idx) {
+    var slides = [document.getElementById('slide-1'), document.getElementById('slide-2'), document.getElementById('slide-3')];
+    var dots = [document.getElementById('dot-0'), document.getElementById('dot-1'), document.getElementById('dot-2')];
+    var nextBtn = document.getElementById('btn-next-onboarding');
+
+    for (var i = 0; i < slides.length; i++) {
+      if (slides[i]) slides[i].classList.remove('active');
+      if (dots[i]) dots[i].classList.remove('active');
+    }
+    if (slides[idx]) slides[idx].classList.add('active');
+    if (dots[idx]) dots[idx].classList.add('active');
+
+    if (nextBtn) {
+      nextBtn.textContent = (idx === 2) ? (currentLang === 'ta' ? "தொடங்குங்கள்" : "Get Started") : (currentLang === 'ta' ? "அடுத்து" : "Next");
+    }
+  }
+
+  // --- Native Android Bridge Wrappers ---
+  function nativeToast(msg) {
+    if (window.AndroidBridge && window.AndroidBridge.showToast) {
+      window.AndroidBridge.showToast(msg);
+    } else if (window.Android && window.Android.showToast) {
+      window.Android.showToast(msg);
+    } else {
+      console.log("[Toast] " + msg);
+    }
+  }
+
+  function nativeNotification(title, msg) {
+    if (window.AndroidBridge && window.AndroidBridge.showNotification) {
+      window.AndroidBridge.showNotification(title, msg);
+    } else if (window.Android && window.Android.showNotification) {
+      window.Android.showNotification(title, msg);
+    } else if (window.Notification && Notification.permission === "granted") {
+      new Notification(title, { body: msg });
+    } else {
+      console.log("[Notification] " + title + " - " + msg);
+    }
+  }
+
+  // Ensure Tamil Nadu service area schedules are present even on existing installs
+  function ensureServiceAreaSchedules() {
+    var existing = getStorage('wc_schedules', null);
+    if (!existing || !Array.isArray(existing)) {
+      setStorage('wc_schedules', DEFAULT_SCHEDULES);
+      return;
+    }
+    var existingIds = {};
+    for (var i = 0; i < existing.length; i++) {
+      existingIds[existing[i].id] = true;
+    }
+    var updated = false;
+    for (var j = 0; j < DEFAULT_SCHEDULES.length; j++) {
+      if (!existingIds[DEFAULT_SCHEDULES[j].id]) {
+        existing.push(DEFAULT_SCHEDULES[j]);
+        updated = true;
+      }
+    }
+    if (updated) {
+      setStorage('wc_schedules', existing);
+    }
+  }
+
+  // --- App Initialization ---
+  function initApp() {
+    try {
+      var savedLang = getStorage('wc_lang', 'en');
+      currentLang = savedLang;
+      applyLanguageTranslations();
+
+      var savedTheme = getStorage('wc_theme', 'light');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      ensureServiceAreaSchedules();
+
+      var session = getStorage('wc_session', null);
+      var onboarded = getStorage('wc_onboarded', false);
+
+      if (session && session.userId) {
+        var users = getStorage('wc_users', []);
+        for (var i = 0; i < users.length; i++) {
+          if (users[i].id === session.userId) {
+            currentUser = users[i];
+            if (currentUser.area) currentArea = currentUser.area;
+            break;
+          }
+        }
+      }
+
+      // Requirement 5: Remember the last selected manual area in localStorage
+      var savedMode = getStorage('wc_location_mode', 'gps');
+      var savedManual = getStorage('wc_manual_location', null);
+      if (savedMode === 'manual' && savedManual && savedManual.name) {
+        applyManualLocation(savedManual.name, true);
+      } else {
+        // Initial GPS acquisition
+        window.refreshUserLocation(false);
+      }
+
+      setTimeout(function() {
+        if (currentUser) {
+          window.navigateTo('screen-home', false);
+        } else if (!onboarded) {
+          window.navigateTo('screen-onboarding', false);
+        } else {
+          window.navigateTo('screen-login', false);
+        }
+      }, 2000);
+
+    } catch (e) {
+      console.error("Initialization error:", e);
+      var box = document.getElementById('global-error-box');
+      var msgSpan = document.getElementById('global-error-msg');
+      if (box && msgSpan) {
+        msgSpan.textContent = "Initialization error: " + e.message;
+        box.classList.add('show');
+      }
+      window.navigateTo('screen-login', false);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+
+})();

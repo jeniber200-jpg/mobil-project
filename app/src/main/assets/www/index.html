@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Waste Collection Schedule App</title>
+  <!-- Plain relative stylesheet, no external network dependencies at startup -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app-root">
+    
+    <!-- Global Error Notice Box (Hidden by default, shown only if window.onerror fires) -->
+    <div id="global-error-box" role="alert">
+      <span id="global-error-msg">An unexpected error occurred.</span>
+      <button onclick="window.dismissGlobalError()">Dismiss</button>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 1: SPLASH SCREEN
+         ========================================== -->
+    <div id="screen-splash" class="screen no-nav active">
+      <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px; text-align:center;">
+        <div style="width:88px; height:88px; background:linear-gradient(135deg, #1B5E20, #4CAF50); border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:48px; box-shadow:0 8px 24px rgba(46,125,50,0.35); margin-bottom:20px;">
+          🚛
+        </div>
+        <h1 style="margin:0 0 8px; font-size:24px; font-weight:800; color:var(--primary); letter-spacing:-0.5px;" data-i18n="app_title">
+          Waste Collection Schedule
+        </h1>
+        <p style="margin:0 0 32px; font-size:14px; color:var(--text-muted); max-width:280px;" data-i18n="app_subtitle">
+          Smart Schedule, Real-Time Truck Tracking & Zero-Waste Community
+        </p>
+        <div style="width:160px; height:4px; background:var(--border-light); border-radius:2px; overflow:hidden;">
+          <div style="width:100%; height:100%; background:var(--primary); border-radius:2px; animation:load-bar 1.8s ease-in-out infinite;"></div>
+        </div>
+      </div>
+      <div style="text-align:center; padding:16px; font-size:12px; color:var(--text-muted);">
+        v1.0.0 • Clean City Initiative
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 2: ONBOARDING SCREEN
+         ========================================== -->
+    <div id="screen-onboarding" class="screen no-nav">
+      <div class="onboarding-wrap">
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="link-btn" onclick="window.skipOnboarding()" style="font-size:14px;" data-i18n="skip">Skip</button>
+        </div>
+
+        <div id="slide-1" class="onboarding-slide active">
+          <div class="slide-icon">🗓️</div>
+          <h2 style="margin:0 0 10px; font-size:22px; font-weight:700;" data-i18n="ob1_title">Timely Waste Schedules</h2>
+          <p style="margin:0; font-size:14px; color:var(--text-muted); max-width:300px;" data-i18n="ob1_desc">
+            Know exactly when wet, dry, recyclable, and hazardous waste are collected in your ward.
+          </p>
+        </div>
+
+        <div id="slide-2" class="onboarding-slide">
+          <div class="slide-icon">🚚</div>
+          <h2 style="margin:0 0 10px; font-size:22px; font-weight:700;" data-i18n="ob2_title">Live Truck Tracking</h2>
+          <p style="margin:0; font-size:14px; color:var(--text-muted); max-width:300px;" data-i18n="ob2_desc">
+            Get timely arrival alerts and follow the collection vehicle with live status updates.
+          </p>
+        </div>
+
+        <div id="slide-3" class="onboarding-slide">
+          <div class="slide-icon">♻️</div>
+          <h2 style="margin:0 0 10px; font-size:22px; font-weight:700;" data-i18n="ob3_title">Zero-Waste Community</h2>
+          <p style="margin:0; font-size:14px; color:var(--text-muted); max-width:300px;" data-i18n="ob3_desc">
+            Learn segregation guidelines, report missed pickups with GPS photos, and earn eco rewards.
+          </p>
+        </div>
+
+        <div>
+          <div class="slide-dots">
+            <span class="slide-dot active" id="dot-0"></span>
+            <span class="slide-dot" id="dot-1"></span>
+            <span class="slide-dot" id="dot-2"></span>
+          </div>
+          <button class="btn-primary" id="btn-next-onboarding" onclick="window.nextOnboarding()" data-i18n="next">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 3: LOGIN SCREEN (PART 0 & PART 2)
+         ========================================== -->
+    <div id="screen-login" class="screen no-nav">
+      <div class="brand-header">
+        <div class="app-icon-wrap">🚛</div>
+        <h1 data-i18n="app_title">Waste Collection Schedule App</h1>
+        <p data-i18n="brand_subtitle">Smart Schedule, Real-Time Truck Tracking & Zero-Waste Community</p>
+      </div>
+
+      <div class="form-container">
+        <div class="form-card" id="login-form-card">
+          <h2 data-i18n="login_title">Citizen Login</h2>
+          <p class="subtitle" data-i18n="login_subtitle">Enter your registered details to access your collection schedule.</p>
+
+          <form id="form-login" onsubmit="window.handleLoginSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="login-identifier" data-i18n="label_email_or_phone">Email or 10-Digit Phone</label>
+              <div class="input-wrap">
+                <input type="text" id="login-identifier" name="identifier" autocomplete="username" placeholder="name@example.com or 9876543210" required>
+              </div>
+              <div class="inline-error" id="err-login-identifier">Enter a valid email or 10-digit phone</div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password" data-i18n="label_password">Password</label>
+              <div class="input-wrap has-icon-right">
+                <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <button type="button" class="eye-toggle-btn" onclick="window.togglePasswordVisibility('login-password', this)" aria-label="Toggle password visibility">👁️</button>
+              </div>
+              <div class="inline-error" id="err-login-password">Password is required</div>
+            </div>
+
+            <div class="form-options-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="login-remember">
+                <span data-i18n="remember_me">Remember Me</span>
+              </label>
+              <button type="button" class="link-btn" onclick="window.openForgotPasswordModal()" data-i18n="forgot_password">Forgot Password?</button>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-login-submit">
+              <span class="btn-text" data-i18n="btn_login">Login</span>
+              <span class="spinner" id="spinner-login" style="display:none;"></span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <span data-i18n="no_account">Don't have an account?</span>
+            <button type="button" class="link-btn" onclick="window.navigateTo('screen-signup')" data-i18n="btn_signup_link">Sign Up</button>
+          </div>
+
+          <div style="margin-top:16px; text-align:center; padding-top:12px; border-top:1px dashed var(--border-light);">
+            <button type="button" class="link-btn" onclick="window.openAdminLoginModal()" style="font-size:12px; color:var(--text-muted);" data-i18n="admin_portal_link">
+              🔒 Sanitation Officer / Admin Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 4: SIGN UP SCREEN (PART 2)
+         ========================================== -->
+    <div id="screen-signup" class="screen no-nav">
+      <div class="brand-header">
+        <div class="app-icon-wrap">🌱</div>
+        <h1 data-i18n="signup_header">Join Clean City</h1>
+        <p data-i18n="signup_sub">Register to receive live pickup alerts and track collection trucks.</p>
+      </div>
+
+      <div class="form-container">
+        <div class="form-card" id="signup-form-card">
+          <h2 data-i18n="create_account">Create Account</h2>
+          <p class="subtitle" data-i18n="signup_subtitle">Enter your residential details for accurate schedules.</p>
+
+          <form id="form-signup" onsubmit="window.handleSignupSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="signup-name" data-i18n="label_fullname">Full Name</label>
+              <div class="input-wrap">
+                <input type="text" id="signup-name" name="name" autocomplete="name" placeholder="e.g. Rajesh Kumar" required>
+              </div>
+              <div class="inline-error" id="err-signup-name">Full name is required</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-email" data-i18n="label_email">Email Address</label>
+              <div class="input-wrap">
+                <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="rajesh@example.com" required>
+              </div>
+              <div class="inline-error" id="err-signup-email">Enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-phone" data-i18n="label_phone">Mobile Number (10 Digits)</label>
+              <div class="input-wrap">
+                <input type="tel" id="signup-phone" name="phone" maxlength="10" placeholder="9876543210" required>
+              </div>
+              <div class="inline-error" id="err-signup-phone">Enter a valid 10-digit mobile number</div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label for="signup-area" style="margin-bottom:0;" data-i18n="label_area">Area / Ward</label>
+                <button type="button" class="link-btn" onclick="window.useCurrentLocationForArea()" style="font-size:12px; display:flex; align-items:center; gap:3px;">
+                  📍 <span data-i18n="use_gps_location">Use Current Location</span>
+                </button>
+              </div>
+              <div class="input-wrap">
+                <input type="text" id="signup-area" name="area" placeholder="Enter your area or tap 'Use Current Location'" required>
+              </div>
+              <div class="inline-error" id="err-signup-area">Please enter or detect your area / ward</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-password" data-i18n="label_password">Password</label>
+              <div class="input-wrap has-icon-right">
+                <input type="password" id="signup-password" name="password" autocomplete="new-password" placeholder="Min 8 chars, letter & number" oninput="window.checkPasswordStrength(this.value)" required>
+                <button type="button" class="eye-toggle-btn" onclick="window.togglePasswordVisibility('signup-password', this)">👁️</button>
+              </div>
+              <div class="strength-bar-wrap">
+                <div class="strength-bar"><div class="strength-fill" id="signup-strength-fill"></div></div>
+                <span class="strength-label" id="signup-strength-text">Strength</span>
+              </div>
+              <div class="inline-error" id="err-signup-password">Password must be at least 8 characters with letters & numbers</div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-confirm-password" data-i18n="label_confirm_password">Confirm Password</label>
+              <div class="input-wrap has-icon-right">
+                <input type="password" id="signup-confirm-password" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" required>
+                <button type="button" class="eye-toggle-btn" onclick="window.togglePasswordVisibility('signup-confirm-password', this)">👁️</button>
+              </div>
+              <div class="inline-error" id="err-signup-confirm-password">Passwords do not match</div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-signup-submit" style="margin-top:10px;">
+              <span class="btn-text" data-i18n="btn_register">Create Account</span>
+              <span class="spinner" id="spinner-signup" style="display:none;"></span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <span data-i18n="has_account">Already have an account?</span>
+            <button type="button" class="link-btn" onclick="window.navigateTo('screen-login')" data-i18n="btn_login_link">Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 5: HOME SCREEN
+         ========================================== -->
+    <div id="screen-home" class="screen">
+      <!-- Greeting Header -->
+      <div class="greeting-card">
+        <div class="greeting-text">
+          <h2 id="home-greeting-name">Hello, Resident 👋</h2>
+          <div id="home-area-indicator" style="display:flex; align-items:center; gap:6px; margin:3px 0 0; flex-wrap:wrap;">
+            <span>📍</span>
+            <span id="home-area-text" style="font-weight:600;">Detecting current location...</span>
+            <span id="home-loc-badge" style="font-size:10px; padding:2px 6px; border-radius:4px; font-weight:700; background:#E8F5E9; color:#2E7D32;">📡 LIVE GPS</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
+            <button class="link-btn" onclick="window.refreshUserLocation(true)" style="font-size:11.5px; padding:0; color:var(--primary); font-weight:600;">🔄 Refresh location</button>
+            <span style="color:var(--border-light); font-size:11px;">•</span>
+            <button class="link-btn" onclick="window.openManualLocationModal()" style="font-size:11.5px; padding:0; color:var(--primary); font-weight:600;">✏️ Set location manually</button>
+            <span id="home-use-real-sep" style="color:var(--border-light); font-size:11px; display:none;">•</span>
+            <button id="home-btn-use-real" class="link-btn" onclick="window.useRealLocation()" style="font-size:11.5px; padding:0; color:#1565C0; font-weight:700; display:none;">📡 Use real location</button>
+          </div>
+          <div id="home-last-updated" style="font-size:11px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="icon-btn" onclick="window.navigateTo('screen-notifications')" title="Notifications" aria-label="Notifications" style="position:relative;">
+            🔔
+            <span id="notif-badge-dot" style="position:absolute; top:8px; right:8px; width:8px; height:8px; background:#D32F2F; border-radius:50%; display:none;"></span>
+          </button>
+          <button class="icon-btn" onclick="window.navigateTo('screen-more')" title="More menu" aria-label="More">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- Outside Service Area Notice Banner (Home) -->
+      <div id="home-outside-banner" class="info-card" style="display:none; background:#FFF8E1; border:1px solid #FFB300; margin:0 16px 12px; padding:12px 14px;">
+        <div style="display:flex; align-items:flex-start; gap:10px;">
+          <span style="font-size:20px;">⚠️</span>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:700; color:#5D4037;">Your location is outside our service areas. Choose your area manually.</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="btn-primary btn-sm" onclick="window.openManualLocationModal()" style="padding:7px 14px; font-size:12px;">
+                📍 Choose Area Manually
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Next Collection Countdown Card -->
+      <div class="countdown-card">
+        <div class="countdown-header">
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span data-i18n="live_tracking">LIVE TRACKING</span>
+          </div>
+          <span class="waste-badge wet" id="home-next-waste-badge" style="background:#FFFFFF; color:#1B5E20;">🍃 Wet Waste</span>
+        </div>
+
+        <div style="font-size:12px; opacity:0.88;" data-i18n="next_collection_arrival">Estimated Arrival</div>
+        <div class="countdown-time" id="home-countdown-time">Truck arrives in --h --m</div>
+        <div class="countdown-details" id="home-countdown-details">Route: Morning Ward Run • Vehicle #WM-01-W-4210</div>
+
+        <!-- Live Truck Status Steps -->
+        <div class="truck-status-tracker">
+          <div class="status-step done" id="step-not-started">
+            <div class="status-dot">✓</div>
+            <span data-i18n="status_started">Depot</span>
+          </div>
+          <div class="status-line fill"></div>
+          <div class="status-step active" id="step-on-way">
+            <div class="status-dot">🚚</div>
+            <span data-i18n="status_onway">On Way</span>
+          </div>
+          <div class="status-line" id="line-to-arrive"></div>
+          <div class="status-step" id="step-arrived">
+            <div class="status-dot">📍</div>
+            <span data-i18n="status_arrived">Arrived</span>
+          </div>
+          <div class="status-line" id="line-to-done"></div>
+          <div class="status-step" id="step-completed">
+            <div class="status-dot">🏁</div>
+            <span data-i18n="status_completed">Done</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Collection Horizontal Strip -->
+      <div class="section-title-row">
+        <h3 class="section-title" data-i18n="today_collections">Today's Collections</h3>
+        <button class="link-btn" onclick="window.navigateTo('screen-schedule')" style="font-size:13px;" data-i18n="view_all">View All</button>
+      </div>
+      <div class="today-strip" id="home-today-strip">
+        <!-- Dynamically populated today collection cards -->
+      </div>
+
+      <!-- Quick Action Grid -->
+      <div class="section-title-row">
+        <h3 class="section-title" data-i18n="quick_actions">Quick Actions</h3>
+      </div>
+      <div class="quick-actions-grid">
+        <button class="quick-action-btn" onclick="window.navigateTo('screen-schedule')">
+          <span class="quick-action-icon">📅</span>
+          <span class="quick-action-label" data-i18n="tab_schedule">Schedule</span>
+        </button>
+        <button class="quick-action-btn" onclick="window.navigateTo('screen-map')">
+          <span class="quick-action-icon">🗺️</span>
+          <span class="quick-action-label" data-i18n="tab_map">Map</span>
+        </button>
+        <button class="quick-action-btn" onclick="window.navigateTo('screen-report')">
+          <span class="quick-action-icon">⚠️</span>
+          <span class="quick-action-label" data-i18n="action_report">Report Issue</span>
+        </button>
+        <button class="quick-action-btn" onclick="window.navigateTo('screen-guidelines')">
+          <span class="quick-action-icon">📖</span>
+          <span class="quick-action-label" data-i18n="action_guide">Guidelines</span>
+        </button>
+      </div>
+
+      <!-- Eco Points & Streak Card -->
+      <div class="info-card eco-streak-card">
+        <div>
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;" data-i18n="eco_score">ECO CITIZEN STREAK</div>
+          <div style="font-size:20px; font-weight:800; margin:2px 0;" id="home-streak-text">🔥 4 Days Segregation Streak</div>
+          <div style="font-size:12px;" id="home-points-text">140 Eco Points Earned • Star Citizen</div>
+        </div>
+        <div style="font-size:36px;">🏆</div>
+      </div>
+
+      <!-- Weekly Summary Card -->
+      <div class="info-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h4 style="margin:0; font-size:15px; font-weight:700;" data-i18n="weekly_summary">Weekly Segregation Summary</h4>
+          <span style="font-size:12px; color:var(--primary); font-weight:600;">85% Diverted</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center;">
+          <div style="background:var(--surface-variant); padding:10px; border-radius:8px;">
+            <div style="font-size:18px; font-weight:800; color:var(--wet-color);">5/5</div>
+            <div style="font-size:11px; color:var(--text-muted);">Wet Collected</div>
+          </div>
+          <div style="background:var(--surface-variant); padding:10px; border-radius:8px;">
+            <div style="font-size:18px; font-weight:800; color:var(--dry-color);">2/2</div>
+            <div style="font-size:11px; color:var(--text-muted);">Dry Recycled</div>
+          </div>
+          <div style="background:var(--surface-variant); padding:10px; border-radius:8px;">
+            <div style="font-size:18px; font-weight:800; color:var(--recyclable-color);">100%</div>
+            <div style="font-size:11px; color:var(--text-muted);">On Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 6: SCHEDULE SCREEN
+         ========================================== -->
+    <div id="screen-schedule" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <h2 data-i18n="tab_schedule">Collection Schedule</h2>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" onclick="window.navigateTo('screen-calendar')" title="Calendar View" aria-label="Calendar">📆</button>
+          <button class="icon-btn" onclick="window.shareCurrentSchedule()" title="Share Schedule via WhatsApp" aria-label="Share">📤</button>
+        </div>
+      </div>
+
+      <!-- Active Service Area Banner -->
+      <div id="schedule-area-bar" style="margin:8px 16px 0; padding:10px 12px; border-radius:10px; background:var(--surface-variant); border:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:13px;">📍</span>
+          <span id="schedule-area-label" style="font-size:12.5px; font-weight:700;">Detecting area...</span>
+          <span id="schedule-loc-badge" style="font-size:10px; padding:2px 6px; border-radius:4px; font-weight:700; background:#E8F5E9; color:#2E7D32;">📡 LIVE GPS</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="link-btn" onclick="window.openManualLocationModal()" style="font-size:11.5px; font-weight:600;">Change Area</button>
+          <button type="button" id="schedule-btn-use-real" class="link-btn" onclick="window.useRealLocation()" style="font-size:11.5px; font-weight:700; color:#1565C0; display:none;">Use real location</button>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div style="padding:10px 16px 4px;">
+        <div class="input-wrap">
+          <input type="text" id="schedule-search-input" placeholder="Search by waste type or day..." oninput="window.filterScheduleList()">
+        </div>
+      </div>
+
+      <!-- Waste Type Filter Chips -->
+      <div class="chips-container" id="schedule-chips-bar">
+        <button class="chip active" data-type="ALL" onclick="window.setScheduleTypeFilter('ALL', this)" data-i18n="chip_all">All</button>
+        <button class="chip" data-type="WET" onclick="window.setScheduleTypeFilter('WET', this)">🍃 Wet Waste</button>
+        <button class="chip" data-type="DRY" onclick="window.setScheduleTypeFilter('DRY', this)">📦 Dry Waste</button>
+        <button class="chip" data-type="RECYCLABLE" onclick="window.setScheduleTypeFilter('RECYCLABLE', this)">♻️ Recyclable</button>
+        <button class="chip" data-type="HAZARDOUS" onclick="window.setScheduleTypeFilter('HAZARDOUS', this)">⚠️ Hazardous</button>
+        <button class="chip" data-type="EWASTE" onclick="window.setScheduleTypeFilter('EWASTE', this)">💻 E-Waste</button>
+      </div>
+
+      <!-- Schedule Cards List -->
+      <div class="schedule-list" id="schedule-cards-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 7: CALENDAR SCREEN
+         ========================================== -->
+    <div id="screen-calendar" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-schedule')" aria-label="Back">←</button>
+          <h2 data-i18n="calendar_title">Monthly Calendar</h2>
+        </div>
+        <button class="icon-btn" onclick="window.navigateTo('screen-reminders')" title="Reminder settings">⏰</button>
+      </div>
+
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <button class="icon-btn" onclick="window.changeCalendarMonth(-1)">◀</button>
+          <h3 style="margin:0; font-size:17px; font-weight:700;" id="calendar-month-year-label">November 2026</h3>
+          <button class="icon-btn" onclick="window.changeCalendarMonth(1)">▶</button>
+        </div>
+
+        <!-- Days of week -->
+        <div class="calendar-grid">
+          <div class="calendar-day-name">Sun</div>
+          <div class="calendar-day-name">Mon</div>
+          <div class="calendar-day-name">Tue</div>
+          <div class="calendar-day-name">Wed</div>
+          <div class="calendar-day-name">Thu</div>
+          <div class="calendar-day-name">Fri</div>
+          <div class="calendar-day-name">Sat</div>
+        </div>
+
+        <!-- Calendar Days Matrix -->
+        <div class="calendar-grid" id="calendar-days-matrix" style="margin-top:6px;">
+          <!-- Dynamically populated cells with colored waste dots -->
+        </div>
+
+        <!-- Selected Date Pickups Section -->
+        <div style="margin-top:20px;">
+          <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" id="calendar-selected-date-heading">Selected Day's Collection</h4>
+          <div id="calendar-date-pickups-container" style="display:flex; flex-direction:column; gap:8px;">
+            <!-- Pickups for chosen day -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 8: REMINDERS SCREEN
+         ========================================== -->
+    <div id="screen-reminders" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-schedule')" aria-label="Back">←</button>
+          <h2 data-i18n="reminders_title">Collection Reminders</h2>
+        </div>
+      </div>
+
+      <div style="padding:16px;">
+        <div class="info-card" style="margin:0 0 16px 0; background:var(--primary-container); border-color:var(--primary-light);">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span style="font-size:24px;">🔔</span>
+            <div style="font-size:13px; color:var(--text-main);" data-i18n="reminders_info">
+              Get timely native Android notifications before the garbage truck arrives at your street.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; font-weight:700; margin:16px 0 10px;" data-i18n="waste_type_alerts">Per-Waste-Type Alerts</h3>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Wet Waste Reminder -->
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="waste-badge wet">🍃 Wet Waste</span>
+              <span style="font-size:13px; color:var(--text-muted);">Daily Morning</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rem-wet" checked onchange="window.saveReminderConfig()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Dry Waste Reminder -->
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="waste-badge dry">📦 Dry Waste</span>
+              <span style="font-size:13px; color:var(--text-muted);">Tue & Fri</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rem-dry" checked onchange="window.saveReminderConfig()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Recyclable Reminder -->
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="waste-badge recyclable">♻️ Recyclables</span>
+              <span style="font-size:13px; color:var(--text-muted);">Wednesdays</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rem-rec" checked onchange="window.saveReminderConfig()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Hazardous Reminder -->
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="waste-badge hazardous">⚠️ Hazardous</span>
+              <span style="font-size:13px; color:var(--text-muted);">Saturdays</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rem-haz" checked onchange="window.saveReminderConfig()">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- E-Waste Reminder -->
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="waste-badge ewaste">💻 E-Waste</span>
+              <span style="font-size:13px; color:var(--text-muted);">Monthly (1st Sun)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rem-ewaste" checked onchange="window.saveReminderConfig()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <h3 style="font-size:15px; font-weight:700; margin:20px 0 10px;" data-i18n="timing_settings">Timing & Notification Time</h3>
+        <div class="info-card" style="margin:0;">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="reminder-time-select" data-i18n="notify_me">Notify Me:</label>
+            <select id="reminder-time-select" class="form-control" onchange="window.saveReminderConfig()">
+              <option value="15">15 minutes before arrival</option>
+              <option value="30" selected>30 minutes before arrival</option>
+              <option value="60">1 hour before arrival</option>
+              <option value="night">Night before (8:00 PM)</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="reminder-repeat-select" data-i18n="repeat_preference">Repeat Preference:</label>
+            <select id="reminder-repeat-select" class="form-control" onchange="window.saveReminderConfig()">
+              <option value="scheduled" selected>On scheduled collection days</option>
+              <option value="daily">Daily reminders</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+          <button class="btn-secondary" onclick="window.testNativeNotification()">
+            🔔 <span data-i18n="test_notification">Send Test Notification</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 9: NOTIFICATIONS SCREEN
+         ========================================== -->
+    <div id="screen-notifications" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-home')" aria-label="Back">←</button>
+          <h2 data-i18n="notifications_title">Notifications</h2>
+        </div>
+        <button class="link-btn" onclick="window.markAllNotificationsRead()" style="font-size:12.5px;" data-i18n="mark_all_read">Mark all as read</button>
+      </div>
+
+      <div style="padding:14px 16px;">
+        <h4 style="margin:0 0 10px; font-size:14px; font-weight:700; color:var(--text-muted);" data-i18n="today">TODAY</h4>
+        <div id="notifications-today-list">
+          <!-- Populated dynamically -->
+        </div>
+
+        <h4 style="margin:18px 0 10px; font-size:14px; font-weight:700; color:var(--text-muted);" data-i18n="earlier">EARLIER</h4>
+        <div id="notifications-earlier-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 10: GUIDELINES SCREEN
+         ========================================== -->
+    <div id="screen-guidelines" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-home')" aria-label="Back">←</button>
+          <h2 data-i18n="guidelines_title">Segregation Guidelines</h2>
+        </div>
+      </div>
+
+      <div style="padding:14px 16px;">
+        <!-- Search waste item helper -->
+        <div class="form-group">
+          <label for="guidelines-search" data-i18n="where_item_goes">Where does an item go?</label>
+          <div class="input-wrap">
+            <input type="text" id="guidelines-search" placeholder="e.g. Pizza box, medicine strip, milk packet..." oninput="window.searchSegregationItem(this.value)">
+          </div>
+          <div id="guidelines-search-result" style="margin-top:8px; display:none;"></div>
+        </div>
+
+        <!-- 5 Waste Category Cards -->
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:16px;">
+          <!-- Wet Waste -->
+          <div class="info-card" style="margin:0; border-left:5px solid var(--wet-color);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="waste-badge wet" style="font-size:14px;">🍃 Wet Waste (Green Bin)</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--text-main);">
+              <strong>Includes:</strong> Cooked food, vegetable peels, fruit waste, tea bags, coffee grounds, egg shells, garden leaves, soiled paper napkins.
+            </p>
+            <p style="margin:0; font-size:12px; color:var(--wet-color); font-weight:600;">
+              ✓ Handover daily in compostable bags or directly into wet waste bin.
+            </p>
+          </div>
+
+          <!-- Dry Waste -->
+          <div class="info-card" style="margin:0; border-left:5px solid var(--dry-color);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="waste-badge dry" style="font-size:14px;">📦 Dry Waste (Blue Bin)</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--text-main);">
+              <strong>Includes:</strong> Plastic bottles, milk packets (rinsed & dry), cardboard, newspapers, glass bottles, metal cans, wrappers.
+            </p>
+            <p style="margin:0; font-size:12px; color:var(--dry-color); font-weight:600;">
+              ✓ Always rinse food packaging and dry thoroughly before disposal.
+            </p>
+          </div>
+
+          <!-- Recyclable -->
+          <div class="info-card" style="margin:0; border-left:5px solid var(--recyclable-color);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="waste-badge recyclable" style="font-size:14px;">♻️ Recyclables (Yellow Bin)</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--text-main);">
+              <strong>Includes:</strong> High-grade paper, books, PET plastics, aluminium cans, intact glass jars.
+            </p>
+            <p style="margin:0; font-size:12px; color:var(--recyclable-color); font-weight:600;">
+              ✓ Stack neatly for the weekly dedicated recycling truck or drop at recycling center.
+            </p>
+          </div>
+
+          <!-- Hazardous Waste -->
+          <div class="info-card" style="margin:0; border-left:5px solid var(--hazardous-color);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="waste-badge hazardous" style="font-size:14px;">⚠️ Hazardous Waste (Red Bin)</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--text-main);">
+              <strong>Includes:</strong> Expired medicines, batteries, mosquito repellent mats, paint cans, pesticides, sanitary pads, used syringes.
+            </p>
+            <p style="margin:0; font-size:12px; color:var(--hazardous-color); font-weight:600;">
+              ✓ Wrap sanitary/medical waste securely in newspaper marked with a red cross.
+            </p>
+          </div>
+
+          <!-- E-Waste -->
+          <div class="info-card" style="margin:0; border-left:5px solid var(--ewaste-color);">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+              <span class="waste-badge ewaste" style="font-size:14px;">💻 E-Waste (Black/Grey Bin)</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--text-main);">
+              <strong>Includes:</strong> Dead smartphones, chargers, laptops, wires, fluorescent tubes, electronic toys.
+            </p>
+            <p style="margin:0; font-size:12px; color:var(--ewaste-color); font-weight:600;">
+              ✓ Do not crush or discard with general trash; handover at monthly e-waste drives.
+            </p>
+          </div>
+
+          <!-- Home Composting Tips -->
+          <div class="info-card" style="margin:0; background:linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); border:1px solid #A5D6A7; color:#1B5E20;">
+            <h4 style="margin:0 0 6px; font-size:15px; font-weight:700;">🌱 Home Composting Pro-Tips</h4>
+            <p style="margin:0 0 6px; font-size:12.5px; line-height:1.4;">
+              1. Maintain 1 part Green (kitchen scraps) to 2 parts Brown (dry leaves, shredded cardboard).<br>
+              2. Aerate by turning once every 4-5 days to prevent bad odors.<br>
+              3. Avoid adding dairy, meat bones, or oily gravies to home compost bins.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 11: REPORT ISSUE SCREEN
+         ========================================== -->
+    <div id="screen-report" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-home')" aria-label="Back">←</button>
+          <h2 data-i18n="report_issue_title">Report Waste Issue</h2>
+        </div>
+      </div>
+
+      <div style="padding:16px;">
+        <div class="form-card" style="box-shadow:var(--shadow-sm); margin-bottom:20px;">
+          <h3 style="margin:0 0 8px; font-size:17px; font-weight:700;" data-i18n="submit_grievance">Submit Citizen Grievance</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted);" data-i18n="grievance_sub">
+            Sanitation supervisors in your ward are automatically notified of reported issues.
+          </p>
+
+          <form id="form-report" onsubmit="window.handleReportSubmit(event)" novalidate>
+            <div class="form-group">
+              <label for="report-issue-type" data-i18n="issue_category">Issue Category</label>
+              <div class="input-wrap">
+                <select id="report-issue-type" name="issueType" required>
+                  <option value="" disabled selected data-i18n="select_issue">Select issue type</option>
+                  <option value="Missed Morning Pickup">Missed Morning Pickup</option>
+                  <option value="Overflowing Public Bin">Overflowing Public Bin</option>
+                  <option value="Illegal Street Dumping">Illegal Street Dumping</option>
+                  <option value="Collection Truck Not Coming">Collection Truck Not Coming</option>
+                  <option value="Damaged Municipal Dustbin">Damaged Municipal Dustbin</option>
+                  <option value="Hazardous Waste Dumping">Hazardous Waste Dumping</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="report-desc" data-i18n="detailed_description">Detailed Description</label>
+              <div class="input-wrap">
+                <textarea id="report-desc" name="description" rows="3" placeholder="Describe the location, landmark and condition..." required></textarea>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="photo_evidence">Photo Evidence (Camera / Gallery)</label>
+              <input type="file" id="report-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="window.handlePhotoSelected(event)">
+              <div class="photo-picker-box" onclick="document.getElementById('report-photo-input').click()">
+                <div style="font-size:28px; margin-bottom:4px;">📷</div>
+                <div style="font-weight:600; font-size:13px; color:var(--primary);" data-i18n="tap_photo">Tap to snap or upload photo</div>
+                <div style="font-size:11.5px; color:var(--text-muted);" data-i18n="photo_optional">JPG, PNG (Optional but helps rapid resolution)</div>
+              </div>
+
+              <div class="photo-preview-wrap" id="report-photo-preview-wrap">
+                <img id="report-photo-preview" src="" alt="Issue evidence preview">
+                <button type="button" class="icon-btn" onclick="window.clearSelectedPhoto()" style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.6); color:#fff; border-radius:50%; min-width:32px; min-height:32px;">✕</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="margin-bottom:0;" data-i18n="gps_location">GPS Location</label>
+                <button type="button" class="link-btn" onclick="window.refreshReportGPS()" style="font-size:12px;">📍 <span data-i18n="refresh_gps">Detect Current GPS</span></button>
+              </div>
+              <div style="background:var(--surface-variant); padding:10px 12px; border-radius:8px; font-size:12.5px; margin-top:6px; color:var(--text-main);" id="report-gps-display">
+                Detecting current GPS coordinates...
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-report-submit">
+              <span class="btn-text" data-i18n="submit_report">Submit Report</span>
+              <span class="spinner" id="spinner-report" style="display:none;"></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Complaint History -->
+        <h4 style="margin:0 0 12px; font-size:16px; font-weight:700;" data-i18n="your_complaints">Your Complaint History</h4>
+        <div id="report-history-container" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Dynamically populated complaints -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 12: MAP SCREEN (PART 3)
+         ========================================== -->
+    <div id="screen-map" class="screen">
+      <div class="map-screen-wrap">
+        <!-- Floating controls on top of map -->
+        <div class="map-controls-row">
+          <button class="map-floating-btn" onclick="window.recenterMap()" title="Recenter Location" aria-label="Recenter">🎯</button>
+          <button class="map-floating-btn" onclick="window.refreshNearbyAmenities()" title="Refresh Nearby Points" aria-label="Refresh">🔄</button>
+        </div>
+
+        <!-- Leaflet map element -->
+        <div id="leaflet-map-container">
+          <div class="map-fallback-box" id="map-fallback-box">
+            <div style="font-size:36px; margin-bottom:10px;">🗺️</div>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:700;" data-i18n="loading_map">Loading Live Map...</h3>
+            <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted); max-width:280px;" id="map-status-msg" data-i18n="requesting_gps">
+              Requesting GPS access and nearby recycling points...
+            </p>
+            <button class="btn-primary btn-sm" id="btn-map-retry" onclick="window.initMapScreen(true)" style="display:none;" data-i18n="retry_map">
+              Retry Map
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Sheet Card -->
+        <div class="map-bottom-card">
+          <!-- Requirement 2: Real-time debug telemetry line -->
+          <div id="map-debug-line" style="font-family:monospace; font-size:11px; color:var(--text-muted); background:var(--surface-variant); padding:5px 8px; border-radius:6px; margin-bottom:8px; border:1px solid var(--border-light); word-break:break-all;">
+            Lat: --.----, Lng: --.----, Accuracy: ±-- m, Updated: --:--:--
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
+            <div style="flex:1; margin-right:8px;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:14px; font-weight:700; word-break:break-word;" id="map-current-street">📍 Detecting location...</span>
+                <span id="map-loc-badge" style="font-size:10px; padding:2px 6px; border-radius:4px; font-weight:700; background:#E8F5E9; color:#2E7D32;">📡 LIVE GPS</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px; flex-wrap:wrap;">
+                <span id="map-last-updated" style="font-size:11px; color:var(--text-muted);">Updated just now</span>
+                <button class="link-btn" onclick="window.refreshUserLocation(true)" style="font-size:11px; font-weight:600;">🔄 Refresh location</button>
+                <button class="link-btn" onclick="window.openManualLocationModal()" style="font-size:11px; font-weight:600;">✏️ Set location manually</button>
+                <button id="map-btn-use-real" class="link-btn" onclick="window.useRealLocation()" style="font-size:11px; font-weight:700; color:#1565C0; display:none;">📡 Use real location</button>
+              </div>
+            </div>
+            <span class="waste-badge wet" id="map-next-badge" style="white-space:nowrap;">Wet Waste</span>
+          </div>
+
+          <!-- Outside Service Area Banner (Map Card) -->
+          <div id="map-outside-banner" style="display:none; background:#FFF8E1; border:1px solid #FFB300; border-radius:8px; padding:8px 10px; margin:8px 0;">
+            <div style="font-size:12px; font-weight:700; color:#5D4037;">Your location is outside our service areas. Choose your area manually.</div>
+            <button type="button" class="btn-primary btn-sm" onclick="window.openManualLocationModal()" style="margin-top:6px; padding:5px 12px; font-size:11.5px;">
+              📍 Choose Area Manually
+            </button>
+          </div>
+
+          <div style="font-size:12.5px; color:var(--text-main); margin:8px 0 6px;" id="map-next-pickup-info">
+            Checking schedule for this area...
+          </div>
+
+          <div id="map-nearby-status" style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+            Scanning nearby recycling & disposal points...
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary btn-sm" style="flex:1;" onclick="window.navigateTo('screen-report')">
+              ⚠️ <span data-i18n="report_bin">Report Bin</span>
+            </button>
+            <button class="btn-primary btn-sm" style="flex:1;" onclick="window.navigateTo('screen-schedule')">
+              📅 <span data-i18n="view_schedule">View Schedule</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 13: PROFILE SCREEN
+         ========================================== -->
+    <div id="screen-profile" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <h2 data-i18n="tab_profile">Citizen Profile</h2>
+        </div>
+        <button class="icon-btn" onclick="window.navigateTo('screen-more')" title="Settings" aria-label="Settings">⚙️</button>
+      </div>
+
+      <div style="padding:16px;">
+        <!-- Profile Header Card -->
+        <div class="info-card" style="margin:0 0 16px; display:flex; align-items:center; gap:16px;">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--primary-container); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800;" id="profile-avatar">
+            👤
+          </div>
+          <div style="flex:1;">
+            <h3 style="margin:0; font-size:18px; font-weight:800;" id="profile-name">Citizen User</h3>
+            <div style="font-size:13px; color:var(--text-muted);" id="profile-email">user@example.com</div>
+            <div style="font-size:12px; color:var(--primary); font-weight:600; margin-top:2px;" id="profile-ward">Detecting location...</div>
+          </div>
+        </div>
+
+        <!-- Preferences Card -->
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="preferences">Preferences & Settings</h4>
+        <div class="info-card" style="margin:0 0 16px; display:flex; flex-direction:column; gap:14px;">
+          <!-- Language Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="language_label">App Language</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="language_sub">English / தமிழ்</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="chip" id="lang-en-btn" onclick="window.setLanguage('en')">English</button>
+              <button class="chip" id="lang-ta-btn" onclick="window.setLanguage('ta')">தமிழ்</button>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:12px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="dark_mode">Dark Mode</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="dark_mode_sub">High contrast night theme</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="profile-dark-mode" onchange="window.toggleDarkMode(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Account Actions -->
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="account_management">Account Management</h4>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn-secondary" onclick="window.openEditProfileModal()">
+            ✏️ <span data-i18n="edit_profile">Edit Profile Details</span>
+          </button>
+          <button class="btn-secondary" onclick="window.openChangePasswordModal()">
+            🔑 <span data-i18n="change_password">Change Password</span>
+          </button>
+          <button class="btn-secondary" onclick="window.navigateTo('screen-logout-confirm')" style="color:#D32F2F; border-color:#D32F2F;">
+            🚪 <span data-i18n="btn_logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 14: MORE SCREEN
+         ========================================== -->
+    <div id="screen-more" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-home')" aria-label="Back">←</button>
+          <h2 data-i18n="more_settings_title">More & Helplines</h2>
+        </div>
+      </div>
+
+      <div style="padding:16px;">
+        <!-- Emergency Helplines with Tap to Call -->
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="sanitation_helplines">Emergency & Sanitation Helplines</h4>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Municipal Grievance Helpline</div>
+              <div style="font-size:12px; color:var(--text-muted);">Toll Free: 1913 (24/7)</div>
+            </div>
+            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('1913')">📞 Call</button>
+          </div>
+
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Zonal Sanitation Inspector</div>
+              <div style="font-size:12px; color:var(--text-muted);">+91 94440 12345</div>
+            </div>
+            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('+919444012345')">📞 Call</button>
+          </div>
+
+          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">Central Control Room</div>
+              <div style="font-size:12px; color:var(--text-muted);">044-25384520</div>
+            </div>
+            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('04425384520')">📞 Call</button>
+          </div>
+        </div>
+
+        <!-- Administrative & Legal -->
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="information_legal">Information & Legal</h4>
+        <div class="info-card" style="margin:0; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="window.openAdminLoginModal()">
+            <span style="font-size:14px; font-weight:600;">🔒 Sanitation Officer Admin Portal</span>
+            <span>➔</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; border-top:1px solid var(--border-light); padding-top:10px;" onclick="window.openLegalModal('privacy')">
+            <span style="font-size:14px; font-weight:600;" data-i18n="privacy_policy">Privacy Policy</span>
+            <span>➔</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; border-top:1px solid var(--border-light); padding-top:10px;" onclick="window.openLegalModal('terms')">
+            <span style="font-size:14px; font-weight:600;" data-i18n="terms_service">Terms of Service</span>
+            <span>➔</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; border-top:1px solid var(--border-light); padding-top:10px;" onclick="window.openLegalModal('about')">
+            <span style="font-size:14px; font-weight:600;" data-i18n="about_app">About Waste Collection App</span>
+            <span>➔</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 15: LOGOUT CONFIRM SCREEN (PART 4)
+         ========================================== -->
+    <div id="screen-logout-confirm" class="screen no-nav">
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:20px;">
+        <div class="modal-card" style="text-align:center;">
+          <div style="font-size:48px; margin-bottom:12px;">🚪</div>
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:800;" data-i18n="logout_confirm_title">Logout of Account?</h3>
+          <p style="margin:0 0 24px; font-size:14px; color:var(--text-muted);" data-i18n="logout_confirm_desc">
+            Are you sure you want to logout? You will need to enter your password to sign in again.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn-primary" style="background:#D32F2F;" onclick="window.executeLogout()" data-i18n="yes_logout">
+              Yes, Logout
+            </button>
+            <button class="btn-secondary" onclick="window.navigateTo('screen-profile')" data-i18n="cancel">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         SCREEN 16: ADMIN PORTAL (PART 5)
+         ========================================== -->
+    <div id="screen-admin" class="screen">
+      <div class="top-app-bar">
+        <div class="bar-title-wrap">
+          <button class="icon-btn" onclick="window.navigateTo('screen-more')" aria-label="Back">←</button>
+          <h2>Admin Schedule Manager</h2>
+        </div>
+      </div>
+      <div style="padding:16px;">
+        <div class="info-card" style="margin:0 0 16px;">
+          <h4 style="margin:0 0 6px; font-size:15px; font-weight:700;">Add / Edit Ward Schedule</h4>
+          <form id="form-admin-schedule" onsubmit="window.handleAdminAddSchedule(event)">
+            <div class="form-group">
+              <label>Ward / Area Name</label>
+              <input type="text" id="admin-sched-area" class="form-control" placeholder="e.g. Ward 12 or Locality Name" required>
+            </div>
+            <div class="form-group">
+              <label>Waste Category</label>
+              <select id="admin-sched-type" class="form-control" required>
+                <option value="WET">Wet Waste</option>
+                <option value="DRY">Dry Waste</option>
+                <option value="RECYCLABLE">Recyclable</option>
+                <option value="HAZARDOUS">Hazardous</option>
+                <option value="EWASTE">E-Waste</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Collection Days (e.g. Daily, Mon-Wed-Fri, Tuesdays)</label>
+              <input type="text" id="admin-sched-days" class="form-control" placeholder="e.g. Daily, Mon-Wed-Fri" required>
+            </div>
+            <div class="form-group">
+              <label>Time Slot (e.g. 06:30 AM - 08:30 AM)</label>
+              <input type="text" id="admin-sched-time" class="form-control" placeholder="06:30 AM - 08:30 AM" required>
+            </div>
+            <button type="submit" class="btn-primary btn-sm" style="width:100%;">Save to Active Schedule</button>
+          </form>
+        </div>
+
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;">Current Schedules in Database</h4>
+        <div id="admin-schedules-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         BOTTOM NAVIGATION BAR (PART 1)
+         ========================================== -->
+    <nav class="bottom-nav" id="main-bottom-nav">
+      <button class="nav-item active" id="nav-btn-home" onclick="window.navigateTo('screen-home')" aria-label="Home">
+        <span class="nav-icon">🏠</span>
+        <span data-i18n="tab_home">Home</span>
+      </button>
+      <button class="nav-item" id="nav-btn-schedule" onclick="window.navigateTo('screen-schedule')" aria-label="Schedule">
+        <span class="nav-icon">📅</span>
+        <span data-i18n="tab_schedule">Schedule</span>
+      </button>
+      <button class="nav-item" id="nav-btn-map" onclick="window.navigateTo('screen-map')" aria-label="Map">
+        <span class="nav-icon">🗺️</span>
+        <span data-i18n="tab_map">Map</span>
+      </button>
+      <button class="nav-item" id="nav-btn-profile" onclick="window.navigateTo('screen-profile')" aria-label="Profile">
+        <span class="nav-icon">👤</span>
+        <span data-i18n="tab_profile">Profile</span>
+      </button>
+    </nav>
+
+    <!-- ==========================================
+         MODALS & OVERLAYS
+         ========================================== -->
+
+    <!-- Forgot Password Modal (PART 2) -->
+    <div class="modal-overlay" id="modal-forgot-password">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;" data-i18n="forgot_pwd_title">Reset Password</h3>
+        <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted);" data-i18n="forgot_pwd_desc">
+          Enter your registered email or phone to reset your password offline.
+        </p>
+
+        <form id="form-forgot-pwd" onsubmit="window.handleForgotPasswordSubmit(event)" novalidate>
+          <div class="form-group">
+            <label for="forgot-identifier" data-i18n="label_email_or_phone">Registered Email or Phone</label>
+            <input type="text" id="forgot-identifier" class="form-control" placeholder="name@example.com or 9876543210" required>
+            <div class="inline-error" id="err-forgot-identifier">Account not found</div>
+          </div>
+
+          <div id="forgot-new-pwd-group" style="display:none;">
+            <div class="form-group">
+              <label for="forgot-new-password" data-i18n="new_password">New Password</label>
+              <input type="password" id="forgot-new-password" class="form-control" placeholder="Min 8 chars, letter & number">
+              <div class="inline-error" id="err-forgot-new-pwd">Password must be at least 8 chars with letter & number</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeForgotPasswordModal()" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:1;" id="btn-forgot-submit" data-i18n="verify_account">Verify</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="modal-edit-profile">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;" data-i18n="edit_profile">Edit Profile</h3>
+        <form id="form-edit-profile" onsubmit="window.handleEditProfileSubmit(event)">
+          <div class="form-group">
+            <label data-i18n="label_fullname">Full Name</label>
+            <input type="text" id="edit-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="label_phone">Mobile Number</label>
+            <input type="tel" id="edit-phone" maxlength="10" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label data-i18n="label_area" style="margin-bottom:0;">Area / Ward</label>
+              <button type="button" class="link-btn" onclick="window.useCurrentLocationForEditArea()" style="font-size:12px;">📍 Use Current GPS</button>
+            </div>
+            <input type="text" id="edit-area" class="form-control" placeholder="Enter your area / ward" required>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeEditProfileModal()" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:1;" data-i18n="save_changes">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal-overlay" id="modal-change-password">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;" data-i18n="change_password">Change Password</h3>
+        <form id="form-change-password" onsubmit="window.handleChangePasswordSubmit(event)">
+          <div class="form-group">
+            <label data-i18n="current_password">Current Password</label>
+            <input type="password" id="chg-curr-pwd" class="form-control" required>
+            <div class="inline-error" id="err-chg-curr">Incorrect password</div>
+          </div>
+          <div class="form-group">
+            <label data-i18n="new_password">New Password</label>
+            <input type="password" id="chg-new-pwd" class="form-control" required>
+            <div class="inline-error" id="err-chg-new">Min 8 chars, letter & number</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeChangePasswordModal()" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:1;" data-i18n="update_password">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="modal-admin-login">
+      <div class="modal-card">
+        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;">Officer Admin Login</h3>
+        <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted);">
+          Enter the sanitation administrator PIN to manage schedules.
+        </p>
+        <form onsubmit="window.handleAdminLoginSubmit(event)">
+          <div class="form-group">
+            <label>Admin PIN (Default: admin123)</label>
+            <input type="password" id="admin-pin-input" class="form-control" placeholder="Enter PIN" required>
+            <div class="inline-error" id="err-admin-pin">Invalid admin PIN</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeAdminLoginModal()">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:1;">Access</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Legal Modal (Privacy / Terms / About) -->
+    <div class="modal-overlay" id="modal-legal">
+      <div class="modal-card" style="max-height:80vh; display:flex; flex-direction:column;">
+        <h3 style="margin:0 0 10px; font-size:18px; font-weight:700;" id="legal-modal-title">Legal Information</h3>
+        <div id="legal-modal-body" style="overflow-y:auto; flex:1; font-size:13px; color:var(--text-main); line-height:1.5;"></div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn-primary" style="width:100%;" onclick="window.closeLegalModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Set Location Manually Modal (Tamil Nadu Service Areas + Custom Picker) -->
+    <div class="modal-overlay" id="modal-manual-location">
+      <div class="modal-card" style="max-height:85vh; display:flex; flex-direction:column;">
+        <h3 style="margin:0 0 4px; font-size:18px; font-weight:700;">Choose Service Area / Ward</h3>
+        <p style="margin:0 0 12px; font-size:12.5px; color:var(--text-muted);">
+          Select a Tamil Nadu service area to view its collection schedule and nearby drop-off points.
+        </p>
+
+        <div id="manual-areas-list" style="overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:8px; margin-bottom:12px; max-height:290px; padding-right:2px;">
+          <!-- Populated dynamically from SERVICE_AREAS -->
+        </div>
+
+        <form id="form-manual-location" onsubmit="window.handleManualLocationSubmit(event)">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="manual-location-input" style="font-size:12px; font-weight:600;">Or enter area / ward name</label>
+            <input type="text" id="manual-location-input" class="form-control" placeholder="e.g. Gandhigram, Dindigul, Erode..." required>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button type="submit" class="btn-primary" style="width:100%;">
+              ✓ Apply Selected Area
+            </button>
+            <button type="button" class="btn-secondary" style="width:100%;" onclick="window.useRealLocation()">
+              📡 Use real location (Live GPS)
+            </button>
+            <button type="button" class="link-btn" style="text-align:center; margin-top:2px;" onclick="window.closeManualLocationModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div> <!-- #app-root -->
+
+  <!-- Application script loaded via plain relative path -->
+  <script src="./app.js"></script>
+</body>
+</html>
