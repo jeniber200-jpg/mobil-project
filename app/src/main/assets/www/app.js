@@ -1775,6 +1775,7 @@
         return;
       }
 
+      localStorage.removeItem('adminSession');
       currentUser = foundUser;
       currentArea = foundUser.area || currentArea;
       setStorage('wc_session', { userId: foundUser.id, remember: remCheck ? remCheck.checked : false });
@@ -1883,6 +1884,7 @@
       users.push(newUser);
       setStorage('wc_users', users);
 
+      localStorage.removeItem('adminSession');
       currentUser = newUser;
       currentArea = newUser.area;
       setStorage('wc_session', { userId: newUser.id, remember: true });
@@ -2755,19 +2757,15 @@
     userMarker.bindPopup("<strong>" + areaObj.displayName + "</strong><br>" + areaObj.wardLabel + " [MANUAL]").openPopup();
   }
 
-  function renderServiceAreaPoints(areaObj) {
-    if (!mapInstance || !nearbyLayerGroup || !window.L || !areaObj) return;
-    nearbyLayerGroup.clearLayers();
-
-    var statusElem = document.getElementById('map-nearby-status');
+  function appendServiceAreaPointsToMap(areaObj, refLat, refLon) {
+    if (!mapInstance || !nearbyLayerGroup || !window.L || !areaObj) return 0;
     var pts = getPointsForServiceArea(areaObj.key);
-    if (statusElem) {
-      statusElem.textContent = "Showing " + pts.length + " collection & recycling points in " + areaObj.key;
-    }
+    var baseLat = (typeof refLat === 'number') ? refLat : areaObj.lat;
+    var baseLon = (typeof refLon === 'number') ? refLon : areaObj.lon;
 
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i];
-      var distKm = calculateDistance(areaObj.lat, areaObj.lon, p.lat, p.lon);
+      var distKm = calculateDistance(baseLat, baseLon, p.lat, p.lon);
       var customIcon = L.divIcon({
         html: '<div style="background:' + (p.color || '#2E7D32') + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + (p.icon || '📍') + '</div>',
         iconSize: [28, 28],
@@ -2783,6 +2781,18 @@
       '</div>';
       marker.bindPopup(popupContent);
       nearbyLayerGroup.addLayer(marker);
+    }
+    return pts.length;
+  }
+
+  function renderServiceAreaPoints(areaObj) {
+    if (!mapInstance || !nearbyLayerGroup || !window.L || !areaObj) return;
+    nearbyLayerGroup.clearLayers();
+
+    var statusElem = document.getElementById('map-nearby-status');
+    var count = appendServiceAreaPointsToMap(areaObj, areaObj.lat, areaObj.lon);
+    if (statusElem) {
+      statusElem.textContent = "Showing " + count + " collection & recycling points in " + areaObj.key;
     }
   }
 
@@ -2856,8 +2866,11 @@
           var data = JSON.parse(xhr.responseText);
           var elements = data.elements || [];
           if (elements.length > 0) {
-            if (statusElem) statusElem.textContent = "Found " + elements.length + " real recycling & waste points within 3 km";
             renderRealMapAmenities(elements, lat, lon);
+            var areaPtCount = activeServiceArea ? appendServiceAreaPointsToMap(activeServiceArea, lat, lon) : 0;
+            if (statusElem) {
+              statusElem.textContent = "Found " + (elements.length + areaPtCount) + " recycling & waste points within 3 km";
+            }
             return;
           }
         } catch (e) {}
@@ -3871,6 +3884,8 @@
 
       if (isValid) {
         localStorage.removeItem('wc_admin_lockout');
+        currentUser = null;
+        localStorage.removeItem('wc_session');
         setStorage('adminSession', {
           email: acc.email,
           name: acc.name,
@@ -3884,6 +3899,10 @@
         window.navigateTo('screen-admin', false);
       } else {
         var currentLock = getStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+        if (currentLock.lockUntil && currentLock.lockUntil <= Date.now()) {
+          currentLock.attempts = 0;
+          currentLock.lockUntil = 0;
+        }
         var attempts = (currentLock.attempts || 0) + 1;
         if (attempts >= 5) {
           setStorage('wc_admin_lockout', {
@@ -4332,10 +4351,15 @@
     });
 
     if (schedules.length === 0) {
-      container.innerHTML = '<div class="admin-empty-state">No schedules saved for ' + escapeHtml(selectedArea) + ' yet.</div>';
+      var emptySched = currentLang === 'ta'
+        ? escapeHtml(selectedArea) + ' பகுதிக்கு அட்டவணைகள் எதுவும் இல்லை.'
+        : 'No schedules saved for ' + escapeHtml(selectedArea) + ' yet.';
+      container.innerHTML = '<div class="admin-empty-state">' + emptySched + '</div>';
       return;
     }
 
+    var editLabel = currentLang === 'ta' ? 'திருத்து' : 'Edit';
+    var delLabel = currentLang === 'ta' ? 'நீக்கு' : 'Delete';
     var html = '';
     for (var i = 0; i < schedules.length; i++) {
       var s = schedules[i];
@@ -4348,8 +4372,8 @@
             '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">🚛 ' + escapeHtml(s.vehicle || 'N/A') + '</div>' +
           '</div>' +
           '<div style="display:flex; gap:8px;">' +
-            '<button type="button" class="link-btn" onclick="window.editAdminSchedule(\'' + s.id + '\')" style="font-size:12px;">Edit</button>' +
-            '<button type="button" class="link-btn" onclick="window.deleteAdminSchedule(\'' + s.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+            '<button type="button" class="link-btn" onclick="window.editAdminSchedule(\'' + s.id + '\')" style="font-size:12px;">' + editLabel + '</button>' +
+            '<button type="button" class="link-btn" onclick="window.deleteAdminSchedule(\'' + s.id + '\')" style="color:#D32F2F; font-size:12px;">' + delLabel + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -4500,9 +4524,12 @@
     var points = getStorage('wc_collection_points', []);
     points = points.filter(function(p) { return p.id !== id; });
     setStorage('wc_collection_points', points);
-    nativeToast("Collection point deleted");
+    nativeToast(currentLang === 'ta' ? "சேகரிப்பு மையம் நீக்கப்பட்டது" : "Collection point deleted");
     window.renderAdminPointsList();
     renderAdminDashboardStats();
+    if (mapInstance && activeServiceArea) {
+      renderServiceAreaPoints(activeServiceArea);
+    }
   };
 
   window.renderAdminPointsList = function() {
@@ -4514,10 +4541,15 @@
     var points = getPointsForServiceArea(selectedArea);
 
     if (points.length === 0) {
-      container.innerHTML = '<div class="admin-empty-state">No collection points added for ' + escapeHtml(selectedArea) + ' yet.</div>';
+      var emptyPts = currentLang === 'ta'
+        ? escapeHtml(selectedArea) + ' பகுதிக்கு சேகரிப்பு மையங்கள் இல்லை.'
+        : 'No collection points added for ' + escapeHtml(selectedArea) + ' yet.';
+      container.innerHTML = '<div class="admin-empty-state">' + emptyPts + '</div>';
       return;
     }
 
+    var editLabel = currentLang === 'ta' ? 'திருத்து' : 'Edit';
+    var delLabel = currentLang === 'ta' ? 'நீக்கு' : 'Delete';
     var html = '';
     for (var i = 0; i < points.length; i++) {
       var p = points[i];
@@ -4529,8 +4561,8 @@
             '<div style="font-size:11px; color:var(--text-muted); margin-top:2px; font-family:monospace;">' + Number(p.lat).toFixed(4) + ', ' + Number(p.lon).toFixed(4) + '</div>' +
           '</div>' +
           '<div style="display:flex; gap:8px;">' +
-            '<button type="button" class="link-btn" onclick="window.editAdminPoint(\'' + p.id + '\')" style="font-size:12px;">Edit</button>' +
-            '<button type="button" class="link-btn" onclick="window.deleteAdminPoint(\'' + p.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+            '<button type="button" class="link-btn" onclick="window.editAdminPoint(\'' + p.id + '\')" style="font-size:12px;">' + editLabel + '</button>' +
+            '<button type="button" class="link-btn" onclick="window.deleteAdminPoint(\'' + p.id + '\')" style="color:#D32F2F; font-size:12px;">' + delLabel + '</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -4640,21 +4672,28 @@
     });
 
     if (helplines.length === 0) {
-      container.innerHTML = '<div class="admin-empty-state">No helplines configured for ' + escapeHtml(selectedArea) + '.</div>';
+      var emptyHl = currentLang === 'ta'
+        ? escapeHtml(selectedArea) + ' பகுதிக்கு உதவி எண்கள் இல்லை.'
+        : 'No helplines configured for ' + escapeHtml(selectedArea) + '.';
+      container.innerHTML = '<div class="admin-empty-state">' + emptyHl + '</div>';
       return;
     }
 
+    var editLabel = currentLang === 'ta' ? 'திருத்து' : 'Edit';
+    var delLabel = currentLang === 'ta' ? 'நீக்கு' : 'Delete';
+    var sampleBadge = currentLang === 'ta' ? '(மாதிரி)' : '(Sample)';
     var html = '';
     for (var i = 0; i < helplines.length; i++) {
       var h = helplines[i];
+      var hlName = (currentLang === 'ta' && h.titleTa) ? h.titleTa : h.title;
       html += '<div class="info-card" style="margin:0; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
         '<div>' +
-          '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(h.title) + '</div>' +
-          '<div style="font-size:12px; color:var(--primary); font-weight:600;">' + escapeHtml(h.phone) + (h.isSample ? ' <span style="color:var(--text-muted); font-weight:400;">(Sample)</span>' : '') + '</div>' +
+          '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(hlName) + '</div>' +
+          '<div style="font-size:12px; color:var(--primary); font-weight:600;">' + escapeHtml(h.phone) + (h.isSample ? ' <span style="color:var(--text-muted); font-weight:400;">' + sampleBadge + '</span>' : '') + '</div>' +
         '</div>' +
         '<div style="display:flex; gap:8px;">' +
-          '<button type="button" class="link-btn" onclick="window.editAdminHelpline(\'' + h.id + '\')" style="font-size:12px;">Edit</button>' +
-          '<button type="button" class="link-btn" onclick="window.deleteAdminHelpline(\'' + h.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+          '<button type="button" class="link-btn" onclick="window.editAdminHelpline(\'' + h.id + '\')" style="font-size:12px;">' + editLabel + '</button>' +
+          '<button type="button" class="link-btn" onclick="window.deleteAdminHelpline(\'' + h.id + '\')" style="color:#D32F2F; font-size:12px;">' + delLabel + '</button>' +
         '</div>' +
       '</div>';
     }
@@ -4715,6 +4754,15 @@
     window.renderAdminComplaintsList();
   };
 
+  function getLocalizedComplaintStatus(statusStr) {
+    if (currentLang === 'ta') {
+      if (statusStr === 'In Progress') return 'செயல்பாட்டில்';
+      if (statusStr === 'Resolved') return 'தீர்க்கப்பட்டது';
+      return 'சமர்ப்பிக்கப்பட்டது';
+    }
+    return statusStr;
+  }
+
   window.updateAdminComplaintStatus = function(storageKey, complaintId, newStatus) {
     touchAdminSessionActivity();
     var list = getStorage(storageKey, []);
@@ -4728,7 +4776,8 @@
     }
     if (updated) {
       setStorage(storageKey, list);
-      nativeToast("Status updated to " + newStatus);
+      var statusLabel = getLocalizedComplaintStatus(newStatus);
+      nativeToast(currentLang === 'ta' ? ("நிலை மாற்றப்பட்டது: " + statusLabel) : ("Status updated to " + newStatus));
       window.renderAdminComplaintsList();
       renderAdminDashboardStats();
       if (currentUser && storageKey === 'wc_complaints_' + currentUser.id) {
@@ -4747,11 +4796,16 @@
     }
 
     if (all.length === 0) {
-      container.innerHTML = '<div class="admin-empty-state">No complaints yet</div>';
+      var emptyMsg = currentLang === 'ta' ? 'இன்னும் புகார்கள் இல்லை' : 'No complaints yet';
+      container.innerHTML = '<div class="admin-empty-state">' + emptyMsg + '</div>';
       return;
     }
 
-    var statuses = ['Submitted', 'In Progress', 'Resolved'];
+    var statuses = [
+      { value: 'Submitted', activeClass: 'active-submitted' },
+      { value: 'In Progress', activeClass: 'active-inprogress' },
+      { value: 'Resolved', activeClass: 'active-resolved' }
+    ];
     var html = '';
     for (var i = 0; i < all.length; i++) {
       var c = all[i];
@@ -4760,17 +4814,18 @@
 
       var buttonsHtml = '';
       for (var s = 0; s < statuses.length; s++) {
-        var st = statuses[s];
-        var isCur = c.status === st;
-        buttonsHtml += '<button type="button" class="admin-status-btn' + (isCur ? ' active' : '') + '" ' +
-          'onclick="window.updateAdminComplaintStatus(\'' + escapeHtml(c._storageKey) + '\', \'' + escapeHtml(c.id) + '\', \'' + st + '\')">' +
-          st + '</button>';
+        var stObj = statuses[s];
+        var isCur = c.status === stObj.value;
+        var stLabel = getLocalizedComplaintStatus(stObj.value);
+        buttonsHtml += '<button type="button" class="admin-status-btn' + (isCur ? (' ' + stObj.activeClass) : '') + '" ' +
+          'onclick="window.updateAdminComplaintStatus(\'' + escapeHtml(c._storageKey) + '\', \'' + escapeHtml(c.id) + '\', \'' + stObj.value + '\')">' +
+          escapeHtml(stLabel) + '</button>';
       }
 
       html += '<div class="info-card" style="margin:0; padding:12px;">' +
         '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">' +
           '<span style="font-weight:700; font-size:13.5px;">#' + escapeHtml(c.id) + ' • ' + escapeHtml(c.issueType) + '</span>' +
-          '<span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 8px; border-radius:12px; font-weight:700; font-size:11px;">' + escapeHtml(c.status) + '</span>' +
+          '<span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 8px; border-radius:12px; font-weight:700; font-size:11px;">' + escapeHtml(getLocalizedComplaintStatus(c.status)) + '</span>' +
         '</div>' +
         '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:6px;">' + escapeHtml(c.description) + '</div>' +
         (c.photo ? '<img class="admin-photo-thumb" src="' + c.photo + '" alt="Complaint photo">' : '') +
@@ -4852,7 +4907,26 @@
     var list = getStorage('wc_announcements', []);
     list = list.filter(function(a) { return a.id !== id; });
     setStorage('wc_announcements', list);
-    nativeToast("Announcement deleted");
+
+    // Strip deleted announcement notification from all citizen notification inboxes
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('wc_notifs_') === 0) {
+          var uNotifs = getStorage(key, []);
+          if (Array.isArray(uNotifs)) {
+            var filtered = uNotifs.filter(function(n) {
+              return n.annId !== id && n.id !== ('notif-ann-' + id);
+            });
+            if (filtered.length !== uNotifs.length) {
+              setStorage(key, filtered);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+
+    nativeToast(currentLang === 'ta' ? "அறிவிப்பு நீக்கப்பட்டது" : "Announcement deleted");
     window.renderAdminAnnouncementsList();
     renderAdminDashboardStats();
   };
@@ -4863,10 +4937,12 @@
 
     var list = getStorage('wc_announcements', []);
     if (list.length === 0) {
-      container.innerHTML = '<div class="admin-empty-state">No announcements published yet.</div>';
+      var emptyAnn = currentLang === 'ta' ? 'அறிவிப்புகள் எதுவும் வெளியிடப்படவில்லை.' : 'No announcements published yet.';
+      container.innerHTML = '<div class="admin-empty-state">' + emptyAnn + '</div>';
       return;
     }
 
+    var delLabel = currentLang === 'ta' ? 'நீக்கு' : 'Delete';
     var html = '';
     for (var i = 0; i < list.length; i++) {
       var a = list[i];
@@ -4877,7 +4953,7 @@
             '<div style="font-size:12.5px; color:var(--text-main); margin-top:3px;">' + escapeHtml(a.message) + '</div>' +
             '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">📍 ' + escapeHtml(a.area) + ' • 📅 ' + escapeHtml(a.date) + '</div>' +
           '</div>' +
-          '<button type="button" class="link-btn" onclick="window.deleteAdminAnnouncement(\'' + a.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+          '<button type="button" class="link-btn" onclick="window.deleteAdminAnnouncement(\'' + a.id + '\')" style="color:#D32F2F; font-size:12px;">' + delLabel + '</button>' +
         '</div>' +
       '</div>';
     }
@@ -5117,11 +5193,15 @@
     }
   }
 
-  // Ensure Tamil Nadu service area schedules are present even on existing installs
+  // Ensure Tamil Nadu service area schedules are seeded once without resurrecting admin-deleted schedules
   function ensureServiceAreaSchedules() {
     var existing = getStorage('wc_schedules', null);
     if (!existing || !Array.isArray(existing)) {
       setStorage('wc_schedules', DEFAULT_SCHEDULES);
+      setStorage('wc_schedules_seeded', true);
+      return;
+    }
+    if (getStorage('wc_schedules_seeded', false)) {
       return;
     }
     var existingIds = {};
@@ -5138,6 +5218,7 @@
     if (updated) {
       setStorage('wc_schedules', existing);
     }
+    setStorage('wc_schedules_seeded', true);
   }
 
   // --- App Initialization ---

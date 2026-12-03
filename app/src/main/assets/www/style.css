@@ -58,6 +58,7 @@
   --recyclable-bg: #3E3814;
   --hazardous-bg: #421818;
   --ewaste-bg: #2C2C2C;
+  color-scheme: dark;
 }
 
 * {
@@ -325,29 +326,35 @@ html, body {
   display: block;
 }
 
-.strength-bar-wrap {
+.strength-bar-wrap,
+.password-strength-wrap {
   margin-top: 6px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.strength-bar {
+.strength-bar,
+.strength-bar-track {
   flex: 1;
-  height: 4px;
+  height: 6px;
   background: var(--border-light);
-  border-radius: 2px;
+  border-radius: 3px;
   overflow: hidden;
   display: flex;
 }
-.strength-fill {
+.strength-fill,
+.strength-bar-fill {
   height: 100%;
   width: 0%;
+  border-radius: 3px;
   transition: width 0.3s, background-color 0.3s;
 }
 .strength-label {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--text-muted);
+  min-width: 48px;
+  text-align: right;
 }
 
 /* Checkbox & Links */
@@ -1457,11 +1464,11 @@ input:checked + .slider:before {
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-sm);
-  padding: 7px 11px;
+  padding: 8px 12px;
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
-  min-height: 38px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1472,8 +1479,8 @@ input:checked + .slider:before {
 }
 
 .admin-back-circle {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.18);
@@ -1484,8 +1491,8 @@ input:checked + .slider:before {
   align-items: center;
   justify-content: center;
   position: absolute;
-  top: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
 }
 
 .admin-shield-badge {
@@ -1651,11 +1658,11 @@ input:checked + .slider:before {
   border: 1px solid var(--border-color);
   color: var(--text-main);
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
+  padding: 8px 14px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .admin-subbar-title {
@@ -1681,7 +1688,7 @@ input:checked + .slider:before {
 .admin-status-btn {
   flex: 1;
   min-width: 90px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
