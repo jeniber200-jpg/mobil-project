@@ -156,15 +156,10 @@
       update_password: "Update Password",
       chip_all: "All",
       admin_portal_link: "🔒 Sanitation Officer / Admin Login",
-      profile_admin_login: "Officer / Admin Login",
-      admin_mode_active: "✓ Admin Mode Active",
-      open_admin_portal: "Admin Portal",
-      exit_admin: "Exit",
       delete_my_account: "Delete my account",
       delete_account_title: "Delete Account & Data?",
       delete_account_desc: "This will permanently delete your profile, reminders, complaints, notifications, and eco points stored on this device. This action cannot be undone.",
       confirm_delete_account: "Yes, Delete My Account",
-      more_admin_portal: "🔒 Sanitation Officer Admin Portal",
       more_settings_section: "Settings",
       pref_notifications: "Notifications",
       pref_notifications_sub: "Pickup & truck arrival alerts",
@@ -192,20 +187,72 @@
       hl_action_add_contact: "Add to contact",
       hl_action_copy: "Copy",
       hl_action_share: "Share",
-      admin_login_title: "Officer / Admin Login",
-      admin_login_desc: "Sign in with sanitation officer credentials to manage area helplines and schedules.",
+      admin_setup_title: "Set up admin account",
+      admin_setup_sub: "Create your sanitation officer credentials for this device",
+      admin_setup_name_label: "Admin Name",
       admin_email_label: "Admin Email",
-      admin_password_label: "Admin Password",
-      admin_default_hint: "Demo officer: admin@ecowaste.local / Admin@123",
-      admin_portal_title: "Admin Manager",
-      admin_helpline_editor_title: "Manage Area Helplines",
+      admin_sec_question_label: "Security Question (for password reset)",
+      admin_sec_answer_label: "Security Answer",
+      admin_setup_btn: "Complete Setup",
+      admin_only_note: "Authorised sanitation officers only",
+      admin_login_title: "Admin Login",
+      admin_portal_title: "Admin Portal",
+      admin_summary_heading: "Dashboard Summary",
+      admin_kpi_users: "Registered Users",
+      admin_kpi_complaints: "Total Complaints",
+      admin_kpi_pending: "Pending Complaints",
+      admin_kpi_today: "Today's Collections",
+      admin_tools_heading: "Management Tools",
+      admin_card_schedules: "Schedule Manager",
+      admin_card_schedules_sub: "Add, edit & delete ward runs",
+      admin_card_points: "Collection Points",
+      admin_card_points_sub: "Map bins & recycling hubs",
+      admin_card_helplines: "Helpline Editor",
+      admin_card_helplines_sub: "Area numbers & contacts",
+      admin_card_complaints: "Complaints",
+      admin_card_complaints_sub: "Review & update statuses",
+      admin_card_announcements: "Announcements",
+      admin_card_announcements_sub: "Publish citizen alerts",
+      admin_card_security_sub: "Update officer password",
+      admin_back_dashboard: "← Dashboard",
+      admin_sched_waste_type: "Waste Type",
+      admin_sched_days: "Collection Days",
+      admin_sched_start: "Start Time",
+      admin_sched_end: "End Time",
+      admin_sched_vehicle: "Vehicle Number",
+      admin_sched_save: "Save Schedule",
+      admin_sched_update: "Update Schedule",
+      admin_sched_list_title: "Schedules for Selected Area",
+      admin_pt_name: "Point Name",
+      admin_pt_type: "Point Type",
+      admin_pt_coords: "Coordinates",
+      admin_use_current_loc: "📍 Use my current location",
+      admin_pt_lat: "Latitude",
+      admin_pt_lon: "Longitude",
+      admin_pt_save: "Save Point",
+      admin_pt_update: "Update Point",
+      admin_pt_list_title: "Points for Selected Area",
       admin_hl_area: "Area / Ward Key",
       admin_hl_title_label: "Helpline Title / Designation",
       admin_hl_phone_label: "Phone Number",
       admin_hl_mark_sample: "Label as Sample number",
       admin_hl_save: "Add Helpline",
       admin_hl_update: "Update Helpline",
-      admin_hl_existing: "Saved Helplines for Selected Area"
+      admin_hl_existing: "Saved Helplines for Selected Area",
+      status_submitted: "Submitted",
+      status_in_progress: "In Progress",
+      status_resolved: "Resolved",
+      admin_ann_title: "Alert Title",
+      admin_ann_msg: "Message",
+      admin_ann_date: "Date",
+      admin_ann_area: "Target Area",
+      admin_ann_publish: "Publish Announcement",
+      admin_ann_list_title: "Published Announcements",
+      admin_logout_title: "Logout of Admin Portal?",
+      admin_logout_desc: "Your officer session will end and you will return to Citizen Login.",
+      admin_change_pwd_title: "Change Admin Password",
+      admin_forgot_title: "Reset Admin Password",
+      admin_forgot_desc: "Verify your registered admin email and answer your security question."
     },
     ta: {
       app_title: "குப்பை சேகரிப்பு அட்டவணை",
@@ -318,16 +365,11 @@
       current_password: "தற்போதைய கடவுச்சொல்",
       update_password: "கடவுச்சொல்லைப் புதுப்பி",
       chip_all: "அனைத்தும்",
-      admin_portal_link: "🔒 அதிகாரி உள்நுழைவு",
-      profile_admin_login: "அதிகாரி / நிர்வாக உள்நுழைவு",
-      admin_mode_active: "✓ நிர்வாக நிலை செயலில் உள்ளது",
-      open_admin_portal: "நிர்வாக பகுதி",
-      exit_admin: "வெளியேறு",
+      admin_portal_link: "🔒 சுகாதார அதிகாரி / நிர்வாக உள்நுழைவு",
       delete_my_account: "என் கணக்கை நீக்கு",
       delete_account_title: "கணக்கு மற்றும் தரவை நீக்கவா?",
       delete_account_desc: "இந்த சாதனத்தில் சேமிக்கப்பட்ட உங்கள் சுயவிவரம், நினைவூட்டல்கள், புகார்கள், அறிவிப்புகள் மற்றும் சுற்றுச்சூழல் புள்ளிகள் நிரந்தரமாக நீக்கப்படும். இதை மாற்ற முடியாது.",
       confirm_delete_account: "ஆம், என் கணக்கை நீக்கு",
-      more_admin_portal: "🔒 சுகாதார அதிகாரி நிர்வாக பகுதி",
       more_settings_section: "அமைப்புகள்",
       pref_notifications: "அறிவிப்புகள்",
       pref_notifications_sub: "வாகன வருகை & சேகரிப்பு எச்சரிக்கைகள்",
@@ -355,20 +397,72 @@
       hl_action_add_contact: "தொடர்பில் சேர்",
       hl_action_copy: "நகலெடு",
       hl_action_share: "பகிர்",
-      admin_login_title: "அதிகாரி / நிர்வாக உள்நுழைவு",
-      admin_login_desc: "பகுதி உதவி எண்கள் மற்றும் அட்டவணைகளை நிர்வகிக்க அதிகாரி விவரங்களுடன் உள்நுழையவும்.",
+      admin_setup_title: "நிர்வாக கணக்கை அமைக்கவும்",
+      admin_setup_sub: "இந்த சாதனத்திற்கான சுகாதார அதிகாரி விவரங்களை உருவாக்கவும்",
+      admin_setup_name_label: "நிர்வாகி பெயர்",
       admin_email_label: "நிர்வாக மின்னஞ்சல்",
-      admin_password_label: "நிர்வாக கடவுச்சொல்",
-      admin_default_hint: "மாதிரி அதிகாரி: admin@ecowaste.local / Admin@123",
-      admin_portal_title: "நிர்வாக மேலாளர்",
-      admin_helpline_editor_title: "பகுதி உதவி எண்களை நிர்வகி",
+      admin_sec_question_label: "பாதுகாப்பு கேள்வி (கடவுச்சொல் மீட்டமைக்க)",
+      admin_sec_answer_label: "பாதுகாப்பு பதில்",
+      admin_setup_btn: "அமைப்பை நிறைவு செய்",
+      admin_only_note: "அங்கீகரிக்கப்பட்ட சுகாதார அதிகாரிகள் மட்டுமே",
+      admin_login_title: "நிர்வாக உள்நுழைவு",
+      admin_portal_title: "நிர்வாக பகுதி",
+      admin_summary_heading: "டாஷ்போர்டு சுருக்கம்",
+      admin_kpi_users: "பதிவு செய்த பயனர்கள்",
+      admin_kpi_complaints: "மொத்த புகார்கள்",
+      admin_kpi_pending: "நிலுவையில் உள்ள புகார்கள்",
+      admin_kpi_today: "இன்றைய சேகரிப்புகள்",
+      admin_tools_heading: "மேலாண்மை கருவிகள்",
+      admin_card_schedules: "அட்டவணை மேலாளர்",
+      admin_card_schedules_sub: "வார்டு நேரங்களைச் சேர், திருத்து, நீக்கு",
+      admin_card_points: "சேகரிப்பு இடங்கள்",
+      admin_card_points_sub: "தொட்டிகள் & மறுசுழற்சி மையங்கள்",
+      admin_card_helplines: "உதவி எண் திருத்தி",
+      admin_card_helplines_sub: "பகுதி எண்கள் & தொடர்புகள்",
+      admin_card_complaints: "புகார்கள்",
+      admin_card_complaints_sub: "புகார்களைப் பார்த்து நிலையை மாற்று",
+      admin_card_announcements: "அறிவிப்புகள்",
+      admin_card_announcements_sub: "குடிமக்களுக்கு அறிவிப்பு வெளியிடு",
+      admin_card_security_sub: "அதிகாரி கடவுச்சொல்லை மாற்று",
+      admin_back_dashboard: "← டாஷ்போர்டு",
+      admin_sched_waste_type: "கழிவு வகை",
+      admin_sched_days: "சேகரிப்பு நாட்கள்",
+      admin_sched_start: "தொடக்க நேரம்",
+      admin_sched_end: "முடிவு நேரம்",
+      admin_sched_vehicle: "வாகன எண்",
+      admin_sched_save: "அட்டவணையைச் சேமி",
+      admin_sched_update: "அட்டவணையைப் புதுப்பி",
+      admin_sched_list_title: "தேர்ந்தெடுக்கப்பட்ட பகுதியின் அட்டவணைகள்",
+      admin_pt_name: "இடத்தின் பெயர்",
+      admin_pt_type: "இடத்தின் வகை",
+      admin_pt_coords: "ஆயத்தொலைவுகள்",
+      admin_use_current_loc: "📍 தற்போதைய இருப்பிடத்தைப் பயன்படுத்து",
+      admin_pt_lat: "அட்சரேகை (Lat)",
+      admin_pt_lon: "தீர்க்கரேகை (Lon)",
+      admin_pt_save: "இடத்தைச் சேமி",
+      admin_pt_update: "இடத்தைப் புதுப்பி",
+      admin_pt_list_title: "தேர்ந்தெடுக்கப்பட்ட பகுதியின் இடங்கள்",
       admin_hl_area: "பகுதி / வார்டு",
       admin_hl_title_label: "உதவி மையம் / பதவி",
       admin_hl_phone_label: "தொலைபேசி எண்",
       admin_hl_mark_sample: "மாதிரி எண்ணாகக் குறி",
       admin_hl_save: "உதவி எண்ணைச் சேர்",
       admin_hl_update: "உதவி எண்ணைப் புதுப்பி",
-      admin_hl_existing: "தேர்ந்தெடுக்கப்பட்ட பகுதியின் உதவி எண்கள்"
+      admin_hl_existing: "தேர்ந்தெடுக்கப்பட்ட பகுதியின் உதவி எண்கள்",
+      status_submitted: "சமர்ப்பிக்கப்பட்டது",
+      status_in_progress: "நடவடிக்கையில்",
+      status_resolved: "தீர்க்கப்பட்டது",
+      admin_ann_title: "அறிவிப்பு தலைப்பு",
+      admin_ann_msg: "செய்தி",
+      admin_ann_date: "தேதி",
+      admin_ann_area: "இலக்கு பகுதி",
+      admin_ann_publish: "அறிவிப்பை வெளியிடு",
+      admin_ann_list_title: "வெளியிடப்பட்ட அறிவிப்புகள்",
+      admin_logout_title: "நிர்வாக பகுதியிலிருந்து வெளியேறவா?",
+      admin_logout_desc: "உங்கள் அதிகாரி அமர்வு முடிந்து குடிமக்கள் உள்நுழைவுக்குத் திரும்புவீர்கள்.",
+      admin_change_pwd_title: "நிர்வாக கடவுச்சொல்லை மாற்று",
+      admin_forgot_title: "நிர்வாக கடவுச்சொல்லை மீட்டமை",
+      admin_forgot_desc: "உங்கள் பதிவு செய்த நிர்வாக மின்னஞ்சலைச் சரிபார்த்து பாதுகாப்பு கேள்விக்கு பதிலளிக்கவும்."
     }
   };
 
@@ -1068,6 +1162,21 @@
     if (schedReal) schedReal.style.display = isManual ? 'inline-block' : 'none';
   }
 
+  function getPointsForServiceArea(areaKey) {
+    var allPoints = getStorage('wc_collection_points', null);
+    if (allPoints && Array.isArray(allPoints)) {
+      return allPoints.filter(function(p) {
+        return p.area && areaKey && p.area.toLowerCase() === areaKey.toLowerCase();
+      });
+    }
+    for (var i = 0; i < SERVICE_AREAS.length; i++) {
+      if (SERVICE_AREAS[i].key.toLowerCase() === String(areaKey).toLowerCase()) {
+        return SERVICE_AREAS[i].points || [];
+      }
+    }
+    return [];
+  }
+
   // --- Manual Ward / Area Picker Modal ---
   function renderManualAreaPickerList() {
     var listEl = document.getElementById('manual-areas-list');
@@ -1076,6 +1185,7 @@
     var html = '';
     for (var i = 0; i < SERVICE_AREAS.length; i++) {
       var a = SERVICE_AREAS[i];
+      var ptsCount = getPointsForServiceArea(a.key).length;
       var isSelected = isManualLocation && activeServiceArea && activeServiceArea.key === a.key;
       var borderStyle = isSelected ? '2px solid var(--primary)' : '1px solid var(--border-light)';
       var bgStyle = isSelected ? 'var(--primary-container)' : 'var(--card-bg)';
@@ -1084,7 +1194,7 @@
         'style="text-align:left; width:100%; padding:10px 12px; border-radius:10px; border:' + borderStyle + '; background:' + bgStyle + '; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
           '<div>' +
             '<div style="font-size:14px; font-weight:700; color:var(--text-main);">📍 ' + a.displayName + '</div>' +
-            '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">' + a.wardLabel + ' • ' + a.points.length + ' Collection Points</div>' +
+            '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">' + a.wardLabel + ' • ' + ptsCount + ' Collection Points</div>' +
           '</div>' +
           '<span style="font-size:12px; font-weight:700; color:var(--primary); white-space:nowrap;">' + (isSelected ? '✓ Active' : 'Select →') + '</span>' +
         '</button>';
@@ -1413,6 +1523,29 @@
   window.navigateTo = function(screenId, addToHistory) {
     if (addToHistory === undefined) addToHistory = true;
 
+    // Strict separation between Citizen and Admin sessions
+    if (screenId === 'screen-admin') {
+      if (!isAdminSessionValid()) {
+        var existingAdminSess = getStorage('adminSession', null);
+        if (existingAdminSess) {
+          localStorage.removeItem('adminSession');
+          nativeToast(currentLang === 'ta' ? "செயலற்ற நிலை காரணமாக நிர்வாக அமர்வு முடிந்தது" : "Admin session expired due to 30 minutes of inactivity");
+        }
+        screenId = getAdminAccount() ? 'screen-admin-login' : 'screen-admin-setup';
+        addToHistory = false;
+      }
+    } else if (screenId === 'screen-admin-setup') {
+      if (getAdminAccount()) {
+        screenId = 'screen-admin-login';
+        addToHistory = false;
+      }
+    } else if (screenId === 'screen-admin-login') {
+      if (!getAdminAccount()) {
+        screenId = 'screen-admin-setup';
+        addToHistory = false;
+      }
+    }
+
     var screens = document.querySelectorAll('.screen');
     var target = document.getElementById(screenId);
 
@@ -1451,7 +1584,13 @@
       renderProfileScreen();
     } else if (screenId === 'screen-more') {
       renderMoreScreen();
+    } else if (screenId === 'screen-admin-setup') {
+      resetAdminSetupForm();
+    } else if (screenId === 'screen-admin-login') {
+      resetAdminLoginForm();
     } else if (screenId === 'screen-admin') {
+      touchAdminSessionActivity();
+      adminActiveSection = 'dashboard';
       renderAdminScreen();
     }
   };
@@ -1473,6 +1612,16 @@
       return true;
     }
 
+    if (currentScreen === 'screen-admin' && adminActiveSection !== 'dashboard') {
+      window.openAdminSection('dashboard');
+      return true;
+    }
+
+    if (currentScreen === 'screen-admin-login' || currentScreen === 'screen-admin-setup') {
+      window.navigateTo('screen-login', false);
+      return true;
+    }
+
     if (screenHistory.length > 0) {
       var prev = screenHistory.pop();
       window.navigateTo(prev, false);
@@ -1485,7 +1634,16 @@
     var nav = document.getElementById('main-bottom-nav');
     if (!nav) return;
 
-    var noNavScreens = ['screen-splash', 'screen-onboarding', 'screen-login', 'screen-signup', 'screen-logout-confirm'];
+    var noNavScreens = [
+      'screen-splash',
+      'screen-onboarding',
+      'screen-login',
+      'screen-signup',
+      'screen-logout-confirm',
+      'screen-admin-setup',
+      'screen-admin-login',
+      'screen-admin'
+    ];
     if (noNavScreens.indexOf(screenId) !== -1) {
       nav.style.display = 'none';
     } else {
@@ -1850,7 +2008,7 @@
     updateLocationBadges(isManualLocation);
     updateOutsideServiceUI(isOutsideServiceArea);
 
-    var notifs = getStorage('wc_notifs_' + currentUser.id, []);
+    var notifs = syncAnnouncementsToUserNotifs(currentUser);
     var hasUnread = false;
     for (var i = 0; i < notifs.length; i++) {
       if (notifs[i].unread) { hasUnread = true; break; }
@@ -2232,17 +2390,55 @@
   };
 
   // --- Notifications Screen (Screen 9) ---
+  function syncAnnouncementsToUserNotifs(userObj) {
+    if (!userObj || !userObj.id) return [];
+    var key = 'wc_notifs_' + userObj.id;
+    var notifs = getStorage(key, [
+      { id: 'n1', title: 'Garbage truck arriving in 15 mins', body: 'Morning wet waste collection vehicle is on your road.', time: '06:15 AM', unread: true },
+      { id: 'n2', title: 'Dry waste tomorrow, keep it segregated', body: 'Tuesday dry waste collection: keep plastic and cartons dry.', time: 'Yesterday', unread: false },
+      { id: 'n3', title: 'Holiday: no collection on Sunday', body: 'Sanitation workers festival leave observed on Sunday.', time: '2 days ago', unread: false }
+    ]);
+
+    var announcements = getStorage('wc_announcements', []);
+    if (announcements && announcements.length > 0) {
+      var existingIds = {};
+      for (var k = 0; k < notifs.length; k++) {
+        if (notifs[k].annId) existingIds[notifs[k].annId] = true;
+      }
+      var userAreaStr = String(userObj.area || '').toLowerCase();
+      var added = false;
+      for (var i = announcements.length - 1; i >= 0; i--) {
+        var a = announcements[i];
+        if (existingIds[a.id]) continue;
+        var targetArea = String(a.area || 'All Areas').toLowerCase();
+        var matches = (targetArea === 'all areas') ||
+                      (userAreaStr && (userAreaStr.indexOf(targetArea) !== -1 || targetArea.indexOf(userAreaStr) !== -1));
+        if (matches) {
+          notifs.unshift({
+            id: 'notif-ann-' + a.id,
+            annId: a.id,
+            title: '📢 ' + a.title,
+            body: a.message + (a.date ? ' (' + a.date + ')' : ''),
+            time: a.date || 'Today',
+            unread: true
+          });
+          added = true;
+        }
+      }
+      if (added) {
+        setStorage(key, notifs);
+      }
+    }
+    return notifs;
+  }
+
   function renderNotificationsScreen() {
     if (!currentUser) return;
     var listToday = document.getElementById('notifications-today-list');
     var listEarlier = document.getElementById('notifications-earlier-list');
     if (!listToday || !listEarlier) return;
 
-    var notifs = getStorage('wc_notifs_' + currentUser.id, [
-      { id: 'n1', title: 'Garbage truck arriving in 15 mins', body: 'Morning wet waste collection vehicle is on your road.', time: '06:15 AM', unread: true },
-      { id: 'n2', title: 'Dry waste tomorrow, keep it segregated', body: 'Tuesday dry waste collection: keep plastic and cartons dry.', time: 'Yesterday', unread: false },
-      { id: 'n3', title: 'Holiday: no collection on Sunday', body: 'Sanitation workers festival leave observed on Sunday.', time: '2 days ago', unread: false }
-    ]);
+    var notifs = syncAnnouncementsToUserNotifs(currentUser);
 
     var todayHtml = '';
     var earlierHtml = '';
@@ -2252,13 +2448,13 @@
       var card = '<div class="notification-card' + (n.unread ? ' unread' : '') + '">' +
         '<div style="font-size:22px;">🔔</div>' +
         '<div style="flex:1;">' +
-          '<div style="font-weight:700; font-size:14px; margin-bottom:2px;">' + n.title + '</div>' +
-          '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:4px;">' + n.body + '</div>' +
-          '<div style="font-size:11px; color:var(--text-muted);">' + n.time + '</div>' +
+          '<div style="font-weight:700; font-size:14px; margin-bottom:2px;">' + escapeHtml(n.title) + '</div>' +
+          '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:4px;">' + escapeHtml(n.body) + '</div>' +
+          '<div style="font-size:11px; color:var(--text-muted);">' + escapeHtml(n.time) + '</div>' +
         '</div>' +
       '</div>';
 
-      if (n.time.indexOf('Yesterday') !== -1 || n.time.indexOf('days') !== -1 || n.time.indexOf('hour') !== -1) {
+      if (n.time && (n.time.indexOf('Yesterday') !== -1 || n.time.indexOf('days') !== -1 || n.time.indexOf('hour') !== -1)) {
         earlierHtml += card;
       } else {
         todayHtml += card;
@@ -2375,11 +2571,15 @@
 
       var complaint = {
         id: 'CMP-' + Math.floor(100000 + Math.random() * 900000),
+        userId: currentUser.id,
+        userName: currentUser.name,
+        userEmail: currentUser.email,
         issueType: issueType,
         description: description,
         photo: reportSelectedPhotoBase64,
         location: locText,
         status: 'Submitted',
+        createdAt: Date.now(),
         date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
       };
 
@@ -2560,7 +2760,7 @@
     nearbyLayerGroup.clearLayers();
 
     var statusElem = document.getElementById('map-nearby-status');
-    var pts = areaObj.points || [];
+    var pts = getPointsForServiceArea(areaObj.key);
     if (statusElem) {
       statusElem.textContent = "Showing " + pts.length + " collection & recycling points in " + areaObj.key;
     }
@@ -2569,15 +2769,15 @@
       var p = pts[i];
       var distKm = calculateDistance(areaObj.lat, areaObj.lon, p.lat, p.lon);
       var customIcon = L.divIcon({
-        html: '<div style="background:' + p.color + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + p.icon + '</div>',
+        html: '<div style="background:' + (p.color || '#2E7D32') + '; color:#fff; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.3);">' + (p.icon || '📍') + '</div>',
         iconSize: [28, 28],
         iconAnchor: [14, 14]
       });
 
       var marker = L.marker([p.lat, p.lon], { icon: customIcon });
       var popupContent = '<div>' +
-        '<strong>' + p.name + '</strong><br>' +
-        'Type: ' + p.type + '<br>' +
+        '<strong>' + escapeHtml(p.name) + '</strong><br>' +
+        'Type: ' + escapeHtml(p.type) + '<br>' +
         'Distance: ' + distKm.toFixed(2) + ' km<br>' +
         '<button onclick="window.drawRouteTo(' + p.lat + ',' + p.lon + ')" style="margin-top:6px; background:#2E7D32; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:12px;">Get Route 🚶</button>' +
       '</div>';
@@ -2841,12 +3041,6 @@
     var darkCheck = document.getElementById('profile-dark-mode');
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (darkCheck) darkCheck.checked = isDark;
-
-    var isAdmin = currentUser.role === 'admin';
-    var adminLoginBtn = document.getElementById('profile-admin-login-btn');
-    var adminActiveBox = document.getElementById('profile-admin-active-box');
-    if (adminLoginBtn) adminLoginBtn.style.display = isAdmin ? 'none' : 'flex';
-    if (adminActiveBox) adminActiveBox.style.display = isAdmin ? 'flex' : 'none';
 
     updateLanguageButtons();
   }
@@ -3246,11 +3440,6 @@
   };
 
   function renderMoreScreen() {
-    var adminRow = document.getElementById('more-admin-portal-row');
-    if (adminRow) {
-      var isAdmin = currentUser && currentUser.role === 'admin';
-      adminRow.style.display = isAdmin ? 'flex' : 'none';
-    }
     renderMoreHelplines();
     syncMoreSettingsToggles();
     renderMoreFaq();
@@ -3357,98 +3546,1002 @@
     }
   };
 
-  // --- Admin Portal & Hashed Admin Authentication ---
-  window.openAdminLoginModal = function() {
-    var modal = document.getElementById('modal-admin-login');
-    var emailInput = document.getElementById('admin-email-input');
-    var pwdInput = document.getElementById('admin-password-input');
-    var err = document.getElementById('err-admin-login');
-    if (emailInput) emailInput.value = '';
-    if (pwdInput) pwdInput.value = '';
-    if (err) err.classList.remove('show');
-    if (modal) modal.classList.add('show');
+  // --- Separate Admin Auth, First-Time Setup, Session & 6-Card Admin Portal ---
+  var ADMIN_SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
+  var ADMIN_LOCKOUT_DURATION_MS = 30 * 1000;     // 30 seconds after 5 failed attempts
+  var adminActiveSection = 'dashboard';
+  var adminComplaintFilter = 'ALL';
+  var adminLockoutInterval = null;
+  var adminSessionWatchInterval = null;
+  var lastAdminActivityTouch = 0;
+  var adminForgotVerified = false;
+
+  function getAdminAccount() {
+    var acc = getStorage('wc_admin_account', null);
+    if (acc && acc.email && acc.passwordHash && acc.securityQuestion && acc.securityAnswerHash) {
+      return acc;
+    }
+    return null;
+  }
+
+  function isAdminSessionValid() {
+    var acc = getAdminAccount();
+    if (!acc) return false;
+    var sess = getStorage('adminSession', null);
+    if (!sess || !sess.email || !sess.lastActivity) return false;
+    if (sess.email.toLowerCase() !== acc.email.toLowerCase()) return false;
+    if (Date.now() - sess.lastActivity >= ADMIN_SESSION_TIMEOUT_MS) {
+      return false;
+    }
+    return true;
+  }
+
+  function touchAdminSessionActivity() {
+    var now = Date.now();
+    if (now - lastAdminActivityTouch < 4000) return;
+    lastAdminActivityTouch = now;
+    var sess = getStorage('adminSession', null);
+    if (sess && sess.email) {
+      sess.lastActivity = now;
+      setStorage('adminSession', sess);
+    }
+  }
+
+  function startAdminInactivityWatcher() {
+    if (adminSessionWatchInterval) return;
+    var activityEvents = ['click', 'touchstart', 'keydown', 'input'];
+    for (var i = 0; i < activityEvents.length; i++) {
+      document.addEventListener(activityEvents[i], function() {
+        if (currentScreen === 'screen-admin' && isAdminSessionValid()) {
+          touchAdminSessionActivity();
+        }
+      }, { passive: true });
+    }
+
+    adminSessionWatchInterval = setInterval(function() {
+      if (currentScreen === 'screen-admin' && !isAdminSessionValid()) {
+        localStorage.removeItem('adminSession');
+        nativeToast(currentLang === 'ta' ? "30 நிமிட செயலற்ற நிலை காரணமாக நிர்வாக அமர்வு முடிந்தது" : "Admin session expired after 30 minutes of inactivity");
+        window.navigateTo('screen-admin-login', false);
+      }
+    }, 15000);
+  }
+
+  function evaluatePasswordStrength(pwd, fillId, textId) {
+    var fill = document.getElementById(fillId);
+    var text = document.getElementById(textId);
+    if (!fill || !text) return;
+
+    var score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Za-z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+
+    if (!pwd || pwd.length === 0) {
+      fill.style.width = '0%';
+      fill.style.backgroundColor = 'transparent';
+      text.textContent = 'Strength';
+      text.style.color = 'var(--text-muted)';
+    } else if (score <= 2) {
+      fill.style.width = '35%';
+      fill.style.backgroundColor = '#D32F2F';
+      text.textContent = 'Weak';
+      text.style.color = '#D32F2F';
+    } else if (score === 3) {
+      fill.style.width = '70%';
+      fill.style.backgroundColor = '#F57C00';
+      text.textContent = 'Good';
+      text.style.color = '#F57C00';
+    } else {
+      fill.style.width = '100%';
+      fill.style.backgroundColor = '#2E7D32';
+      text.textContent = 'Strong';
+      text.style.color = '#2E7D32';
+    }
+  }
+
+  window.checkAdminSetupStrength = function(val) {
+    evaluatePasswordStrength(val, 'admin-setup-strength-fill', 'admin-setup-strength-text');
   };
 
-  window.closeAdminLoginModal = function() {
-    var modal = document.getElementById('modal-admin-login');
-    if (modal) modal.classList.remove('show');
+  window.checkAdminChangeStrength = function(val) {
+    evaluatePasswordStrength(val, 'admin-chg-strength-fill', 'admin-chg-strength-text');
   };
+
+  window.openAdminEntry = function() {
+    if (isAdminSessionValid()) {
+      window.navigateTo('screen-admin');
+    } else if (!getAdminAccount()) {
+      window.navigateTo('screen-admin-setup');
+    } else {
+      window.navigateTo('screen-admin-login');
+    }
+  };
+
+  function resetAdminSetupForm() {
+    var ids = ['admin-setup-name', 'admin-setup-email', 'admin-setup-password', 'admin-setup-confirm', 'admin-setup-sec-a'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) el.value = '';
+    }
+    var errIds = ['err-admin-setup-name', 'err-admin-setup-email', 'err-admin-setup-password', 'err-admin-setup-confirm', 'err-admin-setup-sec-a'];
+    for (var j = 0; j < errIds.length; j++) {
+      var er = document.getElementById(errIds[j]);
+      if (er) er.classList.remove('show');
+    }
+    evaluatePasswordStrength('', 'admin-setup-strength-fill', 'admin-setup-strength-text');
+  }
+
+  window.handleAdminSetupSubmit = function(e) {
+    e.preventDefault();
+    var nameEl = document.getElementById('admin-setup-name');
+    var emailEl = document.getElementById('admin-setup-email');
+    var pwdEl = document.getElementById('admin-setup-password');
+    var confirmEl = document.getElementById('admin-setup-confirm');
+    var secQEl = document.getElementById('admin-setup-sec-q');
+    var secAEl = document.getElementById('admin-setup-sec-a');
+
+    var errName = document.getElementById('err-admin-setup-name');
+    var errEmail = document.getElementById('err-admin-setup-email');
+    var errPwd = document.getElementById('err-admin-setup-password');
+    var errConfirm = document.getElementById('err-admin-setup-confirm');
+    var errSecA = document.getElementById('err-admin-setup-sec-a');
+
+    var errs = [errName, errEmail, errPwd, errConfirm, errSecA];
+    for (var i = 0; i < errs.length; i++) {
+      if (errs[i]) errs[i].classList.remove('show');
+    }
+
+    var name = nameEl ? nameEl.value.trim() : '';
+    var email = emailEl ? emailEl.value.trim() : '';
+    var pwd = pwdEl ? pwdEl.value : '';
+    var confirm = confirmEl ? confirmEl.value : '';
+    var secQ = secQEl ? secQEl.value : 'What is your ward or office code?';
+    var secA = secAEl ? secAEl.value.trim() : '';
+
+    var valid = true;
+    if (!name) {
+      if (errName) errName.classList.add('show');
+      valid = false;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errEmail) {
+        errEmail.textContent = "Enter a valid email";
+        errEmail.classList.add('show');
+      }
+      valid = false;
+    }
+    if (!pwd || pwd.length < 8 || !/[A-Za-z]/.test(pwd) || !/[0-9]/.test(pwd)) {
+      if (errPwd) errPwd.classList.add('show');
+      valid = false;
+    }
+    if (pwd !== confirm) {
+      if (errConfirm) errConfirm.classList.add('show');
+      valid = false;
+    }
+    if (!secA) {
+      if (errSecA) errSecA.classList.add('show');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    setStorage('wc_admin_account', {
+      name: name,
+      email: email,
+      passwordHash: hashPassword(pwd),
+      securityQuestion: secQ,
+      securityAnswerHash: hashPassword(secA.toLowerCase()),
+      createdAt: Date.now()
+    });
+    localStorage.removeItem('wc_admin_lockout');
+
+    resetAdminSetupForm();
+    nativeToast(currentLang === 'ta' ? "நிர்வாக கணக்கு உருவாக்கப்பட்டது! உள்நுழையவும்." : "Admin account created! Please log in.");
+    window.navigateTo('screen-admin-login', false);
+  };
+
+  function resetAdminLoginForm() {
+    var emailInput = document.getElementById('admin-login-email');
+    var pwdInput = document.getElementById('admin-login-password');
+    var spinner = document.getElementById('spinner-admin-login');
+    var btn = document.getElementById('btn-admin-login-submit');
+
+    if (emailInput) { emailInput.value = ''; emailInput.type = 'email'; }
+    if (pwdInput) { pwdInput.value = ''; pwdInput.type = 'password'; }
+    if (spinner) spinner.style.display = 'none';
+    if (btn) btn.disabled = false;
+
+    var errs = ['err-admin-login-email', 'err-admin-login-password', 'err-admin-login-creds'];
+    for (var i = 0; i < errs.length; i++) {
+      var el = document.getElementById(errs[i]);
+      if (el) el.classList.remove('show');
+    }
+
+    refreshAdminLockoutUI();
+  }
+
+  function refreshAdminLockoutUI() {
+    var banner = document.getElementById('admin-lockout-banner');
+    var btn = document.getElementById('btn-admin-login-submit');
+    var emailInput = document.getElementById('admin-login-email');
+    var pwdInput = document.getElementById('admin-login-password');
+
+    if (adminLockoutInterval) {
+      clearInterval(adminLockoutInterval);
+      adminLockoutInterval = null;
+    }
+
+    var lockState = getStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+    var now = Date.now();
+
+    function applyUnlocked() {
+      if (banner) { banner.classList.remove('show'); banner.textContent = ''; }
+      if (btn) btn.disabled = false;
+      if (emailInput) emailInput.disabled = false;
+      if (pwdInput) pwdInput.disabled = false;
+    }
+
+    if (!lockState || !lockState.lockUntil || lockState.lockUntil <= now) {
+      if (lockState && lockState.lockUntil && lockState.lockUntil <= now) {
+        setStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+      }
+      applyUnlocked();
+      return;
+    }
+
+    function updateCountdown() {
+      var remainingMs = lockState.lockUntil - Date.now();
+      if (remainingMs <= 0) {
+        clearInterval(adminLockoutInterval);
+        adminLockoutInterval = null;
+        setStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+        applyUnlocked();
+        return;
+      }
+      var secs = Math.ceil(remainingMs / 1000);
+      if (banner) {
+        banner.textContent = currentLang === 'ta'
+          ? ("5 தவறான முயற்சிகள்: " + secs + " வினாடிகளுக்கு பூட்டப்பட்டது.")
+          : ("Too many failed attempts. Try again in " + secs + "s.");
+        banner.classList.add('show');
+      }
+      if (btn) btn.disabled = true;
+      if (emailInput) emailInput.disabled = true;
+      if (pwdInput) pwdInput.disabled = true;
+    }
+
+    updateCountdown();
+    adminLockoutInterval = setInterval(updateCountdown, 500);
+  }
 
   window.handleAdminLoginSubmit = function(e) {
     e.preventDefault();
-    var emailInput = document.getElementById('admin-email-input');
-    var pwdInput = document.getElementById('admin-password-input');
-    var err = document.getElementById('err-admin-login');
-    if (err) err.classList.remove('show');
 
-    var email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+    var lockState = getStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+    if (lockState && lockState.lockUntil && lockState.lockUntil > Date.now()) {
+      refreshAdminLockoutUI();
+      return;
+    }
+
+    var emailInput = document.getElementById('admin-login-email');
+    var pwdInput = document.getElementById('admin-login-password');
+    var errEmail = document.getElementById('err-admin-login-email');
+    var errPwd = document.getElementById('err-admin-login-password');
+    var errCreds = document.getElementById('err-admin-login-creds');
+    var btn = document.getElementById('btn-admin-login-submit');
+    var spinner = document.getElementById('spinner-admin-login');
+
+    if (errEmail) errEmail.classList.remove('show');
+    if (errPwd) errPwd.classList.remove('show');
+    if (errCreds) errCreds.classList.remove('show');
+
+    var email = emailInput ? emailInput.value.trim() : '';
     var password = pwdInput ? pwdInput.value : '';
-    var pwdHash = hashPassword(password);
 
-    var adminCreds = getStorage('wc_admin_credentials', {
-      email: 'admin@ecowaste.local',
-      passwordHash: hashPassword('Admin@123')
+    var valid = true;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errEmail) {
+        errEmail.textContent = "Enter a valid email";
+        errEmail.classList.add('show');
+      }
+      valid = false;
+    }
+    if (!password) {
+      if (errPwd) {
+        errPwd.textContent = "Password is required";
+        errPwd.classList.add('show');
+      }
+      valid = false;
+    }
+    if (!valid) return;
+
+    if (btn) btn.disabled = true;
+    if (spinner) spinner.style.display = 'inline-block';
+
+    setTimeout(function() {
+      var acc = getAdminAccount();
+      var pwdHash = hashPassword(password);
+      var isValid = acc &&
+        email.toLowerCase() === acc.email.toLowerCase() &&
+        pwdHash === acc.passwordHash;
+
+      if (spinner) spinner.style.display = 'none';
+
+      if (isValid) {
+        localStorage.removeItem('wc_admin_lockout');
+        setStorage('adminSession', {
+          email: acc.email,
+          name: acc.name,
+          loginAt: Date.now(),
+          lastActivity: Date.now()
+        });
+        if (btn) btn.disabled = false;
+        if (emailInput) emailInput.value = '';
+        if (pwdInput) pwdInput.value = '';
+        nativeToast(currentLang === 'ta' ? "நிர்வாக உள்நுழைவு வெற்றிகரம்" : "Welcome, " + acc.name);
+        window.navigateTo('screen-admin', false);
+      } else {
+        var currentLock = getStorage('wc_admin_lockout', { attempts: 0, lockUntil: 0 });
+        var attempts = (currentLock.attempts || 0) + 1;
+        if (attempts >= 5) {
+          setStorage('wc_admin_lockout', {
+            attempts: attempts,
+            lockUntil: Date.now() + ADMIN_LOCKOUT_DURATION_MS
+          });
+          refreshAdminLockoutUI();
+        } else {
+          setStorage('wc_admin_lockout', { attempts: attempts, lockUntil: 0 });
+          if (btn) btn.disabled = false;
+        }
+        if (errCreds) {
+          errCreds.textContent = "Invalid admin credentials";
+          errCreds.classList.add('show');
+        }
+      }
+    }, 350);
+  };
+
+  window.openAdminLogoutModal = function() {
+    var modal = document.getElementById('modal-admin-logout-confirm');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAdminLogoutModal = function() {
+    var modal = document.getElementById('modal-admin-logout-confirm');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.executeAdminLogout = function() {
+    window.closeAdminLogoutModal();
+    localStorage.removeItem('adminSession');
+    adminActiveSection = 'dashboard';
+    screenHistory = [];
+    nativeToast(currentLang === 'ta' ? "நிர்வாக அமர்விலிருந்து வெளியேறினீர்கள்" : "Logged out of Admin Portal");
+    window.navigateTo('screen-login', false);
+  };
+
+  window.openAdminChangePwdModal = function() {
+    var modal = document.getElementById('modal-admin-change-pwd');
+    var ids = ['admin-chg-old', 'admin-chg-new', 'admin-chg-confirm'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) el.value = '';
+    }
+    var errs = ['err-admin-chg-old', 'err-admin-chg-new', 'err-admin-chg-confirm'];
+    for (var j = 0; j < errs.length; j++) {
+      var er = document.getElementById(errs[j]);
+      if (er) er.classList.remove('show');
+    }
+    evaluatePasswordStrength('', 'admin-chg-strength-fill', 'admin-chg-strength-text');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAdminChangePwdModal = function() {
+    var modal = document.getElementById('modal-admin-change-pwd');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleAdminChangePasswordSubmit = function(e) {
+    e.preventDefault();
+    var acc = getAdminAccount();
+    if (!acc) return;
+
+    var oldEl = document.getElementById('admin-chg-old');
+    var newEl = document.getElementById('admin-chg-new');
+    var confEl = document.getElementById('admin-chg-confirm');
+    var errOld = document.getElementById('err-admin-chg-old');
+    var errNew = document.getElementById('err-admin-chg-new');
+    var errConf = document.getElementById('err-admin-chg-confirm');
+
+    if (errOld) errOld.classList.remove('show');
+    if (errNew) errNew.classList.remove('show');
+    if (errConf) errConf.classList.remove('show');
+
+    var oldPwd = oldEl ? oldEl.value : '';
+    var newPwd = newEl ? newEl.value : '';
+    var confPwd = confEl ? confEl.value : '';
+
+    var valid = true;
+    if (hashPassword(oldPwd) !== acc.passwordHash) {
+      if (errOld) errOld.classList.add('show');
+      valid = false;
+    }
+    if (!newPwd || newPwd.length < 8 || !/[A-Za-z]/.test(newPwd) || !/[0-9]/.test(newPwd)) {
+      if (errNew) errNew.classList.add('show');
+      valid = false;
+    }
+    if (newPwd !== confPwd) {
+      if (errConf) errConf.classList.add('show');
+      valid = false;
+    }
+    if (!valid) return;
+
+    acc.passwordHash = hashPassword(newPwd);
+    setStorage('wc_admin_account', acc);
+    touchAdminSessionActivity();
+    window.closeAdminChangePwdModal();
+    nativeToast(currentLang === 'ta' ? "நிர்வாக கடவுச்சொல் மாற்றப்பட்டது" : "Admin password updated!");
+  };
+
+  window.openAdminForgotPwdModal = function() {
+    adminForgotVerified = false;
+    var modal = document.getElementById('modal-admin-forgot-pwd');
+    var emailEl = document.getElementById('admin-forgot-email');
+    var step2 = document.getElementById('admin-forgot-step2');
+    var ansEl = document.getElementById('admin-forgot-answer');
+    var newEl = document.getElementById('admin-forgot-new-pwd');
+    var confEl = document.getElementById('admin-forgot-confirm');
+    var submitBtn = document.getElementById('btn-admin-forgot-submit');
+
+    if (emailEl) { emailEl.value = ''; emailEl.disabled = false; }
+    if (ansEl) ansEl.value = '';
+    if (newEl) newEl.value = '';
+    if (confEl) confEl.value = '';
+    if (step2) step2.style.display = 'none';
+    if (submitBtn) submitBtn.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.en).verify_account || 'Verify';
+
+    var errs = ['err-admin-forgot-email', 'err-admin-forgot-answer', 'err-admin-forgot-new-pwd', 'err-admin-forgot-confirm'];
+    for (var i = 0; i < errs.length; i++) {
+      var er = document.getElementById(errs[i]);
+      if (er) er.classList.remove('show');
+    }
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeAdminForgotPwdModal = function() {
+    var modal = document.getElementById('modal-admin-forgot-pwd');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.handleAdminForgotPwdSubmit = function(e) {
+    e.preventDefault();
+    var acc = getAdminAccount();
+    var emailEl = document.getElementById('admin-forgot-email');
+    var step2 = document.getElementById('admin-forgot-step2');
+    var qEl = document.getElementById('admin-forgot-sec-question');
+    var ansEl = document.getElementById('admin-forgot-answer');
+    var newEl = document.getElementById('admin-forgot-new-pwd');
+    var confEl = document.getElementById('admin-forgot-confirm');
+    var submitBtn = document.getElementById('btn-admin-forgot-submit');
+
+    var errEmail = document.getElementById('err-admin-forgot-email');
+    var errAns = document.getElementById('err-admin-forgot-answer');
+    var errNew = document.getElementById('err-admin-forgot-new-pwd');
+    var errConf = document.getElementById('err-admin-forgot-confirm');
+
+    var errs = [errEmail, errAns, errNew, errConf];
+    for (var i = 0; i < errs.length; i++) {
+      if (errs[i]) errs[i].classList.remove('show');
+    }
+
+    if (!adminForgotVerified) {
+      var email = emailEl ? emailEl.value.trim() : '';
+      if (!acc || !email || email.toLowerCase() !== acc.email.toLowerCase()) {
+        if (errEmail) errEmail.classList.add('show');
+        return;
+      }
+      adminForgotVerified = true;
+      if (emailEl) emailEl.disabled = true;
+      if (qEl) qEl.textContent = acc.securityQuestion;
+      if (step2) step2.style.display = 'block';
+      if (submitBtn) submitBtn.textContent = (TRANSLATIONS[currentLang] || TRANSLATIONS.en).update_password || 'Update Password';
+      return;
+    }
+
+    var ans = ansEl ? ansEl.value.trim().toLowerCase() : '';
+    var newPwd = newEl ? newEl.value : '';
+    var confPwd = confEl ? confEl.value : '';
+    var valid = true;
+
+    if (!acc || !ans || hashPassword(ans) !== acc.securityAnswerHash) {
+      if (errAns) errAns.classList.add('show');
+      valid = false;
+    }
+    if (!newPwd || newPwd.length < 8 || !/[A-Za-z]/.test(newPwd) || !/[0-9]/.test(newPwd)) {
+      if (errNew) errNew.classList.add('show');
+      valid = false;
+    }
+    if (newPwd !== confPwd) {
+      if (errConf) errConf.classList.add('show');
+      valid = false;
+    }
+    if (!valid) return;
+
+    acc.passwordHash = hashPassword(newPwd);
+    setStorage('wc_admin_account', acc);
+    localStorage.removeItem('wc_admin_lockout');
+    refreshAdminLockoutUI();
+    window.closeAdminForgotPwdModal();
+    nativeToast(currentLang === 'ta' ? "கடவுச்சொல் மீட்டமைக்கப்பட்டது! உள்நுழையவும்." : "Admin password reset! Please log in.");
+  };
+
+  // --- Admin Section Navigation ---
+  window.openAdminSection = function(section) {
+    if (!isAdminSessionValid()) {
+      window.navigateTo('screen-admin-login', false);
+      return;
+    }
+    touchAdminSessionActivity();
+    adminActiveSection = section || 'dashboard';
+
+    var dash = document.getElementById('admin-dashboard-view');
+    var panels = {
+      schedules: document.getElementById('admin-panel-schedules'),
+      points: document.getElementById('admin-panel-points'),
+      helplines: document.getElementById('admin-panel-helplines'),
+      complaints: document.getElementById('admin-panel-complaints'),
+      announcements: document.getElementById('admin-panel-announcements')
+    };
+
+    if (dash) dash.style.display = (adminActiveSection === 'dashboard') ? 'block' : 'none';
+    for (var k in panels) {
+      if (panels.hasOwnProperty(k) && panels[k]) {
+        if (k === adminActiveSection) {
+          panels[k].classList.add('active');
+        } else {
+          panels[k].classList.remove('active');
+        }
+      }
+    }
+
+    if (adminActiveSection === 'dashboard') {
+      renderAdminDashboardStats();
+    } else if (adminActiveSection === 'schedules') {
+      window.renderAdminSchedulesList();
+    } else if (adminActiveSection === 'points') {
+      window.renderAdminPointsList();
+    } else if (adminActiveSection === 'helplines') {
+      window.renderAdminHelplinesList();
+    } else if (adminActiveSection === 'complaints') {
+      window.renderAdminComplaintsList();
+    } else if (adminActiveSection === 'announcements') {
+      var dateInput = document.getElementById('admin-ann-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      window.renderAdminAnnouncementsList();
+    }
+  };
+
+  function renderAdminScreen() {
+    var sess = getStorage('adminSession', null);
+    var acc = getAdminAccount();
+    var nameEl = document.getElementById('admin-header-name');
+    if (nameEl) {
+      nameEl.textContent = (sess && sess.name) || (acc && acc.name) || 'Sanitation Officer';
+    }
+    window.openAdminSection(adminActiveSection || 'dashboard');
+  }
+
+  function renderAdminDashboardStats() {
+    var users = getStorage('wc_users', []);
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    var points = getStorage('wc_collection_points', []);
+    var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
+    var announcements = getStorage('wc_announcements', []);
+    var complaints = getAllCitizenComplaints();
+
+    var pendingCount = 0;
+    for (var i = 0; i < complaints.length; i++) {
+      if (complaints[i].status !== 'Resolved') pendingCount++;
+    }
+
+    var todayCount = 0;
+    for (var j = 0; j < schedules.length; j++) {
+      var s = schedules[j];
+      var dStr = String(s.days || '').toLowerCase();
+      if (s.status === 'Today' || dStr.indexOf('daily') !== -1) {
+        todayCount++;
+      }
+    }
+
+    var setVal = function(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = String(val);
+    };
+
+    setVal('admin-stat-users', users.length);
+    setVal('admin-stat-complaints', complaints.length);
+    setVal('admin-stat-pending', pendingCount);
+    setVal('admin-stat-today', todayCount);
+
+    setVal('admin-badge-schedules', schedules.length);
+    setVal('admin-badge-points', points.length);
+    setVal('admin-badge-helplines', helplines.length);
+    setVal('admin-badge-complaints', complaints.length);
+    setVal('admin-badge-announcements', announcements.length);
+  }
+
+  // --- a) Schedule Manager (Add / Edit / Delete per Area) ---
+  function formatTime24To12(hhmm) {
+    if (!hhmm || hhmm.indexOf(':') === -1) return hhmm || '06:30 AM';
+    var parts = hhmm.split(':');
+    var h = parseInt(parts[0], 10);
+    var m = parts[1];
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return (h12 < 10 ? '0' : '') + h12 + ':' + m + ' ' + ampm;
+  }
+
+  function parseTime12To24(str) {
+    if (!str) return '06:30';
+    var match = str.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (!match) return '06:30';
+    var h = parseInt(match[1], 10);
+    var m = match[2];
+    var ampm = match[3].toUpperCase();
+    if (ampm === 'PM' && h < 12) h += 12;
+    if (ampm === 'AM' && h === 12) h = 0;
+    return (h < 10 ? '0' : '') + h + ':' + m;
+  }
+
+  window.handleAdminSaveSchedule = function(e) {
+    e.preventDefault();
+    touchAdminSessionActivity();
+
+    var editId = document.getElementById('admin-sched-edit-id').value;
+    var area = document.getElementById('admin-sched-area').value;
+    var type = document.getElementById('admin-sched-type').value;
+    var days = document.getElementById('admin-sched-days').value.trim();
+    var start24 = document.getElementById('admin-sched-start').value || '06:30';
+    var end24 = document.getElementById('admin-sched-end').value || '08:30';
+    var vehicle = document.getElementById('admin-sched-vehicle').value.trim();
+
+    if (!days || !vehicle) {
+      nativeToast("Please fill in collection days and vehicle number");
+      return;
+    }
+
+    var timeSlot = formatTime24To12(start24) + ' - ' + formatTime24To12(end24);
+    var wt = WASTE_TYPES[type] || WASTE_TYPES.WET;
+    var isToday = days.toLowerCase().indexOf('daily') !== -1;
+
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    if (editId) {
+      for (var i = 0; i < schedules.length; i++) {
+        if (schedules[i].id === editId) {
+          schedules[i].area = area;
+          schedules[i].wasteType = type;
+          schedules[i].title = area + ' ' + wt.name + ' Collection';
+          schedules[i].days = days;
+          schedules[i].timeSlot = timeSlot;
+          schedules[i].startTime = start24;
+          schedules[i].endTime = end24;
+          schedules[i].vehicle = vehicle;
+          schedules[i].status = isToday ? 'Today' : 'Upcoming';
+          break;
+        }
+      }
+      nativeToast("Schedule updated");
+    } else {
+      schedules.unshift({
+        id: 'sc-' + Date.now(),
+        area: area,
+        wasteType: type,
+        title: area + ' ' + wt.name + ' Collection',
+        days: days,
+        timeSlot: timeSlot,
+        startTime: start24,
+        endTime: end24,
+        vehicle: vehicle,
+        supervisor: 'Ward Sanitation Officer',
+        status: isToday ? 'Today' : 'Upcoming'
+      });
+      nativeToast("Schedule added for " + area);
+    }
+
+    setStorage('wc_schedules', schedules);
+    window.cancelEditAdminSchedule();
+    window.renderAdminSchedulesList();
+    renderAdminDashboardStats();
+    updateNextCollectionForArea(currentArea);
+  };
+
+  window.editAdminSchedule = function(id) {
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    var s = null;
+    for (var i = 0; i < schedules.length; i++) {
+      if (schedules[i].id === id) { s = schedules[i]; break; }
+    }
+    if (!s) return;
+
+    document.getElementById('admin-sched-edit-id').value = s.id;
+    document.getElementById('admin-sched-area').value = s.area;
+    document.getElementById('admin-sched-type').value = s.wasteType;
+    document.getElementById('admin-sched-days').value = s.days;
+    document.getElementById('admin-sched-vehicle').value = s.vehicle || '';
+
+    var startVal = s.startTime || '06:30';
+    var endVal = s.endTime || '08:30';
+    if (!s.startTime && s.timeSlot && s.timeSlot.indexOf('-') !== -1) {
+      var parts = s.timeSlot.split('-');
+      startVal = parseTime12To24(parts[0]);
+      endVal = parseTime12To24(parts[1]);
+    }
+    document.getElementById('admin-sched-start').value = startVal;
+    document.getElementById('admin-sched-end').value = endVal;
+
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var submitBtn = document.getElementById('btn-admin-sched-submit');
+    var cancelBtn = document.getElementById('btn-admin-sched-cancel');
+    if (submitBtn) submitBtn.textContent = dict.admin_sched_update;
+    if (cancelBtn) cancelBtn.style.display = 'inline-block';
+  };
+
+  window.cancelEditAdminSchedule = function() {
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var editEl = document.getElementById('admin-sched-edit-id');
+    var daysEl = document.getElementById('admin-sched-days');
+    var startEl = document.getElementById('admin-sched-start');
+    var endEl = document.getElementById('admin-sched-end');
+    var vehEl = document.getElementById('admin-sched-vehicle');
+    var submitBtn = document.getElementById('btn-admin-sched-submit');
+    var cancelBtn = document.getElementById('btn-admin-sched-cancel');
+
+    if (editEl) editEl.value = '';
+    if (daysEl) daysEl.value = '';
+    if (startEl) startEl.value = '06:30';
+    if (endEl) endEl.value = '08:30';
+    if (vehEl) vehEl.value = '';
+    if (submitBtn) submitBtn.textContent = dict.admin_sched_save;
+    if (cancelBtn) cancelBtn.style.display = 'none';
+  };
+
+  window.deleteAdminSchedule = function(id) {
+    touchAdminSessionActivity();
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
+    schedules = schedules.filter(function(s) { return s.id !== id; });
+    setStorage('wc_schedules', schedules);
+    nativeToast("Schedule removed");
+    window.renderAdminSchedulesList();
+    renderAdminDashboardStats();
+    updateNextCollectionForArea(currentArea);
+  };
+
+  window.renderAdminSchedulesList = function() {
+    var container = document.getElementById('admin-schedules-list');
+    var areaEl = document.getElementById('admin-sched-area');
+    if (!container || !areaEl) return;
+
+    var selectedArea = areaEl.value;
+    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES).filter(function(s) {
+      return s.area && s.area.toLowerCase() === selectedArea.toLowerCase();
     });
 
-    var isValid = (email === adminCreds.email.toLowerCase() && pwdHash === adminCreds.passwordHash);
-
-    if (!isValid) {
-      var users = getStorage('wc_users', []);
-      for (var i = 0; i < users.length; i++) {
-        if (users[i].role === 'admin' && users[i].email.toLowerCase() === email && users[i].passwordHash === pwdHash) {
-          isValid = true;
-          break;
-        }
-      }
+    if (schedules.length === 0) {
+      container.innerHTML = '<div class="admin-empty-state">No schedules saved for ' + escapeHtml(selectedArea) + ' yet.</div>';
+      return;
     }
 
-    if (isValid) {
-      if (currentUser) {
-        currentUser.role = 'admin';
-        var allUsers = getStorage('wc_users', []);
-        for (var j = 0; j < allUsers.length; j++) {
-          if (allUsers[j].id === currentUser.id) {
-            allUsers[j].role = 'admin';
-            break;
-          }
+    var html = '';
+    for (var i = 0; i < schedules.length; i++) {
+      var s = schedules[i];
+      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
+      html += '<div class="info-card" style="margin:0; padding:12px; border-left:4px solid ' + wt.color + ';">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div>' +
+            '<div style="font-weight:700; font-size:13.5px; color:' + wt.color + ';">' + wt.icon + ' ' + escapeHtml(s.title) + '</div>' +
+            '<div style="font-size:12px; color:var(--text-main); margin-top:2px;">📅 ' + escapeHtml(s.days) + ' • ⏰ ' + escapeHtml(s.timeSlot) + '</div>' +
+            '<div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">🚛 ' + escapeHtml(s.vehicle || 'N/A') + '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<button type="button" class="link-btn" onclick="window.editAdminSchedule(\'' + s.id + '\')" style="font-size:12px;">Edit</button>' +
+            '<button type="button" class="link-btn" onclick="window.deleteAdminSchedule(\'' + s.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  };
+
+  // --- b) Collection Points Manager ---
+  function getPointVisuals(typeStr) {
+    var lower = String(typeStr || '').toLowerCase();
+    if (lower.indexOf('recycl') !== -1) return { color: '#F57F17', icon: '♻️' };
+    if (lower.indexOf('hazard') !== -1) return { color: '#D32F2F', icon: '⚠️' };
+    if (lower.indexOf('e-waste') !== -1 || lower.indexOf('ewaste') !== -1) return { color: '#616161', icon: '💻' };
+    if (lower.indexOf('wet') !== -1 && lower.indexOf('compost') !== -1) return { color: '#2E7D32', icon: '🍃' };
+    return { color: '#2E7D32', icon: '🗑️' };
+  }
+
+  window.useCurrentLocationForAdminPoint = function() {
+    touchAdminSessionActivity();
+    var latEl = document.getElementById('admin-pt-lat');
+    var lonEl = document.getElementById('admin-pt-lon');
+
+    function fillCoords(lat, lon) {
+      if (latEl) latEl.value = Number(lat).toFixed(5);
+      if (lonEl) lonEl.value = Number(lon).toFixed(5);
+      nativeToast("GPS coordinates filled");
+    }
+
+    if (currentCoords && !currentCoords.isManual && currentCoords.lat && currentCoords.lon) {
+      fillCoords(currentCoords.lat, currentCoords.lon);
+      return;
+    }
+
+    nativeToast("Detecting current GPS location...");
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        fillCoords(pos.coords.latitude, pos.coords.longitude);
+      }, function() {
+        var areaSelect = document.getElementById('admin-pt-area');
+        var matched = areaSelect ? findSupportedAreaByName(areaSelect.value) : null;
+        if (matched) {
+          fillCoords(matched.lat, matched.lon);
+        } else {
+          nativeToast("Unable to detect GPS coordinates");
         }
-        setStorage('wc_users', allUsers);
-      }
-      window.closeAdminLoginModal();
-      nativeToast(currentLang === 'ta' ? "நிர்வாக உள்நுழைவு வெற்றிகரம்" : "Admin access granted");
-      window.navigateTo('screen-admin');
-    } else {
-      if (err) {
-        err.textContent = currentLang === 'ta' ? "தவறான நிர்வாக மின்னஞ்சல் அல்லது கடவுச்சொல்" : "Invalid admin email or password";
-        err.classList.add('show');
-      }
+      }, { enableHighAccuracy: true, timeout: 7000 });
     }
   };
 
-  window.exitAdminRole = function() {
-    if (currentUser) {
-      currentUser.role = 'citizen';
-      var allUsers = getStorage('wc_users', []);
-      for (var i = 0; i < allUsers.length; i++) {
-        if (allUsers[i].id === currentUser.id) {
-          allUsers[i].role = 'citizen';
+  window.handleAdminSavePoint = function(e) {
+    e.preventDefault();
+    touchAdminSessionActivity();
+
+    var editId = document.getElementById('admin-pt-edit-id').value;
+    var area = document.getElementById('admin-pt-area').value;
+    var name = document.getElementById('admin-pt-name').value.trim();
+    var type = document.getElementById('admin-pt-type').value;
+    var lat = parseFloat(document.getElementById('admin-pt-lat').value);
+    var lon = parseFloat(document.getElementById('admin-pt-lon').value);
+
+    if (!name || isNaN(lat) || isNaN(lon)) {
+      nativeToast("Enter point name and valid latitude/longitude");
+      return;
+    }
+
+    var visuals = getPointVisuals(type);
+    var points = getStorage('wc_collection_points', []);
+
+    if (editId) {
+      for (var i = 0; i < points.length; i++) {
+        if (points[i].id === editId) {
+          points[i].area = area;
+          points[i].name = name;
+          points[i].type = type;
+          points[i].lat = lat;
+          points[i].lon = lon;
+          points[i].color = visuals.color;
+          points[i].icon = visuals.icon;
           break;
         }
       }
-      setStorage('wc_users', allUsers);
-    }
-    nativeToast(currentLang === 'ta' ? "நிர்வாக நிலையிலிருந்து வெளியேறினீர்கள்" : "Exited Admin mode");
-    if (currentScreen === 'screen-admin') {
-      window.navigateTo('screen-profile', false);
-    } else if (currentScreen === 'screen-more') {
-      renderMoreScreen();
+      nativeToast("Collection point updated");
     } else {
-      renderProfileScreen();
+      points.unshift({
+        id: 'pt-' + Date.now(),
+        area: area,
+        name: name,
+        type: type,
+        lat: lat,
+        lon: lon,
+        color: visuals.color,
+        icon: visuals.icon
+      });
+      nativeToast("Collection point added for " + area);
+    }
+
+    setStorage('wc_collection_points', points);
+    window.cancelEditAdminPoint();
+    window.renderAdminPointsList();
+    renderAdminDashboardStats();
+
+    if (mapInstance && activeServiceArea && activeServiceArea.key === area) {
+      renderServiceAreaPoints(activeServiceArea);
     }
   };
 
+  window.editAdminPoint = function(id) {
+    var points = getStorage('wc_collection_points', []);
+    var p = null;
+    for (var i = 0; i < points.length; i++) {
+      if (points[i].id === id) { p = points[i]; break; }
+    }
+    if (!p) return;
+
+    document.getElementById('admin-pt-edit-id').value = p.id;
+    document.getElementById('admin-pt-area').value = p.area;
+    document.getElementById('admin-pt-name').value = p.name;
+    document.getElementById('admin-pt-type').value = p.type;
+    document.getElementById('admin-pt-lat').value = p.lat;
+    document.getElementById('admin-pt-lon').value = p.lon;
+
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var submitBtn = document.getElementById('btn-admin-pt-submit');
+    var cancelBtn = document.getElementById('btn-admin-pt-cancel');
+    if (submitBtn) submitBtn.textContent = dict.admin_pt_update;
+    if (cancelBtn) cancelBtn.style.display = 'inline-block';
+  };
+
+  window.cancelEditAdminPoint = function() {
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var editEl = document.getElementById('admin-pt-edit-id');
+    var nameEl = document.getElementById('admin-pt-name');
+    var latEl = document.getElementById('admin-pt-lat');
+    var lonEl = document.getElementById('admin-pt-lon');
+    var submitBtn = document.getElementById('btn-admin-pt-submit');
+    var cancelBtn = document.getElementById('btn-admin-pt-cancel');
+
+    if (editEl) editEl.value = '';
+    if (nameEl) nameEl.value = '';
+    if (latEl) latEl.value = '';
+    if (lonEl) lonEl.value = '';
+    if (submitBtn) submitBtn.textContent = dict.admin_pt_save;
+    if (cancelBtn) cancelBtn.style.display = 'none';
+  };
+
+  window.deleteAdminPoint = function(id) {
+    touchAdminSessionActivity();
+    var points = getStorage('wc_collection_points', []);
+    points = points.filter(function(p) { return p.id !== id; });
+    setStorage('wc_collection_points', points);
+    nativeToast("Collection point deleted");
+    window.renderAdminPointsList();
+    renderAdminDashboardStats();
+  };
+
+  window.renderAdminPointsList = function() {
+    var container = document.getElementById('admin-points-list');
+    var areaEl = document.getElementById('admin-pt-area');
+    if (!container || !areaEl) return;
+
+    var selectedArea = areaEl.value;
+    var points = getPointsForServiceArea(selectedArea);
+
+    if (points.length === 0) {
+      container.innerHTML = '<div class="admin-empty-state">No collection points added for ' + escapeHtml(selectedArea) + ' yet.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < points.length; i++) {
+      var p = points[i];
+      html += '<div class="info-card" style="margin:0; padding:12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div>' +
+            '<div style="font-weight:700; font-size:13.5px;">' + (p.icon || '📍') + ' ' + escapeHtml(p.name) + '</div>' +
+            '<div style="font-size:12px; color:var(--primary); font-weight:600; margin-top:2px;">' + escapeHtml(p.type) + '</div>' +
+            '<div style="font-size:11px; color:var(--text-muted); margin-top:2px; font-family:monospace;">' + Number(p.lat).toFixed(4) + ', ' + Number(p.lon).toFixed(4) + '</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:8px;">' +
+            '<button type="button" class="link-btn" onclick="window.editAdminPoint(\'' + p.id + '\')" style="font-size:12px;">Edit</button>' +
+            '<button type="button" class="link-btn" onclick="window.deleteAdminPoint(\'' + p.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  };
+
+  // --- c) Helpline Editor ---
   window.handleAdminSaveHelpline = function(e) {
     e.preventDefault();
+    touchAdminSessionActivity();
     var editId = document.getElementById('admin-hl-edit-id').value;
     var area = document.getElementById('admin-hl-area').value;
     var title = document.getElementById('admin-hl-title').value.trim();
@@ -3485,7 +4578,7 @@
     setStorage('wc_helplines', helplines);
     window.cancelEditAdminHelpline();
     window.renderAdminHelplinesList();
-    if (currentScreen === 'screen-more') renderMoreHelplines();
+    renderAdminDashboardStats();
   };
 
   window.editAdminHelpline = function(id) {
@@ -3527,12 +4620,13 @@
   };
 
   window.deleteAdminHelpline = function(id) {
+    touchAdminSessionActivity();
     var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
     helplines = helplines.filter(function(h) { return h.id !== id; });
     setStorage('wc_helplines', helplines);
     nativeToast("Helpline removed");
     window.renderAdminHelplinesList();
-    if (currentScreen === 'screen-more') renderMoreHelplines();
+    renderAdminDashboardStats();
   };
 
   window.renderAdminHelplinesList = function() {
@@ -3546,7 +4640,7 @@
     });
 
     if (helplines.length === 0) {
-      container.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:6px 0;">No helplines configured for ' + escapeHtml(selectedArea) + '.</div>';
+      container.innerHTML = '<div class="admin-empty-state">No helplines configured for ' + escapeHtml(selectedArea) + '.</div>';
       return;
     }
 
@@ -3567,68 +4661,227 @@
     container.innerHTML = html;
   };
 
-  window.handleAdminAddSchedule = function(e) {
-    e.preventDefault();
-    var area = document.getElementById('admin-sched-area').value.trim();
-    var type = document.getElementById('admin-sched-type').value;
-    var days = document.getElementById('admin-sched-days').value.trim();
-    var time = document.getElementById('admin-sched-time').value.trim();
+  // --- d) Citizen Complaints Manager ---
+  function getAllCitizenComplaints() {
+    var users = getStorage('wc_users', []);
+    var usersById = {};
+    for (var u = 0; u < users.length; u++) {
+      usersById[users[u].id] = users[u];
+    }
 
-    var newSched = {
-      id: 'sc-' + Date.now(),
-      area: area,
-      wasteType: type,
-      title: WASTE_TYPES[type].name + " Collection",
-      days: days,
-      timeSlot: time,
-      vehicle: "SANITATION-" + Math.floor(100 + Math.random()*900),
-      supervisor: "Ward Sanitation Officer",
-      status: "Upcoming"
-    };
+    var all = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (key && key.indexOf('wc_complaints_') === 0) {
+          var uid = key.substring('wc_complaints_'.length);
+          var list = getStorage(key, []);
+          var userObj = usersById[uid];
+          if (Array.isArray(list)) {
+            for (var j = 0; j < list.length; j++) {
+              var c = list[j];
+              all.push({
+                id: c.id,
+                issueType: c.issueType,
+                description: c.description,
+                photo: c.photo || null,
+                location: c.location || 'GPS Location',
+                status: c.status || 'Submitted',
+                date: c.date || '',
+                createdAt: c.createdAt || 0,
+                userName: c.userName || (userObj ? userObj.name : 'Citizen'),
+                userEmail: c.userEmail || (userObj ? userObj.email : uid),
+                _storageKey: key,
+                _userId: uid
+              });
+            }
+          }
+        }
+      }
+    } catch (e) {}
 
-    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
-    schedules.unshift(newSched);
-    setStorage('wc_schedules', schedules);
+    all.sort(function(a, b) {
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    return all;
+  }
 
-    nativeToast("Schedule added for " + area);
-    renderAdminScreen();
-    updateNextCollectionForArea(currentArea);
+  window.setAdminComplaintFilter = function(status, btn) {
+    touchAdminSessionActivity();
+    adminComplaintFilter = status;
+    var chips = document.querySelectorAll('#admin-complaints-filter-bar .chip');
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+    if (btn) btn.classList.add('active');
+    window.renderAdminComplaintsList();
   };
 
-  function renderAdminScreen() {
-    var activeKey = resolveActiveHelplineAreaKey();
-    var hlAreaEl = document.getElementById('admin-hl-area');
-    if (hlAreaEl && activeKey) {
-      hlAreaEl.value = activeKey;
+  window.updateAdminComplaintStatus = function(storageKey, complaintId, newStatus) {
+    touchAdminSessionActivity();
+    var list = getStorage(storageKey, []);
+    var updated = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === complaintId) {
+        list[i].status = newStatus;
+        updated = true;
+        break;
+      }
     }
-    window.renderAdminHelplinesList();
+    if (updated) {
+      setStorage(storageKey, list);
+      nativeToast("Status updated to " + newStatus);
+      window.renderAdminComplaintsList();
+      renderAdminDashboardStats();
+      if (currentUser && storageKey === 'wc_complaints_' + currentUser.id) {
+        renderReportScreen();
+      }
+    }
+  };
 
-    var container = document.getElementById('admin-schedules-list');
+  window.renderAdminComplaintsList = function() {
+    var container = document.getElementById('admin-complaints-list');
     if (!container) return;
-    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
 
+    var all = getAllCitizenComplaints();
+    if (adminComplaintFilter !== 'ALL') {
+      all = all.filter(function(c) { return c.status === adminComplaintFilter; });
+    }
+
+    if (all.length === 0) {
+      container.innerHTML = '<div class="admin-empty-state">No complaints yet</div>';
+      return;
+    }
+
+    var statuses = ['Submitted', 'In Progress', 'Resolved'];
     var html = '';
-    for (var i = 0; i < schedules.length; i++) {
-      var s = schedules[i];
-      var wt = WASTE_TYPES[s.wasteType] || WASTE_TYPES.WET;
-      html += '<div class="info-card" style="margin:0; padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">' +
-        '<div>' +
-          '<div style="font-weight:700; font-size:13.5px; color:' + wt.color + ';">' + wt.icon + ' ' + s.title + '</div>' +
-          '<div style="font-size:12px; color:var(--text-muted);">' + s.area + ' • ' + s.days + ' • ' + s.timeSlot + '</div>' +
+    for (var i = 0; i < all.length; i++) {
+      var c = all[i];
+      var statusColor = c.status === 'Resolved' ? '#2E7D32' : (c.status === 'In Progress' ? '#1976D2' : '#E65100');
+      var statusBg = c.status === 'Resolved' ? '#E8F5E9' : (c.status === 'In Progress' ? '#E3F2FD' : '#FFF3E0');
+
+      var buttonsHtml = '';
+      for (var s = 0; s < statuses.length; s++) {
+        var st = statuses[s];
+        var isCur = c.status === st;
+        buttonsHtml += '<button type="button" class="admin-status-btn' + (isCur ? ' active' : '') + '" ' +
+          'onclick="window.updateAdminComplaintStatus(\'' + escapeHtml(c._storageKey) + '\', \'' + escapeHtml(c.id) + '\', \'' + st + '\')">' +
+          st + '</button>';
+      }
+
+      html += '<div class="info-card" style="margin:0; padding:12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">' +
+          '<span style="font-weight:700; font-size:13.5px;">#' + escapeHtml(c.id) + ' • ' + escapeHtml(c.issueType) + '</span>' +
+          '<span style="background:' + statusBg + '; color:' + statusColor + '; padding:3px 8px; border-radius:12px; font-weight:700; font-size:11px;">' + escapeHtml(c.status) + '</span>' +
         '</div>' +
-        '<button class="link-btn" onclick="window.deleteAdminSchedule(\'' + s.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+        '<div style="font-size:12.5px; color:var(--text-main); margin-bottom:6px;">' + escapeHtml(c.description) + '</div>' +
+        (c.photo ? '<img class="admin-photo-thumb" src="' + c.photo + '" alt="Complaint photo">' : '') +
+        '<div style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">👤 ' + escapeHtml(c.userName) + ' (' + escapeHtml(c.userEmail) + ')</div>' +
+        '<div style="font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; gap:8px; margin-top:2px;">' +
+          '<span>📍 ' + escapeHtml(c.location) + '</span>' +
+          '<span>' + escapeHtml(c.date) + '</span>' +
+        '</div>' +
+        '<div class="admin-status-row">' + buttonsHtml + '</div>' +
       '</div>';
     }
     container.innerHTML = html;
-  }
+  };
 
-  window.deleteAdminSchedule = function(id) {
-    var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
-    schedules = schedules.filter(function(s) { return s.id !== id; });
-    setStorage('wc_schedules', schedules);
-    nativeToast("Schedule removed");
-    renderAdminScreen();
-    updateNextCollectionForArea(currentArea);
+  // --- e) Announcements Manager ---
+  window.handleAdminPublishAnnouncement = function(e) {
+    e.preventDefault();
+    touchAdminSessionActivity();
+
+    var titleEl = document.getElementById('admin-ann-title');
+    var msgEl = document.getElementById('admin-ann-message');
+    var dateEl = document.getElementById('admin-ann-date');
+    var areaEl = document.getElementById('admin-ann-area');
+
+    var title = titleEl ? titleEl.value.trim() : '';
+    var message = msgEl ? msgEl.value.trim() : '';
+    var date = dateEl ? dateEl.value : new Date().toISOString().split('T')[0];
+    var area = areaEl ? areaEl.value : 'All Areas';
+
+    if (!title || !message) {
+      nativeToast("Please enter title and message");
+      return;
+    }
+
+    var ann = {
+      id: 'ann-' + Date.now(),
+      title: title,
+      message: message,
+      date: date,
+      area: area,
+      createdAt: Date.now()
+    };
+
+    var list = getStorage('wc_announcements', []);
+    list.unshift(ann);
+    setStorage('wc_announcements', list);
+
+    // Push immediately to matching citizen notification inboxes
+    var users = getStorage('wc_users', []);
+    var targetAreaLower = area.toLowerCase();
+    for (var i = 0; i < users.length; i++) {
+      var u = users[i];
+      var uArea = String(u.area || '').toLowerCase();
+      var matches = (targetAreaLower === 'all areas') ||
+                    (uArea && (uArea.indexOf(targetAreaLower) !== -1 || targetAreaLower.indexOf(uArea) !== -1));
+      if (matches) {
+        var uNotifs = getStorage('wc_notifs_' + u.id, []);
+        uNotifs.unshift({
+          id: 'notif-ann-' + ann.id,
+          annId: ann.id,
+          title: '📢 ' + ann.title,
+          body: ann.message + (ann.date ? ' (' + ann.date + ')' : ''),
+          time: ann.date || 'Today',
+          unread: true
+        });
+        setStorage('wc_notifs_' + u.id, uNotifs);
+      }
+    }
+
+    if (titleEl) titleEl.value = '';
+    if (msgEl) msgEl.value = '';
+    nativeToast("Announcement published!");
+    window.renderAdminAnnouncementsList();
+    renderAdminDashboardStats();
+  };
+
+  window.deleteAdminAnnouncement = function(id) {
+    touchAdminSessionActivity();
+    var list = getStorage('wc_announcements', []);
+    list = list.filter(function(a) { return a.id !== id; });
+    setStorage('wc_announcements', list);
+    nativeToast("Announcement deleted");
+    window.renderAdminAnnouncementsList();
+    renderAdminDashboardStats();
+  };
+
+  window.renderAdminAnnouncementsList = function() {
+    var container = document.getElementById('admin-announcements-list');
+    if (!container) return;
+
+    var list = getStorage('wc_announcements', []);
+    if (list.length === 0) {
+      container.innerHTML = '<div class="admin-empty-state">No announcements published yet.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      html += '<div class="info-card" style="margin:0; padding:12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+          '<div style="flex:1;">' +
+            '<div style="font-weight:700; font-size:13.5px;">📢 ' + escapeHtml(a.title) + '</div>' +
+            '<div style="font-size:12.5px; color:var(--text-main); margin-top:3px;">' + escapeHtml(a.message) + '</div>' +
+            '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">📍 ' + escapeHtml(a.area) + ' • 📅 ' + escapeHtml(a.date) + '</div>' +
+          '</div>' +
+          '<button type="button" class="link-btn" onclick="window.deleteAdminAnnouncement(\'' + a.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
   };
 
   // --- Helplines Call ---
@@ -3831,18 +5084,36 @@
     }
   }
 
-  // Seed default hashed admin credentials & area helplines
-  function ensureAdminAndHelplines() {
-    var creds = getStorage('wc_admin_credentials', null);
-    if (!creds || !creds.email || !creds.passwordHash) {
-      setStorage('wc_admin_credentials', {
-        email: 'admin@ecowaste.local',
-        passwordHash: hashPassword('Admin@123')
-      });
-    }
+  // Seed default area helplines & collection points (NO hard-coded admin credentials)
+  function ensureHelplinesAndPoints() {
+    localStorage.removeItem('wc_admin_credentials');
+
     var existingHelplines = getStorage('wc_helplines', null);
     if (!existingHelplines || !Array.isArray(existingHelplines)) {
       setStorage('wc_helplines', DEFAULT_HELPLINES);
+    }
+
+    var existingPoints = getStorage('wc_collection_points', null);
+    if (!existingPoints || !Array.isArray(existingPoints)) {
+      var seeded = [];
+      for (var i = 0; i < SERVICE_AREAS.length; i++) {
+        var area = SERVICE_AREAS[i];
+        var pts = area.points || [];
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j];
+          seeded.push({
+            id: 'pt-' + area.key.toLowerCase() + '-' + j,
+            area: area.key,
+            name: p.name,
+            type: p.type,
+            lat: p.lat,
+            lon: p.lon,
+            color: p.color,
+            icon: p.icon
+          });
+        }
+      }
+      setStorage('wc_collection_points', seeded);
     }
   }
 
@@ -3882,12 +5153,20 @@
       }
 
       ensureServiceAreaSchedules();
-      ensureAdminAndHelplines();
+      ensureHelplinesAndPoints();
+      startAdminInactivityWatcher();
+
+      var rawAdminSess = getStorage('adminSession', null);
+      var adminValid = isAdminSessionValid();
+      var adminExpired = !!rawAdminSess && !adminValid;
+      if (adminExpired) {
+        localStorage.removeItem('adminSession');
+      }
 
       var session = getStorage('wc_session', null);
       var onboarded = getStorage('wc_onboarded', false);
 
-      if (session && session.userId) {
+      if (!adminValid && session && session.userId) {
         var users = getStorage('wc_users', []);
         for (var i = 0; i < users.length; i++) {
           if (users[i].id === session.userId) {
@@ -3898,18 +5177,22 @@
         }
       }
 
-      // Requirement 5: Remember the last selected manual area in localStorage
+      // Remember the last selected manual area in localStorage
       var savedMode = getStorage('wc_location_mode', 'gps');
       var savedManual = getStorage('wc_manual_location', null);
       if (savedMode === 'manual' && savedManual && savedManual.name) {
         applyManualLocation(savedManual.name, true);
       } else {
-        // Initial GPS acquisition
         window.refreshUserLocation(false);
       }
 
       setTimeout(function() {
-        if (currentUser) {
+        if (adminValid) {
+          window.navigateTo('screen-admin', false);
+        } else if (adminExpired) {
+          nativeToast(currentLang === 'ta' ? "செயலற்ற நிலை காரணமாக நிர்வாக அமர்வு முடிந்தது" : "Admin session expired due to 30 minutes of inactivity");
+          window.navigateTo(getAdminAccount() ? 'screen-admin-login' : 'screen-admin-setup', false);
+        } else if (currentUser) {
           window.navigateTo('screen-home', false);
         } else if (!onboarded) {
           window.navigateTo('screen-onboarding', false);
