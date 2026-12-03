@@ -3035,6 +3035,36 @@
     }
   }
 
+  // Register PWA Service Worker strictly on web HTTPS (never inside Android WebView or file://)
+  function registerWebServiceWorker() {
+    try {
+      var isWebHttps = window.location &&
+        window.location.protocol === 'https:' &&
+        window.location.hostname !== 'appassets.androidplatform.net';
+      var isAndroidWebView = (typeof window.Android !== 'undefined') || (typeof window.AndroidBridge !== 'undefined');
+
+      if (isWebHttps && !isAndroidWebView && 'serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          try {
+            navigator.serviceWorker.register('./sw.js', { scope: './' })
+              .then(function(reg) {
+                console.log("EcoWasteJS PWA ServiceWorker registered:", reg.scope);
+              })
+              .catch(function(err) {
+                console.warn("EcoWasteJS PWA ServiceWorker registration skipped:", err);
+              });
+          } catch (innerErr) {
+            console.warn("EcoWasteJS PWA ServiceWorker error:", innerErr);
+          }
+        });
+      }
+    } catch (e) {
+      // Never break app startup if serviceWorker check fails
+    }
+  }
+
+  registerWebServiceWorker();
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initApp);
   } else {
