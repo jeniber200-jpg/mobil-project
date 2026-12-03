@@ -933,15 +933,28 @@
 
         <!-- Account Actions -->
         <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="account_management">Account Management</h4>
-        <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
           <button class="btn-secondary" onclick="window.openEditProfileModal()">
             ✏️ <span data-i18n="edit_profile">Edit Profile Details</span>
           </button>
           <button class="btn-secondary" onclick="window.openChangePasswordModal()">
             🔑 <span data-i18n="change_password">Change Password</span>
           </button>
+          <button class="btn-secondary" id="profile-admin-login-btn" onclick="window.openAdminLoginModal()">
+            🔒 <span data-i18n="profile_admin_login">Officer / Admin Login</span>
+          </button>
+          <div id="profile-admin-active-box" style="display:none; background:var(--primary-container); border:1px solid var(--primary); border-radius:12px; padding:10px 12px; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="admin-role-badge" data-i18n="admin_mode_active">✓ Admin Mode Active</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-primary btn-sm" onclick="window.navigateTo('screen-admin')" data-i18n="open_admin_portal">Admin Portal</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="window.exitAdminRole()" data-i18n="exit_admin">Exit</button>
+            </div>
+          </div>
           <button class="btn-secondary" onclick="window.navigateTo('screen-logout-confirm')" style="color:#D32F2F; border-color:#D32F2F;">
             🚪 <span data-i18n="btn_logout">Logout</span>
+          </button>
+          <button class="btn-danger-outline" id="btn-delete-account" onclick="window.openDeleteAccountModal()">
+            🗑️ <span data-i18n="delete_my_account">Delete my account</span>
           </button>
         </div>
       </div>
@@ -958,43 +971,21 @@
         </div>
       </div>
 
-      <div style="padding:16px;">
-        <!-- Emergency Helplines with Tap to Call -->
-        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="sanitation_helplines">Emergency & Sanitation Helplines</h4>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
-          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-weight:700; font-size:14px;">Municipal Grievance Helpline</div>
-              <div style="font-size:12px; color:var(--text-muted);">Toll Free: 1913 (24/7)</div>
-            </div>
-            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('1913')">📞 Call</button>
-          </div>
-
-          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-weight:700; font-size:14px;">Zonal Sanitation Inspector</div>
-              <div style="font-size:12px; color:var(--text-muted);">+91 94440 12345</div>
-            </div>
-            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('+919444012345')">📞 Call</button>
-          </div>
-
-          <div class="info-card" style="margin:0; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-weight:700; font-size:14px;">Central Control Room</div>
-              <div style="font-size:12px; color:var(--text-muted);">044-25384520</div>
-            </div>
-            <button class="btn-primary btn-sm" onclick="window.callEmergencyNumber('04425384520')">📞 Call</button>
-          </div>
+      <div class="more-scroll-content">
+        <!-- Area-Based Helplines -->
+        <h4 class="more-section-title" id="more-helplines-title" data-i18n="sanitation_helplines">Area Helplines</h4>
+        <div id="more-helplines-list" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+          <!-- Rendered dynamically by renderMoreHelplines() -->
         </div>
 
-        <!-- Administrative & Legal -->
-        <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="information_legal">Information & Legal</h4>
-        <div class="info-card" style="margin:0; display:flex; flex-direction:column; gap:12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="window.openAdminLoginModal()">
-            <span style="font-size:14px; font-weight:600;">🔒 Sanitation Officer Admin Portal</span>
+        <!-- Information & Legal -->
+        <h4 class="more-section-title" data-i18n="information_legal">Information & Legal</h4>
+        <div class="info-card" style="margin:0 0 18px; display:flex; flex-direction:column; gap:12px;">
+          <div id="more-admin-portal-row" style="display:none; justify-content:space-between; align-items:center; cursor:pointer; padding-bottom:10px; border-bottom:1px solid var(--border-light);" onclick="window.navigateTo('screen-admin')">
+            <span style="font-size:14px; font-weight:600;" data-i18n="more_admin_portal">🔒 Sanitation Officer Admin Portal</span>
             <span>➔</span>
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; border-top:1px solid var(--border-light); padding-top:10px;" onclick="window.openLegalModal('privacy')">
+          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="window.openLegalModal('privacy')">
             <span style="font-size:14px; font-weight:600;" data-i18n="privacy_policy">Privacy Policy</span>
             <span>➔</span>
           </div>
@@ -1003,9 +994,121 @@
             <span>➔</span>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; border-top:1px solid var(--border-light); padding-top:10px;" onclick="window.openLegalModal('about')">
-            <span style="font-size:14px; font-weight:600;" data-i18n="about_app">About Waste Collection App</span>
+            <span style="font-size:14px; font-weight:600;" data-i18n="about_app">About Waste Collection Schedule App</span>
             <span>➔</span>
           </div>
+        </div>
+
+        <!-- a) Settings Card -->
+        <h4 class="more-section-title" data-i18n="more_settings_section">Settings</h4>
+        <div class="info-card" style="margin:0 0 18px; display:flex; flex-direction:column; gap:14px;">
+          <!-- Language Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="language_label">App Language</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="language_sub">English / தமிழ்</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="chip" id="more-lang-en-btn" onclick="window.setLanguage('en')">English</button>
+              <button type="button" class="chip" id="more-lang-ta-btn" onclick="window.setLanguage('ta')">தமிழ்</button>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:12px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="dark_mode">Dark Mode</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="dark_mode_sub">High contrast night theme</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="more-dark-mode" onchange="window.toggleDarkMode(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Notifications On/Off Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:12px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="pref_notifications">Notifications</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="pref_notifications_sub">Pickup & truck arrival alerts</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="more-pref-notifs" onchange="window.toggleAppNotifications(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Reminder Sound Toggle -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:12px;">
+            <div>
+              <div style="font-weight:600; font-size:14px;" data-i18n="pref_reminder_sound">Reminder Sound</div>
+              <div style="font-size:12px; color:var(--text-muted);" data-i18n="pref_reminder_sound_sub">Play sound/chime for reminders</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="more-pref-sound" onchange="window.toggleReminderSound(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- b) Help & Support (FAQ Accordion) -->
+        <h4 class="more-section-title" data-i18n="more_help_support">Help & Support</h4>
+        <div class="info-card" style="margin:0 0 18px;">
+          <div id="more-faq-container" class="faq-list">
+            <!-- Rendered dynamically in English / Tamil -->
+          </div>
+        </div>
+
+        <!-- c) Feedback Card -->
+        <h4 class="more-section-title" data-i18n="more_feedback_title">Feedback</h4>
+        <div class="info-card" style="margin:0 0 18px;">
+          <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;" data-i18n="feedback_rate_prompt">Rate your experience</div>
+          <div class="star-rating-row" id="feedback-stars" role="radiogroup" aria-label="Rating">
+            <button type="button" class="star-btn" data-star="1" onclick="window.setFeedbackRating(1)" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-star="2" onclick="window.setFeedbackRating(2)" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-star="3" onclick="window.setFeedbackRating(3)" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-star="4" onclick="window.setFeedbackRating(4)" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-star="5" onclick="window.setFeedbackRating(5)" aria-label="5 stars">★</button>
+          </div>
+          <form onsubmit="window.handleFeedbackSubmit(event)">
+            <div class="form-group" style="margin-bottom:10px;">
+              <textarea id="feedback-comment" class="form-control" rows="3" placeholder="Share suggestions or issues..." data-i18n-placeholder="feedback_placeholder"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-sm" style="width:100%;" data-i18n="feedback_submit">Submit Feedback</button>
+          </form>
+          <div id="feedback-thankyou" class="feedback-thanks-banner" data-i18n="feedback_thanks">
+            Thank you for your feedback! It has been saved.
+          </div>
+        </div>
+
+        <!-- d) Share App Card -->
+        <h4 class="more-section-title" data-i18n="more_share_app">Share App</h4>
+        <div class="info-card" style="margin:0 0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="flex:1;">
+            <div style="font-weight:700; font-size:14px;" data-i18n="share_app_headline">Invite neighbours & friends</div>
+            <div style="font-size:12px; color:var(--text-muted);" data-i18n="share_app_desc">Help your ward keep streets clean and stay on schedule.</div>
+          </div>
+          <button type="button" class="btn-primary btn-sm" onclick="window.shareApp()" style="white-space:nowrap;">
+            📤 <span data-i18n="share_app_btn">Share App</span>
+          </button>
+        </div>
+
+        <!-- e) Did You Know? Tip Card -->
+        <div class="tip-card">
+          <div class="tip-card-header">
+            <span>💡 <span data-i18n="did_you_know_title">Did you know?</span></span>
+            <button type="button" class="link-btn" onclick="window.refreshRandomTip()" style="font-size:12px;" data-i18n="next_tip">Next tip ↻</button>
+          </div>
+          <p class="tip-card-body" id="more-tip-text"></p>
+        </div>
+
+        <!-- f) Bottom Footer & Logout -->
+        <div class="more-footer">
+          <div class="more-footer-version" data-i18n="footer_app_version">Waste Collection Schedule App • v1.0.0</div>
+          <div class="more-footer-tagline" data-i18n="footer_tagline">Made for a cleaner city</div>
+          <button type="button" class="btn-danger-outline" onclick="window.navigateTo('screen-logout-confirm')">
+            🚪 <span data-i18n="btn_logout">Logout</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1040,10 +1143,52 @@
       <div class="top-app-bar">
         <div class="bar-title-wrap">
           <button class="icon-btn" onclick="window.navigateTo('screen-more')" aria-label="Back">←</button>
-          <h2>Admin Schedule Manager</h2>
+          <h2 data-i18n="admin_portal_title">Admin Manager</h2>
         </div>
+        <button class="btn-secondary btn-sm" onclick="window.exitAdminRole()" data-i18n="exit_admin">Exit</button>
       </div>
-      <div style="padding:16px;">
+      <div style="padding:16px 16px 100px;">
+        <!-- Helpline Editor Card -->
+        <div class="info-card" style="margin:0 0 18px;">
+          <h4 style="margin:0 0 10px; font-size:15px; font-weight:700;" data-i18n="admin_helpline_editor_title">Manage Area Helplines</h4>
+          <form id="form-admin-helpline" onsubmit="window.handleAdminSaveHelpline(event)">
+            <input type="hidden" id="admin-hl-edit-id" value="">
+            <div class="form-group">
+              <label data-i18n="admin_hl_area">Area / Ward Key</label>
+              <select id="admin-hl-area" class="form-control" onchange="window.renderAdminHelplinesList()">
+                <option value="Gandhigram">Gandhigram</option>
+                <option value="Dindigul">Dindigul</option>
+                <option value="Erode">Erode</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Coimbatore">Coimbatore</option>
+                <option value="Madurai">Madurai</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="admin_hl_title_label">Helpline Title / Designation</label>
+              <input type="text" id="admin-hl-title" class="form-control" placeholder="e.g. Municipal Grievance Helpline" required>
+            </div>
+            <div class="form-group">
+              <label data-i18n="admin_hl_phone_label">Phone Number</label>
+              <input type="tel" id="admin-hl-phone" class="form-control" placeholder="e.g. +91 90000 00001" required>
+            </div>
+            <div class="form-options-row" style="margin-bottom:12px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="admin-hl-sample">
+                <span data-i18n="admin_hl_mark_sample">Label as Sample number</span>
+              </label>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn-primary btn-sm" id="btn-admin-hl-submit" style="flex:1;" data-i18n="admin_hl_save">Add Helpline</button>
+              <button type="button" class="btn-secondary btn-sm" id="btn-admin-hl-cancel" style="display:none;" onclick="window.cancelEditAdminHelpline()" data-i18n="cancel">Cancel</button>
+            </div>
+          </form>
+
+          <h5 style="margin:16px 0 8px; font-size:13.5px; font-weight:700;" data-i18n="admin_hl_existing">Saved Helplines for Selected Area</h5>
+          <div id="admin-helplines-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+
+        <!-- Schedule Manager Card -->
         <div class="info-card" style="margin:0 0 16px;">
           <h4 style="margin:0 0 6px; font-size:15px; font-weight:700;">Add / Edit Ward Schedule</h4>
           <form id="form-admin-schedule" onsubmit="window.handleAdminAddSchedule(event)">
@@ -1186,22 +1331,29 @@
       </div>
     </div>
 
-    <!-- Admin Login Modal -->
+    <!-- Admin Login Modal (Hashed Email & Password) -->
     <div class="modal-overlay" id="modal-admin-login">
       <div class="modal-card">
-        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;">Officer Admin Login</h3>
-        <p style="margin:0 0 16px; font-size:13px; color:var(--text-muted);">
-          Enter the sanitation administrator PIN to manage schedules.
+        <h3 style="margin:0 0 6px; font-size:18px; font-weight:700;" data-i18n="admin_login_title">Officer / Admin Login</h3>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);" data-i18n="admin_login_desc">
+          Sign in with sanitation officer credentials to manage area helplines and schedules.
         </p>
-        <form onsubmit="window.handleAdminLoginSubmit(event)">
+        <form onsubmit="window.handleAdminLoginSubmit(event)" novalidate>
           <div class="form-group">
-            <label>Admin PIN (Default: admin123)</label>
-            <input type="password" id="admin-pin-input" class="form-control" placeholder="Enter PIN" required>
-            <div class="inline-error" id="err-admin-pin">Invalid admin PIN</div>
+            <label for="admin-email-input" data-i18n="admin_email_label">Admin Email</label>
+            <input type="email" id="admin-email-input" class="form-control" placeholder="admin@ecowaste.local" required>
           </div>
-          <div style="display:flex; gap:10px; margin-top:20px;">
-            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeAdminLoginModal()">Cancel</button>
-            <button type="submit" class="btn-primary" style="flex:1;">Access</button>
+          <div class="form-group">
+            <label for="admin-password-input" data-i18n="admin_password_label">Admin Password</label>
+            <input type="password" id="admin-password-input" class="form-control" placeholder="Enter admin password" required>
+            <div class="inline-error" id="err-admin-login">Invalid admin email or password</div>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;" data-i18n="admin_default_hint">
+            Demo officer: admin@ecowaste.local / Admin@123
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="window.closeAdminLoginModal()" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn-primary" style="flex:1;" data-i18n="btn_login">Login</button>
           </div>
         </form>
       </div>
@@ -1209,12 +1361,58 @@
 
     <!-- Legal Modal (Privacy / Terms / About) -->
     <div class="modal-overlay" id="modal-legal">
-      <div class="modal-card" style="max-height:80vh; display:flex; flex-direction:column;">
+      <div class="modal-card" style="max-height:82vh; display:flex; flex-direction:column;">
         <h3 style="margin:0 0 10px; font-size:18px; font-weight:700;" id="legal-modal-title">Legal Information</h3>
-        <div id="legal-modal-body" style="overflow-y:auto; flex:1; font-size:13px; color:var(--text-main); line-height:1.5;"></div>
+        <div id="legal-modal-body" style="overflow-y:auto; flex:1; font-size:13px; color:var(--text-main); line-height:1.55; padding-right:4px;"></div>
         <div style="margin-top:16px;">
-          <button type="button" class="btn-primary" style="width:100%;" onclick="window.closeLegalModal()">Close</button>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="window.closeLegalModal()" data-i18n="close">Close</button>
         </div>
+      </div>
+    </div>
+
+    <!-- Delete Account Confirmation Modal -->
+    <div class="modal-overlay" id="modal-delete-account">
+      <div class="modal-card" style="text-align:center;">
+        <div style="font-size:40px; margin-bottom:10px;">⚠️</div>
+        <h3 style="margin:0 0 8px; font-size:18px; font-weight:800;" data-i18n="delete_account_title">Delete Account & Data?</h3>
+        <p style="margin:0 0 20px; font-size:13px; color:var(--text-muted); line-height:1.5;" data-i18n="delete_account_desc">
+          This will permanently delete your profile, reminders, complaints, notifications, and eco points stored on this device. This action cannot be undone.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn-primary" style="background:#D32F2F;" onclick="window.executeDeleteAccount()" data-i18n="confirm_delete_account">
+            Yes, Delete My Account
+          </button>
+          <button type="button" class="btn-secondary" onclick="window.closeDeleteAccountModal()" data-i18n="cancel">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Helpline Options Bottom Sheet -->
+    <div class="bottom-sheet-overlay" id="modal-helpline-sheet" onclick="if(event.target===this) window.closeHelplineSheet()">
+      <div class="bottom-sheet-card">
+        <div class="bottom-sheet-handle"></div>
+        <div style="margin-bottom:14px;">
+          <div id="sheet-helpline-title" style="font-size:16px; font-weight:800;">Helpline</div>
+          <div id="sheet-helpline-phone" style="font-size:14px; font-weight:600; color:var(--primary); margin-top:2px;"></div>
+          <div id="sheet-helpline-note" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;"></div>
+        </div>
+        <button type="button" class="bottom-sheet-action" onclick="window.helplineSheetCall()">
+          <span>📞</span><span data-i18n="hl_action_call">Call</span>
+        </button>
+        <button type="button" class="bottom-sheet-action" onclick="window.helplineSheetAddContact()">
+          <span>👤</span><span data-i18n="hl_action_add_contact">Add to contact</span>
+        </button>
+        <button type="button" class="bottom-sheet-action" onclick="window.helplineSheetCopy()">
+          <span>📋</span><span data-i18n="hl_action_copy">Copy</span>
+        </button>
+        <button type="button" class="bottom-sheet-action" onclick="window.helplineSheetShare()">
+          <span>📤</span><span data-i18n="hl_action_share">Share</span>
+        </button>
+        <button type="button" class="btn-secondary" style="width:100%; margin-top:4px;" onclick="window.closeHelplineSheet()" data-i18n="cancel">
+          Cancel
+        </button>
       </div>
     </div>
 

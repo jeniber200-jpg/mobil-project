@@ -141,11 +141,12 @@
       information_legal: "Information & Legal",
       privacy_policy: "Privacy Policy",
       terms_service: "Terms of Service",
-      about_app: "About Waste Collection App",
+      about_app: "About Waste Collection Schedule App",
       logout_confirm_title: "Logout of Account?",
       logout_confirm_desc: "Are you sure you want to logout? You will need to enter your password to sign in again.",
       yes_logout: "Yes, Logout",
       cancel: "Cancel",
+      close: "Close",
       forgot_pwd_title: "Reset Password",
       forgot_pwd_desc: "Enter your registered email or phone to reset your password offline.",
       new_password: "New Password",
@@ -154,7 +155,57 @@
       current_password: "Current Password",
       update_password: "Update Password",
       chip_all: "All",
-      admin_portal_link: "🔒 Sanitation Officer / Admin Login"
+      admin_portal_link: "🔒 Sanitation Officer / Admin Login",
+      profile_admin_login: "Officer / Admin Login",
+      admin_mode_active: "✓ Admin Mode Active",
+      open_admin_portal: "Admin Portal",
+      exit_admin: "Exit",
+      delete_my_account: "Delete my account",
+      delete_account_title: "Delete Account & Data?",
+      delete_account_desc: "This will permanently delete your profile, reminders, complaints, notifications, and eco points stored on this device. This action cannot be undone.",
+      confirm_delete_account: "Yes, Delete My Account",
+      more_admin_portal: "🔒 Sanitation Officer Admin Portal",
+      more_settings_section: "Settings",
+      pref_notifications: "Notifications",
+      pref_notifications_sub: "Pickup & truck arrival alerts",
+      pref_reminder_sound: "Reminder Sound",
+      pref_reminder_sound_sub: "Play sound/chime for reminders",
+      more_help_support: "Help & Support",
+      more_feedback_title: "Feedback",
+      feedback_rate_prompt: "Rate your experience",
+      feedback_placeholder: "Share suggestions or issues...",
+      feedback_submit: "Submit Feedback",
+      feedback_thanks: "Thank you for your feedback! It has been saved.",
+      more_share_app: "Share App",
+      share_app_headline: "Invite neighbours & friends",
+      share_app_desc: "Help your ward keep streets clean and stay on schedule.",
+      share_app_btn: "Share App",
+      did_you_know_title: "Did you know?",
+      next_tip: "Next tip ↻",
+      footer_app_version: "Waste Collection Schedule App • v1.0.0",
+      footer_tagline: "Made for a cleaner city",
+      sample_number_tag: "Sample number",
+      no_helpline_area: "No helpline added for this area yet",
+      national_emergency_title: "National Emergency Helplines",
+      hl_call_btn: "📞 Call",
+      hl_action_call: "Call",
+      hl_action_add_contact: "Add to contact",
+      hl_action_copy: "Copy",
+      hl_action_share: "Share",
+      admin_login_title: "Officer / Admin Login",
+      admin_login_desc: "Sign in with sanitation officer credentials to manage area helplines and schedules.",
+      admin_email_label: "Admin Email",
+      admin_password_label: "Admin Password",
+      admin_default_hint: "Demo officer: admin@ecowaste.local / Admin@123",
+      admin_portal_title: "Admin Manager",
+      admin_helpline_editor_title: "Manage Area Helplines",
+      admin_hl_area: "Area / Ward Key",
+      admin_hl_title_label: "Helpline Title / Designation",
+      admin_hl_phone_label: "Phone Number",
+      admin_hl_mark_sample: "Label as Sample number",
+      admin_hl_save: "Add Helpline",
+      admin_hl_update: "Update Helpline",
+      admin_hl_existing: "Saved Helplines for Selected Area"
     },
     ta: {
       app_title: "குப்பை சேகரிப்பு அட்டவணை",
@@ -249,15 +300,16 @@
       change_password: "கடவுச்சொல்லை மாற்று",
       btn_logout: "வெளியேறு",
       more_settings_title: "கூடுதல் & உதவி எண்கள்",
-      sanitation_helplines: "அவசர & சுகாதார உதவி எண்கள்",
+      sanitation_helplines: "பகுதி உதவி எண்கள்",
       information_legal: "விதிமுறைகள் & தகவல்",
       privacy_policy: "தனியுரிமைக் கொள்கை",
       terms_service: "சேவை விதிமுறைகள்",
-      about_app: "செயலி பற்றி",
+      about_app: "குப்பை சேகரிப்பு அட்டவணை செயலி பற்றி",
       logout_confirm_title: "கணக்கிலிருந்து வெளியேறவா?",
       logout_confirm_desc: "நீங்கள் உறுதியாக வெளியேற விரும்புகிறீர்களா? மீண்டும் உள்நுழைய கடவுச்சொல் தேவை.",
       yes_logout: "ஆம், வெளியேறு",
       cancel: "ரத்து செய்",
+      close: "மூடு",
       forgot_pwd_title: "கடவுச்சொல் மீட்டமை",
       forgot_pwd_desc: "பதிவு செய்த மின்னஞ்சல் அல்லது தொலைபேசியை உள்ளிடவும்.",
       new_password: "புதிய கடவுச்சொல்",
@@ -266,7 +318,57 @@
       current_password: "தற்போதைய கடவுச்சொல்",
       update_password: "கடவுச்சொல்லைப் புதுப்பி",
       chip_all: "அனைத்தும்",
-      admin_portal_link: "🔒 அதிகாரி உள்நுழைவு"
+      admin_portal_link: "🔒 அதிகாரி உள்நுழைவு",
+      profile_admin_login: "அதிகாரி / நிர்வாக உள்நுழைவு",
+      admin_mode_active: "✓ நிர்வாக நிலை செயலில் உள்ளது",
+      open_admin_portal: "நிர்வாக பகுதி",
+      exit_admin: "வெளியேறு",
+      delete_my_account: "என் கணக்கை நீக்கு",
+      delete_account_title: "கணக்கு மற்றும் தரவை நீக்கவா?",
+      delete_account_desc: "இந்த சாதனத்தில் சேமிக்கப்பட்ட உங்கள் சுயவிவரம், நினைவூட்டல்கள், புகார்கள், அறிவிப்புகள் மற்றும் சுற்றுச்சூழல் புள்ளிகள் நிரந்தரமாக நீக்கப்படும். இதை மாற்ற முடியாது.",
+      confirm_delete_account: "ஆம், என் கணக்கை நீக்கு",
+      more_admin_portal: "🔒 சுகாதார அதிகாரி நிர்வாக பகுதி",
+      more_settings_section: "அமைப்புகள்",
+      pref_notifications: "அறிவிப்புகள்",
+      pref_notifications_sub: "வாகன வருகை & சேகரிப்பு எச்சரிக்கைகள்",
+      pref_reminder_sound: "நினைவூட்டல் ஒலி",
+      pref_reminder_sound_sub: "நினைவூட்டல்களுக்கு ஒலி இயக்கவும்",
+      more_help_support: "உதவி & ஆதரவு",
+      more_feedback_title: "கருத்துகள்",
+      feedback_rate_prompt: "உங்கள் அனுபவத்தை மதிப்பிடுங்கள்",
+      feedback_placeholder: "ஆலோசனைகள் அல்லது கருத்துகளைப் பகிரவும்...",
+      feedback_submit: "கருத்தைச் சமர்ப்பி",
+      feedback_thanks: "உங்கள் கருத்துக்கு நன்றி! இது சேமிக்கப்பட்டது.",
+      more_share_app: "செயலியைப் பகிர்",
+      share_app_headline: "அண்டை வீட்டார் & நண்பர்களை அழைக்கவும்",
+      share_app_desc: "உங்கள் பகுதியைத் தூய்மையாக வைத்திருக்க உதவுங்கள்.",
+      share_app_btn: "பகிர்",
+      did_you_know_title: "உங்களுக்குத் தெரியுமா?",
+      next_tip: "அடுத்த தகவல் ↻",
+      footer_app_version: "குப்பை சேகரிப்பு அட்டவணை செயலி • v1.0.0",
+      footer_tagline: "தூய்மையான நகரத்திற்காக உருவாக்கப்பட்டது",
+      sample_number_tag: "மாதிரி எண்",
+      no_helpline_area: "இந்த பகுதிக்கு உதவி எண் இன்னும் சேர்க்கப்படவில்லை",
+      national_emergency_title: "தேசிய அவசர உதவி எண்கள்",
+      hl_call_btn: "📞 அழை",
+      hl_action_call: "அழைக்கவும்",
+      hl_action_add_contact: "தொடர்பில் சேர்",
+      hl_action_copy: "நகலெடு",
+      hl_action_share: "பகிர்",
+      admin_login_title: "அதிகாரி / நிர்வாக உள்நுழைவு",
+      admin_login_desc: "பகுதி உதவி எண்கள் மற்றும் அட்டவணைகளை நிர்வகிக்க அதிகாரி விவரங்களுடன் உள்நுழையவும்.",
+      admin_email_label: "நிர்வாக மின்னஞ்சல்",
+      admin_password_label: "நிர்வாக கடவுச்சொல்",
+      admin_default_hint: "மாதிரி அதிகாரி: admin@ecowaste.local / Admin@123",
+      admin_portal_title: "நிர்வாக மேலாளர்",
+      admin_helpline_editor_title: "பகுதி உதவி எண்களை நிர்வகி",
+      admin_hl_area: "பகுதி / வார்டு",
+      admin_hl_title_label: "உதவி மையம் / பதவி",
+      admin_hl_phone_label: "தொலைபேசி எண்",
+      admin_hl_mark_sample: "மாதிரி எண்ணாகக் குறி",
+      admin_hl_save: "உதவி எண்ணைச் சேர்",
+      admin_hl_update: "உதவி எண்ணைப் புதுப்பி",
+      admin_hl_existing: "தேர்ந்தெடுக்கப்பட்ட பகுதியின் உதவி எண்கள்"
     }
   };
 
@@ -293,6 +395,122 @@
   var onboardingIndex = 0;
   var reportSelectedPhotoBase64 = null;
   var forgotUserFound = null;
+  var selectedFeedbackRating = 0;
+  var currentSheetHelpline = null;
+  var lastTipIndex = -1;
+
+  // Municipality Display Titles per Area
+  var MUNICIPALITY_TITLES = {
+    Gandhigram: { en: "Gandhigram Panchayat Helplines", ta: "காந்திகிராமம் ஊராட்சி உதவி எண்கள்" },
+    Dindigul: { en: "Dindigul Corporation Helplines", ta: "திண்டுக்கல் மாநகராட்சி உதவி எண்கள்" },
+    Erode: { en: "Erode Corporation Helplines", ta: "ஈரோடு மாநகராட்சி உதவி எண்கள்" },
+    Chennai: { en: "Greater Chennai Corporation Helplines", ta: "பெருநகர சென்னை மாநகராட்சி உதவி எண்கள்" },
+    Coimbatore: { en: "Coimbatore Corporation Helplines", ta: "கோயம்புத்தூர் மாநகராட்சி உதவி எண்கள்" },
+    Madurai: { en: "Madurai Corporation Helplines", ta: "மதுரை மாநகராட்சி உதவி எண்கள்" }
+  };
+
+  // Area-Based Sample Helplines (Editable in Admin Portal)
+  var DEFAULT_HELPLINES = [
+    // Gandhigram
+    { id: 'hl-ggm-1', area: 'Gandhigram', title: 'Municipal Grievance Helpline', titleTa: 'ஊராட்சி குறைதீர் உதவி எண்', phone: '+91 451 245 0101', isSample: true },
+    { id: 'hl-ggm-2', area: 'Gandhigram', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98421 00102', isSample: true },
+    { id: 'hl-ggm-3', area: 'Gandhigram', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 451 245 0103', isSample: true },
+    // Dindigul
+    { id: 'hl-dgl-1', area: 'Dindigul', title: 'Municipal Grievance Helpline', titleTa: 'மாநகராட்சி குறைதீர் உதவி எண்', phone: '+91 451 243 0201', isSample: true },
+    { id: 'hl-dgl-2', area: 'Dindigul', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98422 00202', isSample: true },
+    { id: 'hl-dgl-3', area: 'Dindigul', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 451 243 0203', isSample: true },
+    // Erode
+    { id: 'hl-erd-1', area: 'Erode', title: 'Municipal Grievance Helpline', titleTa: 'மாநகராட்சி குறைதீர் உதவி எண்', phone: '+91 424 225 0301', isSample: true },
+    { id: 'hl-erd-2', area: 'Erode', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98423 00302', isSample: true },
+    { id: 'hl-erd-3', area: 'Erode', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 424 225 0303', isSample: true },
+    // Chennai
+    { id: 'hl-chn-1', area: 'Chennai', title: 'Municipal Grievance Helpline', titleTa: 'மாநகராட்சி குறைதீர் உதவி எண்', phone: '+91 44 2530 0401', isSample: true },
+    { id: 'hl-chn-2', area: 'Chennai', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98401 00402', isSample: true },
+    { id: 'hl-chn-3', area: 'Chennai', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 44 2530 0403', isSample: true },
+    // Coimbatore
+    { id: 'hl-cbe-1', area: 'Coimbatore', title: 'Municipal Grievance Helpline', titleTa: 'மாநகராட்சி குறைதீர் உதவி எண்', phone: '+91 422 239 0501', isSample: true },
+    { id: 'hl-cbe-2', area: 'Coimbatore', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98430 00502', isSample: true },
+    { id: 'hl-cbe-3', area: 'Coimbatore', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 422 239 0503', isSample: true },
+    // Madurai
+    { id: 'hl-mdu-1', area: 'Madurai', title: 'Municipal Grievance Helpline', titleTa: 'மாநகராட்சி குறைதீர் உதவி எண்', phone: '+91 452 253 0601', isSample: true },
+    { id: 'hl-mdu-2', area: 'Madurai', title: 'Zonal Sanitation Inspector', titleTa: 'மண்டல சுகாதார ஆய்வாளர்', phone: '+91 98425 00602', isSample: true },
+    { id: 'hl-mdu-3', area: 'Madurai', title: 'Control Room', titleTa: 'கட்டுப்பாட்டு அறை', phone: '+91 452 253 0603', isSample: true }
+  ];
+
+  // National Emergency Fallback Helplines
+  var NATIONAL_FALLBACK_HELPLINES = [
+    { id: 'nat-police', titleEn: 'Police', titleTa: 'காவல்துறை', phone: '100', isSample: false },
+    { id: 'nat-ambulance', titleEn: 'Ambulance', titleTa: 'ஆம்புலன்ஸ்', phone: '108', isSample: false },
+    { id: 'nat-fire', titleEn: 'Fire', titleTa: 'தீயணைப்பு', phone: '101', isSample: false }
+  ];
+
+  // 6-Question FAQ Content (English & Tamil)
+  var FAQ_ITEMS = [
+    {
+      qEn: "How do I set a reminder?",
+      aEn: "Go to Schedule → tap the Alarm (⏰) icon at the top right, choose the waste types and alert lead time (e.g. 30 mins before), and save.",
+      qTa: "நினைவூட்டலை எவ்வாறு அமைப்பது?",
+      aTa: "அட்டவணை பகுதிக்குச் சென்று → மேலே உள்ள அலாரம் (⏰) குறியீட்டைத் தட்டி, கழிவு வகைகள் மற்றும் நேரத்தைத் தேர்ந்தெடுத்து சேமிக்கவும்."
+    },
+    {
+      qEn: "How do I report a missed pickup?",
+      aEn: "Tap 'Report Issue' from Home or the Map card, select 'Missed Collection', attach an optional photo and GPS location, and tap Submit Report.",
+      qTa: "விடுபட்ட குப்பை சேகரிப்பை எவ்வாறு புகாரளிப்பது?",
+      aTa: "முகப்பு அல்லது வரைபடத்திலிருந்து 'புகார் செய்க' என்பதைத் தட்டி, 'சேகரிப்பு தவறியது' என்பதைத் தேர்ந்தெடுத்து விவரம் மற்றும் புகைப்படத்துடன் சமர்ப்பிக்கவும்."
+    },
+    {
+      qEn: "Why is my area not detected?",
+      aEn: "Ensure device Location/GPS is enabled and permission is granted, or tap 'Refresh'. If you are outside supported Tamil Nadu wards, tap 'Set location manually'.",
+      qTa: "என் பகுதி ஏன் கண்டறியப்படவில்லை?",
+      aTa: "உங்கள் தொலைபேசியில் GPS இயக்கப்பட்டு அனுமதி வழங்கப்பட்டுள்ளதா என சரிபார்க்கவும். ஆதரிக்கப்படும் பகுதிகளுக்கு வெளியே இருந்தால் கைமுறையாகத் தேர்ந்தெடுக்கலாம்."
+    },
+    {
+      qEn: "How do I change my ward?",
+      aEn: "Tap the area chip on Home/Map to open the Manual Area Picker, or go to Profile → Edit Profile Details to update your residential area or ward.",
+      qTa: "என் வார்டு / பகுதியை எவ்வாறு மாற்றுவது?",
+      aTa: "முகப்பு அல்லது வரைபடத்தில் உள்ள பகுதி பட்டையைத் தட்டி புதிய பகுதியைத் தேர்ந்தெடுக்கவும், அல்லது சுயவிவரம் → சுயவிவரத்தை திருத்து என்பதில் மாற்றவும்."
+    },
+    {
+      qEn: "How are eco points earned?",
+      aEn: "You earn Eco Citizen points by handing over segregated waste consistently and submitting verified civic sanitation reports.",
+      qTa: "சுற்றுச்சூழல் புள்ளிகள் (Eco Points) எவ்வாறு கிடைக்கும்?",
+      aTa: "தொடர்ந்து மக்கும் மற்றும் மக்காத குப்பைகளைப் பிரித்துக் கொடுப்பதன் மூலமும், சுகாதாரப் புகார்களைப் பதிவு செய்வதன் மூலமும் புள்ளிகளைப் பெறலாம்."
+    },
+    {
+      qEn: "How do I segregate waste?",
+      aEn: "Use Green bin for Wet/food waste, Blue bin for Dry plastic/paper, Yellow for clean Recyclables, and keep Batteries/E-waste separate for special pickups.",
+      qTa: "குப்பையை எவ்வாறு பிரிப்பது?",
+      aTa: "பச்சைத் தொட்டியில் ஈர/உணவுக் கழிவுகள், நீலத் தொட்டியில் உலர் பிளாஸ்டிக்/காகிதம், மஞ்சள் தொட்டியில் மறுசுழற்சி பொருட்கள் மற்றும் பேட்டரி/மின்-கழிவுகளைத் தனியாக வைக்கவும்."
+    }
+  ];
+
+  // Random Waste Segregation & Composting Tips
+  var ECO_TIPS = [
+    {
+      en: "Rinse milk packets and plastic food containers before placing them in the Dry bin — dry recyclables fetch higher recovery value.",
+      ta: "பால் பாக்கெட்டுகள் மற்றும் பிளாஸ்டிக் டப்பாக்களைக் கழுவி உலர்த்திய பின் உலர் குப்பையில் போடுங்கள் — இது மறுசுழற்சியை எளிதாக்கும்."
+    },
+    {
+      en: "Kitchen vegetable peels and coffee grounds make nutrient-rich compost within 45–60 days when layered with dry leaves.",
+      ta: "சமையலறை காய்கறித் தோல்கள் மற்றும் தேயிலைத் தூளை உலர்ந்த இலைகளுடன் சேர்த்தால் 45–60 நாட்களில் சிறந்த இயற்கை உரம் கிடைக்கும்."
+    },
+    {
+      en: "Never discard used AA/lithium batteries with household trash; even one leaking battery can contaminate soil and groundwater.",
+      ta: "பயன்படுத்திய பேட்டரிகளைச் சாதாரண குப்பையில் போடாதீர்கள்; ஒரு பேட்டரி கூட நிலத்தடி நீரை மாசுபடுத்தும்."
+    },
+    {
+      en: "Crushing clean PET plastic bottles with the cap screwed back on saves 60% of truck storage space during collection.",
+      ta: "சுத்தமான பிளாஸ்டிக் பாட்டில்களை நசுக்கி மூடியைப் போட்டு வைத்தால் சேகரிப்பு வாகனத்தில் 60% இடம் மிச்சமாகும்."
+    },
+    {
+      en: "Wrap broken glass or medical sharps in thick newspaper and mark clearly before handing them to Hazardous collection staff.",
+      ta: "உடைந்த கண்ணாடி அல்லது ஊசிகளைத் தடிமனான காகிதத்தில் சுற்றி தெளிவாகக் குறித்து அபாயகர கழிவு ஊழியர்களிடம் ஒப்படையுங்கள்."
+    },
+    {
+      en: "Avoid mixing wet food waste with paper or cardboard — wet paper cannot be recycled and goes straight to landfills.",
+      ta: "ஈர உணவுக் கழிவுகளைக் காகிதம் அல்லது அட்டையுடன் கலக்காதீர்கள்; ஈரமான காகிதத்தை மறுசுழற்சி செய்ய முடியாது."
+    }
+  ];
 
   // Tamil Nadu Service Areas & Wards with Real Coordinates and Collection Points
   var SERVICE_AREAS = [
@@ -1231,12 +1449,22 @@
       window.initMapScreen(false);
     } else if (screenId === 'screen-profile') {
       renderProfileScreen();
+    } else if (screenId === 'screen-more') {
+      renderMoreScreen();
     } else if (screenId === 'screen-admin') {
       renderAdminScreen();
     }
   };
 
   window.handleAndroidBack = function() {
+    var openSheets = document.querySelectorAll('.bottom-sheet-overlay.show');
+    if (openSheets.length > 0) {
+      for (var s = 0; s < openSheets.length; s++) {
+        openSheets[s].classList.remove('show');
+      }
+      return true;
+    }
+
     var openModals = document.querySelectorAll('.modal-overlay.show');
     if (openModals.length > 0) {
       for (var i = 0; i < openModals.length; i++) {
@@ -2614,6 +2842,12 @@
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     if (darkCheck) darkCheck.checked = isDark;
 
+    var isAdmin = currentUser.role === 'admin';
+    var adminLoginBtn = document.getElementById('profile-admin-login-btn');
+    var adminActiveBox = document.getElementById('profile-admin-active-box');
+    if (adminLoginBtn) adminLoginBtn.style.display = isAdmin ? 'none' : 'flex';
+    if (adminActiveBox) adminActiveBox.style.display = isAdmin ? 'flex' : 'none';
+
     updateLanguageButtons();
   }
 
@@ -2725,6 +2959,42 @@
     nativeToast("Password changed successfully!");
   };
 
+  // --- Delete Account Flow ---
+  window.openDeleteAccountModal = function() {
+    var modal = document.getElementById('modal-delete-account');
+    if (modal) modal.classList.add('show');
+  };
+
+  window.closeDeleteAccountModal = function() {
+    var modal = document.getElementById('modal-delete-account');
+    if (modal) modal.classList.remove('show');
+  };
+
+  window.executeDeleteAccount = function() {
+    window.closeDeleteAccountModal();
+    if (currentUser && currentUser.id) {
+      var uid = currentUser.id;
+      var users = getStorage('wc_users', []);
+      users = users.filter(function(u) { return u.id !== uid; });
+      setStorage('wc_users', users);
+
+      try {
+        localStorage.removeItem('wc_notifs_' + uid);
+        localStorage.removeItem('wc_eco_' + uid);
+        localStorage.removeItem('wc_complaints_' + uid);
+        localStorage.removeItem('wc_reminders_' + uid);
+      } catch (e) {}
+    }
+
+    currentUser = null;
+    try {
+      localStorage.removeItem('wc_session');
+    } catch (e) {}
+    screenHistory = [];
+    nativeToast(currentLang === 'ta' ? "கணக்கு மற்றும் தரவு நீக்கப்பட்டது" : "Account and device data deleted");
+    window.navigateTo('screen-login', false);
+  };
+
   // --- Logout Flow ---
   window.executeLogout = function() {
     currentUser = null;
@@ -2734,12 +3004,367 @@
     window.navigateTo('screen-login', false);
   };
 
-  // --- Admin Portal ---
+  // --- More & Helplines Screen (Screen 14) ---
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function resolveActiveHelplineAreaKey() {
+    if (!isManualLocation && isOutsideServiceArea) {
+      return null;
+    }
+    if (activeServiceArea && activeServiceArea.key) {
+      return activeServiceArea.key;
+    }
+    if (currentArea && currentArea.indexOf('Detecting') === -1) {
+      var matched = findSupportedAreaByName(currentArea);
+      if (matched) return matched.key;
+    }
+    if (currentUser && currentUser.area) {
+      var userMatched = findSupportedAreaByName(currentUser.area);
+      if (userMatched) return userMatched.key;
+    }
+    return null;
+  }
+
+  function renderMoreHelplines() {
+    var titleEl = document.getElementById('more-helplines-title');
+    var listEl = document.getElementById('more-helplines-list');
+    if (!titleEl || !listEl) return;
+
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var areaKey = resolveActiveHelplineAreaKey();
+    var allHelplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
+
+    var areaHelplines = [];
+    if (areaKey) {
+      areaHelplines = allHelplines.filter(function(h) {
+        return h.area && h.area.toLowerCase() === areaKey.toLowerCase();
+      });
+    }
+
+    if (areaKey && MUNICIPALITY_TITLES[areaKey]) {
+      titleEl.textContent = currentLang === 'ta' ? MUNICIPALITY_TITLES[areaKey].ta : MUNICIPALITY_TITLES[areaKey].en;
+    } else {
+      titleEl.textContent = dict.sanitation_helplines;
+    }
+
+    var html = '';
+    if (areaHelplines.length > 0) {
+      for (var i = 0; i < areaHelplines.length; i++) {
+        var h = areaHelplines[i];
+        var displayTitle = (currentLang === 'ta' && h.titleTa) ? h.titleTa : h.title;
+        var safeTitle = escapeHtml(displayTitle);
+        var safePhone = escapeHtml(h.phone);
+        var safeNote = h.isSample ? dict.sample_number_tag : (areaKey || '');
+
+        html += '<div class="info-card helpline-card">' +
+          '<div class="helpline-info" onclick="window.openHelplineSheet(\'' + escapeHtml(displayTitle).replace(/&#39;/g, "\\'") + '\', \'' + safePhone.replace(/&#39;/g, "\\'") + '\', \'' + escapeHtml(safeNote).replace(/&#39;/g, "\\'") + '\')">' +
+            '<div class="helpline-title">' + safeTitle + '</div>' +
+            '<div class="helpline-phone">' + safePhone + '</div>' +
+            (h.isSample ? '<div class="sample-number-label">' + escapeHtml(dict.sample_number_tag) + '</div>' : '') +
+          '</div>' +
+          '<div class="helpline-actions">' +
+            '<button type="button" class="btn-primary btn-sm" onclick="window.callEmergencyNumber(\'' + safePhone.replace(/&#39;/g, "\\'") + '\')">' + escapeHtml(dict.hl_call_btn) + '</button>' +
+            '<button type="button" class="helpline-more-btn" aria-label="Options" onclick="window.openHelplineSheet(\'' + escapeHtml(displayTitle).replace(/&#39;/g, "\\'") + '\', \'' + safePhone.replace(/&#39;/g, "\\'") + '\', \'' + escapeHtml(safeNote).replace(/&#39;/g, "\\'") + '\')">⋯</button>' +
+          '</div>' +
+        '</div>';
+      }
+    } else {
+      html += '<div class="helpline-empty-banner">' + escapeHtml(dict.no_helpline_area) + '</div>';
+      html += '<div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin:4px 0 2px;">' + escapeHtml(dict.national_emergency_title) + '</div>';
+      for (var j = 0; j < NATIONAL_FALLBACK_HELPLINES.length; j++) {
+        var nh = NATIONAL_FALLBACK_HELPLINES[j];
+        var nTitle = currentLang === 'ta' ? nh.titleTa : nh.titleEn;
+        html += '<div class="info-card helpline-card">' +
+          '<div class="helpline-info" onclick="window.openHelplineSheet(\'' + escapeHtml(nTitle) + '\', \'' + nh.phone + '\', \'' + escapeHtml(dict.national_emergency_title) + '\')">' +
+            '<div class="helpline-title">' + escapeHtml(nTitle) + '</div>' +
+            '<div class="helpline-phone">' + nh.phone + '</div>' +
+          '</div>' +
+          '<div class="helpline-actions">' +
+            '<button type="button" class="btn-primary btn-sm" onclick="window.callEmergencyNumber(\'' + nh.phone + '\')">' + escapeHtml(dict.hl_call_btn) + '</button>' +
+            '<button type="button" class="helpline-more-btn" aria-label="Options" onclick="window.openHelplineSheet(\'' + escapeHtml(nTitle) + '\', \'' + nh.phone + '\', \'' + escapeHtml(dict.national_emergency_title) + '\')">⋯</button>' +
+          '</div>' +
+        '</div>';
+      }
+    }
+
+    listEl.innerHTML = html;
+  }
+
+  function renderMoreFaq() {
+    var container = document.getElementById('more-faq-container');
+    if (!container) return;
+
+    var html = '';
+    for (var i = 0; i < FAQ_ITEMS.length; i++) {
+      var item = FAQ_ITEMS[i];
+      var q = currentLang === 'ta' ? item.qTa : item.qEn;
+      var a = currentLang === 'ta' ? item.aTa : item.aEn;
+      html += '<div class="faq-item" id="faq-item-' + i + '">' +
+        '<button type="button" class="faq-question" aria-expanded="false" onclick="window.toggleFaqItem(' + i + ')">' +
+          '<span>' + escapeHtml(q) + '</span>' +
+          '<span class="faq-chevron">▼</span>' +
+        '</button>' +
+        '<div class="faq-answer">' + escapeHtml(a) + '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
+  }
+
+  window.toggleFaqItem = function(idx) {
+    var item = document.getElementById('faq-item-' + idx);
+    if (!item) return;
+    var isOpen = item.classList.contains('open');
+    var allItems = document.querySelectorAll('#more-faq-container .faq-item');
+    for (var i = 0; i < allItems.length; i++) {
+      allItems[i].classList.remove('open');
+      var btn = allItems[i].querySelector('.faq-question');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+    if (!isOpen) {
+      item.classList.add('open');
+      var targetBtn = item.querySelector('.faq-question');
+      if (targetBtn) targetBtn.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  window.refreshRandomTip = function() {
+    var tipEl = document.getElementById('more-tip-text');
+    if (!tipEl || ECO_TIPS.length === 0) return;
+
+    var idx = Math.floor(Math.random() * ECO_TIPS.length);
+    if (ECO_TIPS.length > 1 && idx === lastTipIndex) {
+      idx = (idx + 1) % ECO_TIPS.length;
+    }
+    lastTipIndex = idx;
+    tipEl.textContent = currentLang === 'ta' ? ECO_TIPS[idx].ta : ECO_TIPS[idx].en;
+  };
+
+  function syncMoreSettingsToggles() {
+    var darkToggle = document.getElementById('more-dark-mode');
+    if (darkToggle) {
+      darkToggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    var notifToggle = document.getElementById('more-pref-notifs');
+    if (notifToggle) {
+      notifToggle.checked = getStorage('wc_pref_notifications', true) !== false;
+    }
+    var soundToggle = document.getElementById('more-pref-sound');
+    if (soundToggle) {
+      soundToggle.checked = getStorage('wc_pref_reminder_sound', true) !== false;
+    }
+    updateLanguageButtons();
+  }
+
+  window.toggleAppNotifications = function(enabled) {
+    setStorage('wc_pref_notifications', !!enabled);
+    nativeToast(enabled
+      ? (currentLang === 'ta' ? "அறிவிப்புகள் இயக்கப்பட்டது" : "Notifications enabled")
+      : (currentLang === 'ta' ? "அறிவிப்புகள் நிறுத்தப்பட்டது" : "Notifications turned off"));
+  };
+
+  window.toggleReminderSound = function(enabled) {
+    setStorage('wc_pref_reminder_sound', !!enabled);
+    nativeToast(enabled
+      ? (currentLang === 'ta' ? "நினைவூட்டல் ஒலி இயக்கப்பட்டது" : "Reminder sound enabled")
+      : (currentLang === 'ta' ? "நினைவூட்டல் ஒலி நிறுத்தப்பட்டது" : "Reminder sound muted"));
+  };
+
+  window.setFeedbackRating = function(stars) {
+    selectedFeedbackRating = stars;
+    var btns = document.querySelectorAll('#feedback-stars .star-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var val = parseInt(btns[i].getAttribute('data-star'), 10);
+      if (val <= stars) {
+        btns[i].classList.add('active');
+      } else {
+        btns[i].classList.remove('active');
+      }
+    }
+  };
+
+  window.handleFeedbackSubmit = function(e) {
+    e.preventDefault();
+    var commentEl = document.getElementById('feedback-comment');
+    var thanksEl = document.getElementById('feedback-thankyou');
+    var comment = commentEl ? commentEl.value.trim() : '';
+
+    if (selectedFeedbackRating === 0 && !comment) {
+      nativeToast(currentLang === 'ta' ? "நட்சத்திர மதிப்பீடு அல்லது கருத்தை உள்ளிடவும்" : "Please select a star rating or write a comment");
+      return;
+    }
+
+    var list = getStorage('wc_feedbacks', []);
+    list.unshift({
+      id: 'fb-' + Date.now(),
+      userId: currentUser ? currentUser.id : 'guest',
+      area: currentArea,
+      rating: selectedFeedbackRating || 5,
+      comment: comment,
+      createdAt: new Date().toISOString()
+    });
+    setStorage('wc_feedbacks', list);
+
+    if (commentEl) commentEl.value = '';
+    window.setFeedbackRating(0);
+    if (thanksEl) {
+      thanksEl.classList.add('show');
+      setTimeout(function() { thanksEl.classList.remove('show'); }, 4500);
+    }
+    nativeToast(currentLang === 'ta' ? "கருத்து சேமிக்கப்பட்டது!" : "Feedback submitted. Thank you!");
+  };
+
+  window.shareApp = function() {
+    var shareUrl = (window.location && window.location.protocol === 'https:' && window.location.hostname !== 'appassets.androidplatform.net')
+      ? window.location.href.split('#')[0]
+      : 'https://waste-collection-schedule.netlify.app/';
+    var text = currentLang === 'ta'
+      ? "குப்பை சேகரிப்பு அட்டவணை செயலியைப் பாருங்கள் — நேரடி சேகரிப்பு நேரங்கள் & தூய நகரம்: " + shareUrl
+      : "Check out Waste Collection Schedule App — track ward pickup times, segregation rules & helplines: " + shareUrl;
+
+    if (navigator.share) {
+      navigator.share({
+        title: "Waste Collection Schedule App",
+        text: text,
+        url: shareUrl
+      }).catch(function() {});
+      return;
+    }
+    if (window.AndroidBridge && window.AndroidBridge.shareSchedule) {
+      window.AndroidBridge.shareSchedule(text);
+      return;
+    }
+    var waUrl = "https://wa.me/?text=" + encodeURIComponent(text);
+    window.open(waUrl, '_blank');
+  };
+
+  function renderMoreScreen() {
+    var adminRow = document.getElementById('more-admin-portal-row');
+    if (adminRow) {
+      var isAdmin = currentUser && currentUser.role === 'admin';
+      adminRow.style.display = isAdmin ? 'flex' : 'none';
+    }
+    renderMoreHelplines();
+    syncMoreSettingsToggles();
+    renderMoreFaq();
+    window.refreshRandomTip();
+  }
+
+  // --- Helpline Bottom Sheet Actions ---
+  window.openHelplineSheet = function(title, phone, note) {
+    currentSheetHelpline = { title: title, phone: phone, note: note || '' };
+    var overlay = document.getElementById('modal-helpline-sheet');
+    var tEl = document.getElementById('sheet-helpline-title');
+    var pEl = document.getElementById('sheet-helpline-phone');
+    var nEl = document.getElementById('sheet-helpline-note');
+    if (tEl) tEl.textContent = title;
+    if (pEl) pEl.textContent = phone;
+    if (nEl) nEl.textContent = note || '';
+    if (overlay) overlay.classList.add('show');
+  };
+
+  window.closeHelplineSheet = function() {
+    var overlay = document.getElementById('modal-helpline-sheet');
+    if (overlay) overlay.classList.remove('show');
+  };
+
+  window.helplineSheetCall = function() {
+    if (!currentSheetHelpline) return;
+    var phone = currentSheetHelpline.phone;
+    window.closeHelplineSheet();
+    window.callEmergencyNumber(phone);
+  };
+
+  window.helplineSheetCopy = function() {
+    if (!currentSheetHelpline) return;
+    var phone = currentSheetHelpline.phone;
+    window.closeHelplineSheet();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone).then(function() {
+        nativeToast(currentLang === 'ta' ? "எண் நகலெடுக்கப்பட்டது: " + phone : "Copied: " + phone);
+      }).catch(function() {
+        fallbackCopyText(phone);
+      });
+    } else {
+      fallbackCopyText(phone);
+    }
+  };
+
+  function fallbackCopyText(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      nativeToast(currentLang === 'ta' ? "எண் நகலெடுக்கப்பட்டது: " + text : "Copied: " + text);
+    } catch (e) {
+      nativeToast(text);
+    }
+  }
+
+  window.helplineSheetAddContact = function() {
+    if (!currentSheetHelpline) return;
+    var item = currentSheetHelpline;
+    window.closeHelplineSheet();
+    var vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:' + item.title,
+      'ORG:Waste Collection Schedule',
+      'TEL;TYPE=WORK,VOICE:' + item.phone,
+      'END:VCARD'
+    ].join('\n');
+
+    try {
+      var blob = new Blob([vcard], { type: 'text/vcard' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      nativeToast(currentLang === 'ta' ? "தொடர்பு அட்டை (.vcf) பதிவிறக்கப்பட்டது" : "Contact card (.vcf) saved");
+    } catch (e) {
+      fallbackCopyText(item.phone);
+    }
+  };
+
+  window.helplineSheetShare = function() {
+    if (!currentSheetHelpline) return;
+    var item = currentSheetHelpline;
+    window.closeHelplineSheet();
+    var text = item.title + ': ' + item.phone + (item.note ? ' (' + item.note + ')' : '');
+    if (navigator.share) {
+      navigator.share({ title: item.title, text: text }).catch(function() {});
+    } else if (window.AndroidBridge && window.AndroidBridge.shareSchedule) {
+      window.AndroidBridge.shareSchedule(text);
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), '_blank');
+    }
+  };
+
+  // --- Admin Portal & Hashed Admin Authentication ---
   window.openAdminLoginModal = function() {
     var modal = document.getElementById('modal-admin-login');
-    var pin = document.getElementById('admin-pin-input');
-    var err = document.getElementById('err-admin-pin');
-    if (pin) pin.value = '';
+    var emailInput = document.getElementById('admin-email-input');
+    var pwdInput = document.getElementById('admin-password-input');
+    var err = document.getElementById('err-admin-login');
+    if (emailInput) emailInput.value = '';
+    if (pwdInput) pwdInput.value = '';
     if (err) err.classList.remove('show');
     if (modal) modal.classList.add('show');
   };
@@ -2751,14 +3376,195 @@
 
   window.handleAdminLoginSubmit = function(e) {
     e.preventDefault();
-    var pin = document.getElementById('admin-pin-input');
-    var err = document.getElementById('err-admin-pin');
-    if (pin && pin.value.trim() === 'admin123') {
+    var emailInput = document.getElementById('admin-email-input');
+    var pwdInput = document.getElementById('admin-password-input');
+    var err = document.getElementById('err-admin-login');
+    if (err) err.classList.remove('show');
+
+    var email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+    var password = pwdInput ? pwdInput.value : '';
+    var pwdHash = hashPassword(password);
+
+    var adminCreds = getStorage('wc_admin_credentials', {
+      email: 'admin@ecowaste.local',
+      passwordHash: hashPassword('Admin@123')
+    });
+
+    var isValid = (email === adminCreds.email.toLowerCase() && pwdHash === adminCreds.passwordHash);
+
+    if (!isValid) {
+      var users = getStorage('wc_users', []);
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].role === 'admin' && users[i].email.toLowerCase() === email && users[i].passwordHash === pwdHash) {
+          isValid = true;
+          break;
+        }
+      }
+    }
+
+    if (isValid) {
+      if (currentUser) {
+        currentUser.role = 'admin';
+        var allUsers = getStorage('wc_users', []);
+        for (var j = 0; j < allUsers.length; j++) {
+          if (allUsers[j].id === currentUser.id) {
+            allUsers[j].role = 'admin';
+            break;
+          }
+        }
+        setStorage('wc_users', allUsers);
+      }
       window.closeAdminLoginModal();
+      nativeToast(currentLang === 'ta' ? "நிர்வாக உள்நுழைவு வெற்றிகரம்" : "Admin access granted");
       window.navigateTo('screen-admin');
     } else {
-      if (err) { err.textContent = "Incorrect admin PIN. Default is admin123"; err.classList.add('show'); }
+      if (err) {
+        err.textContent = currentLang === 'ta' ? "தவறான நிர்வாக மின்னஞ்சல் அல்லது கடவுச்சொல்" : "Invalid admin email or password";
+        err.classList.add('show');
+      }
     }
+  };
+
+  window.exitAdminRole = function() {
+    if (currentUser) {
+      currentUser.role = 'citizen';
+      var allUsers = getStorage('wc_users', []);
+      for (var i = 0; i < allUsers.length; i++) {
+        if (allUsers[i].id === currentUser.id) {
+          allUsers[i].role = 'citizen';
+          break;
+        }
+      }
+      setStorage('wc_users', allUsers);
+    }
+    nativeToast(currentLang === 'ta' ? "நிர்வாக நிலையிலிருந்து வெளியேறினீர்கள்" : "Exited Admin mode");
+    if (currentScreen === 'screen-admin') {
+      window.navigateTo('screen-profile', false);
+    } else if (currentScreen === 'screen-more') {
+      renderMoreScreen();
+    } else {
+      renderProfileScreen();
+    }
+  };
+
+  window.handleAdminSaveHelpline = function(e) {
+    e.preventDefault();
+    var editId = document.getElementById('admin-hl-edit-id').value;
+    var area = document.getElementById('admin-hl-area').value;
+    var title = document.getElementById('admin-hl-title').value.trim();
+    var phone = document.getElementById('admin-hl-phone').value.trim();
+    var isSample = document.getElementById('admin-hl-sample').checked;
+
+    if (!title || !phone) return;
+
+    var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
+    if (editId) {
+      for (var i = 0; i < helplines.length; i++) {
+        if (helplines[i].id === editId) {
+          helplines[i].area = area;
+          helplines[i].title = title;
+          helplines[i].titleTa = title;
+          helplines[i].phone = phone;
+          helplines[i].isSample = isSample;
+          break;
+        }
+      }
+      nativeToast("Helpline updated");
+    } else {
+      helplines.unshift({
+        id: 'hl-' + Date.now(),
+        area: area,
+        title: title,
+        titleTa: title,
+        phone: phone,
+        isSample: isSample
+      });
+      nativeToast("Helpline added for " + area);
+    }
+
+    setStorage('wc_helplines', helplines);
+    window.cancelEditAdminHelpline();
+    window.renderAdminHelplinesList();
+    if (currentScreen === 'screen-more') renderMoreHelplines();
+  };
+
+  window.editAdminHelpline = function(id) {
+    var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
+    var target = null;
+    for (var i = 0; i < helplines.length; i++) {
+      if (helplines[i].id === id) { target = helplines[i]; break; }
+    }
+    if (!target) return;
+
+    document.getElementById('admin-hl-edit-id').value = target.id;
+    document.getElementById('admin-hl-area').value = target.area;
+    document.getElementById('admin-hl-title').value = target.title;
+    document.getElementById('admin-hl-phone').value = target.phone;
+    document.getElementById('admin-hl-sample').checked = !!target.isSample;
+
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+    var submitBtn = document.getElementById('btn-admin-hl-submit');
+    var cancelBtn = document.getElementById('btn-admin-hl-cancel');
+    if (submitBtn) submitBtn.textContent = dict.admin_hl_update;
+    if (cancelBtn) cancelBtn.style.display = 'inline-block';
+  };
+
+  window.cancelEditAdminHelpline = function() {
+    var idEl = document.getElementById('admin-hl-edit-id');
+    var titleEl = document.getElementById('admin-hl-title');
+    var phoneEl = document.getElementById('admin-hl-phone');
+    var sampleEl = document.getElementById('admin-hl-sample');
+    var submitBtn = document.getElementById('btn-admin-hl-submit');
+    var cancelBtn = document.getElementById('btn-admin-hl-cancel');
+    var dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+    if (idEl) idEl.value = '';
+    if (titleEl) titleEl.value = '';
+    if (phoneEl) phoneEl.value = '';
+    if (sampleEl) sampleEl.checked = false;
+    if (submitBtn) submitBtn.textContent = dict.admin_hl_save;
+    if (cancelBtn) cancelBtn.style.display = 'none';
+  };
+
+  window.deleteAdminHelpline = function(id) {
+    var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES);
+    helplines = helplines.filter(function(h) { return h.id !== id; });
+    setStorage('wc_helplines', helplines);
+    nativeToast("Helpline removed");
+    window.renderAdminHelplinesList();
+    if (currentScreen === 'screen-more') renderMoreHelplines();
+  };
+
+  window.renderAdminHelplinesList = function() {
+    var container = document.getElementById('admin-helplines-list');
+    var areaSelect = document.getElementById('admin-hl-area');
+    if (!container || !areaSelect) return;
+
+    var selectedArea = areaSelect.value;
+    var helplines = getStorage('wc_helplines', DEFAULT_HELPLINES).filter(function(h) {
+      return h.area === selectedArea;
+    });
+
+    if (helplines.length === 0) {
+      container.innerHTML = '<div style="font-size:12.5px; color:var(--text-muted); padding:6px 0;">No helplines configured for ' + escapeHtml(selectedArea) + '.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < helplines.length; i++) {
+      var h = helplines[i];
+      html += '<div class="info-card" style="margin:0; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+        '<div>' +
+          '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(h.title) + '</div>' +
+          '<div style="font-size:12px; color:var(--primary); font-weight:600;">' + escapeHtml(h.phone) + (h.isSample ? ' <span style="color:var(--text-muted); font-weight:400;">(Sample)</span>' : '') + '</div>' +
+        '</div>' +
+        '<div style="display:flex; gap:8px;">' +
+          '<button type="button" class="link-btn" onclick="window.editAdminHelpline(\'' + h.id + '\')" style="font-size:12px;">Edit</button>' +
+          '<button type="button" class="link-btn" onclick="window.deleteAdminHelpline(\'' + h.id + '\')" style="color:#D32F2F; font-size:12px;">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }
+    container.innerHTML = html;
   };
 
   window.handleAdminAddSchedule = function(e) {
@@ -2776,7 +3582,7 @@
       days: days,
       timeSlot: time,
       vehicle: "SANITATION-" + Math.floor(100 + Math.random()*900),
-      supervisor: "Duty Officer (+91 94440 00000)",
+      supervisor: "Ward Sanitation Officer",
       status: "Upcoming"
     };
 
@@ -2790,6 +3596,13 @@
   };
 
   function renderAdminScreen() {
+    var activeKey = resolveActiveHelplineAreaKey();
+    var hlAreaEl = document.getElementById('admin-hl-area');
+    if (hlAreaEl && activeKey) {
+      hlAreaEl.value = activeKey;
+    }
+    window.renderAdminHelplinesList();
+
     var container = document.getElementById('admin-schedules-list');
     if (!container) return;
     var schedules = getStorage('wc_schedules', DEFAULT_SCHEDULES);
@@ -2820,10 +3633,11 @@
 
   // --- Helplines Call ---
   window.callEmergencyNumber = function(phone) {
+    var sanitized = String(phone).replace(/[^0-9+]/g, '');
     if (window.AndroidBridge && window.AndroidBridge.callNumber) {
-      window.AndroidBridge.callNumber(phone);
+      window.AndroidBridge.callNumber(sanitized);
     } else {
-      window.location.href = "tel:" + phone;
+      window.location.href = "tel:" + sanitized;
     }
   };
 
@@ -2834,14 +3648,49 @@
     var body = document.getElementById('legal-modal-body');
 
     if (type === 'privacy') {
-      title.textContent = "Privacy Policy";
-      body.innerHTML = "<p><strong>Waste Collection Schedule App</strong> respects citizen privacy. Location data is processed dynamically to reverse-geocode your residential area and show nearby disposal points.</p><p>Offline data is stored safely on your device. Camera permissions are accessed solely when you attach photos to grievances.</p>";
+      if (currentLang === 'ta') {
+        title.textContent = "தனியுரிமைக் கொள்கை";
+        body.innerHTML =
+          "<p><strong>1. சேகரிக்கப்படும் தகவல்கள்:</strong> உங்கள் முழு பெயர், மின்னஞ்சல் முகவரி, 10 இலக்க மொபைல் எண், குடியிருப்பு பகுதி/வார்டு, நேரடி GPS இருப்பிடம் (நீங்கள் அனுமதிக்கும்போது), மற்றும் புகார்களுடன் இணைக்கப்படும் விருப்பப் புகைப்படங்கள்.</p>" +
+          "<p><strong>2. எதற்காகப் பயன்படுத்தப்படுகிறது:</strong> உங்கள் வார்டுக்கான குப்பை சேகரிப்பு அட்டவணை, சேகரிப்பு நினைவூட்டல்கள், அருகிலுள்ள மறுசுழற்சி மையங்கள் மற்றும் புகார் நடவடிக்கைகளுக்காக மட்டுமே இத்தகவல்கள் பயன்படுத்தப்படுகின்றன. முகவரிகளைக் கண்டறிய OpenStreetMap Nominatim சேவை பயன்படுத்தப்படுகிறது.</p>" +
+          "<p><strong>3. எங்கு சேமிக்கப்படுகிறது:</strong> உங்கள் கணக்கு விவரங்கள், நினைவூட்டல்கள், புகார்கள், கருத்துகள் மற்றும் அமைப்புகள் அனைத்தும் உங்கள் சாதனத்தின் உலாவி சேமிப்பகத்தில் (localStorage) மட்டுமே பாதுகாப்பாகச் சேமிக்கப்படுகின்றன.</p>" +
+          "<p><strong>4. கணக்கு & தரவை நீக்குவது எப்படி:</strong> சுயவிவரம் (Profile) பக்கத்திற்குச் சென்று <em>\"என் கணக்கை நீக்கு\"</em> பொத்தானை அழுத்துவதன் மூலம் உங்கள் சுயவிவரம் மற்றும் அனைத்துத் தரவையும் எப்போது வேண்டுமானாலும் நிரந்தரமாக நீக்கலாம்.</p>";
+      } else {
+        title.textContent = "Privacy Policy";
+        body.innerHTML =
+          "<p><strong>1. Data We Collect:</strong> We collect the details you provide during registration (full name, email address, 10-digit mobile number, and area/ward), your device GPS location (only when permitted to show local schedules and nearby drop-off points), and optional photos you attach when reporting waste issues.</p>" +
+          "<p><strong>2. Why We Collect It:</strong> This information is used strictly to display accurate waste collection timings for your ward, deliver local collection reminders, resolve reported civic grievances, and save your preferences (language, dark mode, notification settings). Coordinates are sent to OpenStreetMap Nominatim only to look up your locality name.</p>" +
+          "<p><strong>3. Where Data Is Stored:</strong> All profile data, reminders, notifications, eco points, complaints, and feedback are stored locally on your device using browser/WebView <code>localStorage</code>. We do not sell or share your personal data with third-party advertisers.</p>" +
+          "<p><strong>4. How to Delete Your Account & Data:</strong> Open the <strong>Profile</strong> tab and tap <strong>Delete my account</strong>. Confirming this action permanently erases your user record, reminders, complaints, notifications, and eco streak from this device.</p>";
+      }
     } else if (type === 'terms') {
-      title.textContent = "Terms of Service";
-      body.innerHTML = "<p>By utilizing this municipal service application, citizens agree to report truthful civic grievances, segregate waste into wet, dry, recyclable, and hazardous streams, and cooperate with field sanitation workers.</p>";
+      if (currentLang === 'ta') {
+        title.textContent = "சேவை விதிமுறைகள்";
+        body.innerHTML =
+          "<p><strong>1. பயன்பாட்டு விதிமுறைகள்:</strong> குப்பை சேகரிப்பு அட்டவணை செயலியைப் பயன்படுத்துவதன் மூலம், பொதுமக்கள் உண்மையான சுகாதாரப் புகார்களை மட்டுமே பதிவு செய்யவும், ஈர/உலர்/மறுசுழற்சி/அபாயகர கழிவுகளைப் பிரித்துக் கொடுக்கவும் ஒப்புக்கொள்கிறார்கள்.</p>" +
+          "<p><strong>2. உதவி எண்கள் & அட்டவணை:</strong> உதவி எண்கள் மற்றும் அட்டவணைகள் உள்ளூர் நகராட்சி தரவை அடிப்படையாகக் கொண்டவை; மாதிரி எண்கள் அவ்வாறு தெளிவாகக் குறிக்கப்பட்டுள்ளன.</p>" +
+          "<p><strong>3. தரவு & கணக்கு நீக்கம்:</strong> உங்கள் தரவு சாதனத்தில் localStorage இல் சேமிக்கப்படுகிறது. சுயவிவரம் → <em>என் கணக்கை நீக்கு</em> மூலம் எப்போது வேண்டுமானாலும் உங்கள் கணக்கை முழுமையாக நீக்கலாம்.</p>";
+      } else {
+        title.textContent = "Terms of Service";
+        body.innerHTML =
+          "<p><strong>1. Citizen Responsibilities:</strong> By using the Waste Collection Schedule App, citizens agree to submit accurate civic grievances, avoid uploading unrelated or abusive media, and follow local source-segregation guidelines (Wet, Dry, Recyclable, Hazardous, and E-Waste).</p>" +
+          "<p><strong>2. Schedules & Helplines:</strong> Collection timings and municipal helpline contacts are provided as civic guidance and can be updated by authorized sanitation officers. Entries marked as <em>Sample number</em> are placeholder contacts for demonstration until updated by your local municipality.</p>" +
+          "<p><strong>3. Local Storage & Account Deletion:</strong> Account records and preferences stay on your device. You may delete your account and all associated data at any time from <strong>Profile → Delete my account</strong>.</p>";
+      }
     } else {
-      title.textContent = "About Clean City Initiative";
-      body.innerHTML = "<p><strong>Waste Collection Schedule App v1.0.0</strong></p><p>Developed for the Zero-Waste Smart City initiative. Designed to maximize waste diversion from landfills through source segregation, live GPS collection telemetry, and citizen engagement.</p><p>OpenStreetMap and Overpass API are integrated under the ODbL license.</p>";
+      if (currentLang === 'ta') {
+        title.textContent = "குப்பை சேகரிப்பு அட்டவணை செயலி பற்றி";
+        body.innerHTML =
+          "<p><strong>Waste Collection Schedule App v1.0.0</strong></p>" +
+          "<p>தூய்மையான நகரத்திற்காக உருவாக்கப்பட்டது. கழிவு பிரிப்பு, நேரடி GPS இருப்பிடம், வார்டு அட்டவணைகள் மற்றும் நகராட்சி உதவி எண்கள் மூலம் குப்பை மேலாண்மையை எளிதாக்குகிறது.</p>" +
+          "<p>OpenStreetMap மற்றும் Overpass API தரவுகள் ODbL உரிமத்தின் கீழ் பயன்படுத்தப்பட்டுள்ளன.</p>";
+      } else {
+        title.textContent = "About Waste Collection Schedule App";
+        body.innerHTML =
+          "<p><strong>Waste Collection Schedule App v1.0.0</strong></p>" +
+          "<p>Made for a cleaner city. Designed to maximize waste diversion from landfills through source segregation, real-time GPS ward detection, pickup reminders, and citizen grievance reporting.</p>" +
+          "<p>OpenStreetMap and Overpass API are integrated under the ODbL license.</p>";
+      }
     }
     if (modal) modal.classList.add('show');
   };
@@ -2857,13 +3706,21 @@
     setStorage('wc_lang', lang);
     applyLanguageTranslations();
     updateLanguageButtons();
+    if (currentScreen === 'screen-more') renderMoreScreen();
+    if (currentScreen === 'screen-profile') renderProfileScreen();
+    if (currentScreen === 'screen-admin') renderAdminScreen();
     nativeToast(lang === 'ta' ? "மொழி தமிழாக மாற்றப்பட்டது" : "Language set to English");
   };
 
   function updateLanguageButtons() {
-    var enBtn = document.getElementById('lang-en-btn');
-    var taBtn = document.getElementById('lang-ta-btn');
-    if (enBtn && taBtn) {
+    var pairs = [
+      { en: document.getElementById('lang-en-btn'), ta: document.getElementById('lang-ta-btn') },
+      { en: document.getElementById('more-lang-en-btn'), ta: document.getElementById('more-lang-ta-btn') }
+    ];
+    for (var i = 0; i < pairs.length; i++) {
+      var enBtn = pairs[i].en;
+      var taBtn = pairs[i].ta;
+      if (!enBtn || !taBtn) continue;
       if (currentLang === 'ta') {
         taBtn.classList.add('active');
         enBtn.classList.remove('active');
@@ -2884,6 +3741,14 @@
         el.textContent = dict[key];
       }
     }
+    var placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var j = 0; j < placeholders.length; j++) {
+      var pEl = placeholders[j];
+      var pKey = pEl.getAttribute('data-i18n-placeholder');
+      if (dict[pKey]) {
+        pEl.setAttribute('placeholder', dict[pKey]);
+      }
+    }
   }
 
   // --- Dark Mode Management ---
@@ -2895,6 +3760,10 @@
       document.documentElement.removeAttribute('data-theme');
       setStorage('wc_theme', 'light');
     }
+    var pCheck = document.getElementById('profile-dark-mode');
+    var mCheck = document.getElementById('more-dark-mode');
+    if (pCheck) pCheck.checked = !!enabled;
+    if (mCheck) mCheck.checked = !!enabled;
   };
 
   // --- Onboarding Flow ---
@@ -2941,6 +3810,16 @@
   }
 
   function nativeNotification(title, msg) {
+    if (getStorage('wc_pref_notifications', true) === false) {
+      return;
+    }
+    if (getStorage('wc_pref_reminder_sound', true) !== false) {
+      try {
+        if (window.AndroidBridge && window.AndroidBridge.vibrate) {
+          window.AndroidBridge.vibrate(120);
+        }
+      } catch (e) {}
+    }
     if (window.AndroidBridge && window.AndroidBridge.showNotification) {
       window.AndroidBridge.showNotification(title, msg);
     } else if (window.Android && window.Android.showNotification) {
@@ -2949,6 +3828,21 @@
       new Notification(title, { body: msg });
     } else {
       console.log("[Notification] " + title + " - " + msg);
+    }
+  }
+
+  // Seed default hashed admin credentials & area helplines
+  function ensureAdminAndHelplines() {
+    var creds = getStorage('wc_admin_credentials', null);
+    if (!creds || !creds.email || !creds.passwordHash) {
+      setStorage('wc_admin_credentials', {
+        email: 'admin@ecowaste.local',
+        passwordHash: hashPassword('Admin@123')
+      });
+    }
+    var existingHelplines = getStorage('wc_helplines', null);
+    if (!existingHelplines || !Array.isArray(existingHelplines)) {
+      setStorage('wc_helplines', DEFAULT_HELPLINES);
     }
   }
 
@@ -2988,6 +3882,7 @@
       }
 
       ensureServiceAreaSchedules();
+      ensureAdminAndHelplines();
 
       var session = getStorage('wc_session', null);
       var onboarded = getStorage('wc_onboarded', false);
